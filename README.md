@@ -2,7 +2,7 @@
 
 Địa chỉ: https://wyckdelta.com (GitHub Pages, repo `gammatape/gammatape.github.io`; địa chỉ cũ gammatape.github.io tự chuyển hướng về đây). DNS ở Cloudflare (DNS only), tên miền đã xác minh trong tổ chức gammatape.
 
-Trang web của Wyckdelta: giới thiệu app (order flow + GEX trên một biểu đồ, ảnh chụp app thật, nút inbox nhận link dùng thử) và mục **Nhịp thị trường hôm nay** miễn phí cho mọi người: vĩ mô · vị thế · tin tức cho GC, ES, NQ, CL. Chạy với chi phí 0 đồng.
+Trang web của Wyckdelta: giới thiệu app (order flow + GEX trên một biểu đồ, ảnh chụp app thật, nút "Thành viên VIP" mở kênh Telegram t.me/wyckdeltachart) và mục **Nhịp thị trường hôm nay** miễn phí cho mọi người: vĩ mô · vị thế · tin tức cho GC, ES, NQ, CL. Chạy với chi phí 0 đồng.
 
 Bộ nhận diện giống bộ ảnh quảng cáo: nền #0b0f17, xanh #22c55e, vàng #f5b301, font Be Vietnam Pro. Giao diện tối là mặc định, có nút đổi sang sáng.
 
@@ -43,7 +43,7 @@ scripts/build_pages.py        Dựng mọi trang từ một khung: danh sách m�
 scripts/site_src/             Phần HTML dùng chung: các thẻ dữ liệu (cards.html), hero, tính năng, bài học, lời kết, footer
 site/index.html, site/<mục>/  Trang SINH RA bởi build_pages.py, không sửa tay (trang chủ, thi-truong/, vi-the/, vi-mo/, tin-tuc/, hoc/, wyckdelta-chart/)
 site/app.css, site/app.js     CSS và mã chung của mọi trang (thẻ nào không có trên trang thì bỏ qua)
-site/huong-dan.html           Hướng dẫn cài đặt + đăng nhập cho khách (iPhone / Android / Windows / Mac); ghi địa chỉ máy chủ wyckdelta.tail65e625.ts.net (chủ yêu cầu 2026-11-20; chỉ mở được qua Tailscale với link mời)
+site/huong-dan.html           Hướng dẫn đăng nhập cho Thành viên VIP (iPhone / Android / máy tính): https://chart.wyckdelta.com, email + mã một lần của Cloudflare Access (2026-11-29; web không còn nhắc Tailscale)
 site/img/huong-dan/           Ảnh app Windows lấy từ Tuong-Chart apps/gammatape_viewer/tests/shots (Gmail mẫu); dang-nhap*, sau-dang-nhap, tai-khoan chụp từ ui_harness (tài khoản khách thử, không phải server thật)
 site/charts.js                Bộ vẽ biểu đồ SVG tự viết (cột hai chiều, đường, đường cong, sparkline), không thư viện ngoài
 site/CNAME                    Ghi tên miền riêng (wyckdelta.com). Trang đăng bằng Actions nên GitHub bỏ qua file này: tên miền đặt ở Settings → Pages

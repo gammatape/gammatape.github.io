@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SRC = ROOT / "scripts" / "site_src"
 BASE = "https://wyckdelta.com"
-INBOX = "https://m.me/61596278051545?ref=wyckdelta_web"
+VIP = "https://t.me/wyckdeltachart"  # paid members: price list + contact on the Telegram channel (no trial, no Tailscale on the web)
 
 
 def read(name):
@@ -106,7 +106,7 @@ NAV = [
     ]),
     ("wyckdelta-chart", "Wyckdelta Chart", "/wyckdelta-chart/", "chart", [
         ("Tính năng", "/wyckdelta-chart/", "Order flow + GEX trên một biểu đồ"),
-        ("Cài đặt app", "/huong-dan.html", "Windows, điện thoại, Mac"),
+        ("Hướng dẫn đăng nhập", "/huong-dan.html", "Thành viên VIP, máy tính và điện thoại"),
         ("Mở bản Free", "https://fchart.wyckdelta.com/", "Crypto, mở ngay trên trình duyệt"),
         ("Mở Wyckdelta Chart", "/chart.html", "Bản Free hoặc bản đầy đủ"),
     ]),
@@ -513,7 +513,7 @@ def right_rail(p):
   {news_box}
   <section class="rr rr-cta"><h2>Wyckdelta Chart</h2><p>Footprint, heatmap sổ lệnh và các mức GEX trên một biểu đồ, cho Vàng, ES, NQ, crypto.</p>
     <a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free (crypto)</a>
-    <a class="btn gold" href="{INBOX}" target="_blank" rel="noopener">Inbox để nhận link dùng thử</a>
+    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
     <a class="btn" href="/chart.html">Mở Wyckdelta Chart</a></section>
 </aside>'''
 
@@ -584,7 +584,7 @@ def page(p, v_css, v_js):
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
     </button>
     <a class="btn sm chart-link" href="/chart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Mở Wyckdelta Chart</a>
-    <a class="btn gold sm" href="{INBOX}" target="_blank" rel="noopener"><span class="cta-long">Inbox để nhận link dùng thử</span><span class="cta-short">Nhận link</span></a>
+    <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
   </div>
 </header>
 
@@ -594,7 +594,7 @@ def page(p, v_css, v_js):
   </nav>
   <div class="side-foot">
     <div class="langsw side-lang" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
-    <a class="btn gold" href="{INBOX}" target="_blank" rel="noopener">Inbox để nhận link dùng thử</a>
+    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
     <p>Công cụ phân tích dữ liệu, không phải lời khuyên đầu tư.</p>
   </div>
 </aside>
@@ -608,11 +608,11 @@ def page(p, v_css, v_js):
     if p["note"]:
         parts.append('''<div class="site-note" role="note">
   <div class="wrap">
-    <p>wyckdelta.com là trang giới thiệu và hướng dẫn. Biểu đồ nằm trong <b>Wyckdelta Chart</b>: bản Free (crypto, mở ngay trên trình duyệt) và bản đầy đủ (app Windows, điện thoại, Mac qua Tailscale).</p>
+    <p>wyckdelta.com là trang giới thiệu và hướng dẫn. Biểu đồ nằm trong <b>Wyckdelta Chart</b>: bản Free (crypto, mở ngay trên trình duyệt) và bản đầy đủ cho Thành viên VIP (chart.wyckdelta.com, đăng nhập bằng email).</p>
     <div class="sn-cases">
       <div class="sn-case"><span>Chưa cài gì</span><a href="https://fchart.wyckdelta.com/">Mở bản Free</a></div>
-      <div class="sn-case"><span>Đã có tài khoản</span><a class="pri" href="/chart.html">Mở Wyckdelta Chart</a></div>
-      <div class="sn-case"><span>Chưa có tài khoản</span><a href="/huong-dan.html">Cài đặt 3 bước</a></div>
+      <div class="sn-case"><span>Đã là Thành viên VIP</span><a class="pri" href="/chart.html">Mở Wyckdelta Chart</a></div>
+      <div class="sn-case"><span>Chưa là Thành viên VIP</span><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a></div>
       <div class="sn-case"><span>Tài khoản hết hạn</span><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta</a></div>
     </div>
   </div>

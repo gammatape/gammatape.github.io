@@ -642,7 +642,7 @@ body.drawer { overflow: hidden; }
 .site-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding-top: 8px; padding-bottom: 8px; }
 .site-note p { margin: 0; flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
 .site-note b { color: var(--text); font-weight: 700; }
-.site-note .sn-links { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+.site-note .sn-links { display: flex; flex-wrap: wrap; gap: 6px; flex: 0 1 auto; min-width: 0; }
 .site-note a { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 10px; border-radius: 7px;
   border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font-weight: 700; font-size: 12.5px; text-decoration: none; white-space: nowrap; }
 .site-note a.pri { border-color: color-mix(in srgb, var(--gold) 55%, var(--line2)); color: var(--gold); background: var(--gold-soft); }
@@ -654,6 +654,7 @@ body.drawer { overflow: hidden; }
 .sn-case > span { color: var(--muted); white-space: nowrap; }
 @media (max-width: 560px) { .sn-cases { flex-direction: column; align-items: stretch; width: 100%; gap: 6px; }
   .sn-case { justify-content: space-between; } .sn-case a { min-width: 172px; justify-content: center; } }
+@media (max-width: 380px) { .sn-case > span { white-space: normal; } .sn-case a { min-width: 132px; flex: none; } }
 /* header: open the chart (desktop; on a phone the row right under the header does it) */
 .chart-link svg { color: var(--gold); }
 @media (max-width: 640px) { .chart-link { display: none; } }

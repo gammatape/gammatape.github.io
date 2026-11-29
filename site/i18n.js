@@ -8,7 +8,7 @@
 (() => {
 'use strict';
 const KEY = 'wd-lang';
-const DICT_V = '76ed7f064d';  // i18n_en.js version, written by scripts/i18n_build.py
+const DICT_V = 'ddfa3b34a4';  // i18n_en.js version, written by scripts/i18n_build.py
 function readLang() {
   try {
     const q = new URLSearchParams(location.search).get('lang');
@@ -92,7 +92,7 @@ API.tr = tr;
 // ---- units: a whole block whose children are only inline elements, translated as one sentence.
 // Key = text with each inline element as a marker ({0}…{/0}, void ones {1/}); must match scripts/i18n_build.py.
 const UNITS = window.WD_I18N_UNITS || {};
-const INLINE = new Set(['A', 'B', 'STRONG', 'I', 'EM', 'SPAN', 'SMALL', 'CODE', 'KBD', 'SUP', 'SUB', 'MARK', 'U', 'S', 'TIME', 'ABBR']);
+const INLINE = new Set(['A', 'B', 'STRONG', 'I', 'EM', 'SPAN', 'SMALL', 'CODE', 'KBD', 'SUP', 'SUB', 'MARK', 'U', 'S', 'TIME', 'ABBR', 'Q']);
 const ATOMIC = new Set(['BR', 'IMG', 'SVG', 'WBR', 'svg']);
 const SKIP_TAGS_U = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'PRE', 'TEMPLATE', 'NOSCRIPT']);
 const isSkip = n => SKIP_TAGS_U.has(n.tagName) || n.hasAttribute('data-i18n-skip') || n.getAttribute('translate') === 'no';

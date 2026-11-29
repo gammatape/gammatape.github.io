@@ -36,7 +36,7 @@ VI = re.compile("[ăâđêôơưàáảãạằắẳẵặầấẩẫậèé�
                 "ĂÂĐÊÔƠƯÀÁẢÃẠẰẮẲẴẶẦẤẨẪẬÈÉẺẼẸỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌỒỐỔỖỘỜỚỞỠỢÙÚỦŨỤỪỨỬỮỰỲÝỶỸỴ]")
 ATTRS = {"title", "placeholder", "aria-label", "alt"}
 # must match INLINE / ATOMIC in site/i18n.js
-INLINE = {"a", "b", "strong", "i", "em", "span", "small", "code", "kbd", "sup", "sub", "mark", "u", "s", "time", "abbr"}
+INLINE = {"a", "b", "strong", "i", "em", "span", "small", "code", "kbd", "sup", "sub", "mark", "u", "s", "time", "abbr", "q"}
 ATOMIC = {"br", "img", "svg", "wbr"}
 SKIP = {"script", "style", "textarea", "pre", "template", "noscript"}
 JS_STR = re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'|`((?:[^`\\]|\\.)*)`', re.S)

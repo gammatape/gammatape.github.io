@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mở Wyckdelta Chart</title>
-<meta name="description" content="Mở Wyckdelta Chart: bản Free cho crypto mở ngay trên trình duyệt, hoặc bản đầy đủ order flow + GEX qua Tailscale.">
+<meta name="description" content="Mở Wyckdelta Chart: bản Free cho crypto mở ngay trên trình duyệt, hoặc bản đầy đủ order flow + GEX cho Thành viên VIP.">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://wyckdelta.com/chart.html">
 <meta property="og:site_name" content="Wyckdelta">
@@ -119,38 +119,40 @@ h3.sub { font-size: 16px; margin: 6px 0 10px; color: var(--muted); font-weight: 
       <p class="addr" style="margin:10px 0 0">https://fchart.wyckdelta.com</p>
     </section>
     <section class="tier full">
-      <span class="tag">BẢN ĐẦY ĐỦ · qua Tailscale</span>
+      <span class="tag">BẢN ĐẦY ĐỦ · Thành viên VIP</span>
       <h2>Wyckdelta Chart</h2>
       <ul>
         <li>Vàng, ES, NQ (CME) + crypto</li>
         <li>Order flow CME, heatmap sổ lệnh, iceberg, GEX</li>
-        <li>App Windows, iPhone, Android, cảnh báo giá</li>
-        <li>Cần Tailscale + link mời</li>
+        <li>Mở trên trình duyệt máy tính và điện thoại, cảnh báo giá</li>
+        <li>Đăng nhập bằng email Thành viên VIP</li>
       </ul>
-      <div class="acts"><a class="btn gold" href="https://wyckdelta.tail65e625.ts.net/" id="open">Mở bản đầy đủ</a></div>
-      <p class="addr" style="margin:10px 0 0">https://wyckdelta.tail65e625.ts.net</p>
+      <div class="acts"><a class="btn gold" href="https://chart.wyckdelta.com/" id="open">Mở bản đầy đủ</a></div>
+      <p class="addr" style="margin:10px 0 0">https://chart.wyckdelta.com</p>
     </section>
   </div>
   <h3 class="sub">Bản đầy đủ: chọn đúng trường hợp của bạn</h3>
 
   <div class="cases">
     <section class="case">
-      <h2>Đã có tài khoản</h2>
-      <p>Bật Tailscale (công tắc xanh) rồi bấm <b>Mở bản đầy đủ</b> ở trên. Máy Windows: mở app Wyckdelta Chart trên màn hình Desktop.</p>
+      <h2>Đã là Thành viên VIP</h2>
+      <p>Bấm <b>Mở bản đầy đủ</b> ở trên, nhập email đã đăng ký rồi nhập mã đăng nhập gửi về email đó.</p>
+      <div class="acts">
+        <a class="btn" href="huong-dan.html">Xem hướng dẫn đăng nhập</a>
+      </div>
     </section>
     <section class="case">
-      <h2>Chưa có tài khoản</h2>
-      <p>Cài Tailscale, nhận link mời rồi tự tạo tài khoản. Khoảng 5 phút, chỉ làm một lần.</p>
+      <h2>Chưa là Thành viên VIP</h2>
+      <p>Đăng ký Thành viên VIP qua kênh Telegram Wyckdelta Chart, gửi email của bạn cho Wyckdelta. Trong lúc chờ, dùng bản Free.</p>
       <div class="acts">
-        <a class="btn" href="huong-dan.html">Cài đặt 3 bước</a>
-        <a class="btn" href="https://m.me/61596278051545?ref=wyckdelta_chart" target="_blank" rel="noopener">Inbox để nhận link mời</a>
+        <a class="btn gold" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
       </div>
     </section>
     <section class="case">
       <h2>Tài khoản hết hạn</h2>
-      <p>Trang đăng nhập báo tài khoản đã hết hạn hoặc bị khoá: inbox Wyckdelta để gia hạn.</p>
+      <p>Trang đăng nhập không gửi mã, hoặc báo tài khoản đã hết hạn: inbox Wyckdelta để gia hạn.</p>
       <div class="acts">
-        <a class="btn" href="https://m.me/61596278051545?ref=wyckdelta_chart" target="_blank" rel="noopener">Inbox Wyckdelta</a>
+        <a class="btn" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta</a>
       </div>
     </section>
   </div>
@@ -168,7 +170,7 @@ h3.sub { font-size: 16px; margin: 6px 0 10px; color: var(--muted); font-weight: 
 // that does not load does not bounce here again.
 (function () {
   var KEY = "wd-chart-auto", timer = null;
-  var URLS = { full: "https://wyckdelta.tail65e625.ts.net/", free: "https://fchart.wyckdelta.com/" };
+  var URLS = { full: "https://chart.wyckdelta.com/", free: "https://fchart.wyckdelta.com/" };
   var $ = function (id) { return document.getElementById(id); };
   function get() { try { var v = localStorage.getItem(KEY); return v === "1" ? "full" : (URLS.hasOwnProperty(v) ? v : ""); } catch (e) { return ""; } }
   function set(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }

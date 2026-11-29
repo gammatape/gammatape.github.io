@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cài đặt Wyckdelta Chart · Hướng dẫn từng bước</title>
-<meta name="description" content="Hướng dẫn cài đặt và đăng nhập Wyckdelta Chart trên iPhone, Android, Windows và Mac: 3 bước, khoảng 5 phút, chỉ làm một lần.">
+<title>Đăng nhập Wyckdelta Chart · Hướng dẫn cho Thành viên VIP</title>
+<meta name="description" content="Hướng dẫn Thành viên VIP đăng nhập Wyckdelta Chart tại chart.wyckdelta.com bằng email trên iPhone, Android và máy tính: 3 bước, không cài app, không mật khẩu.">
 <meta name="theme-color" content="#0b0f17">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wyckdelta.com/huong-dan.html">
 <link rel="canonical" href="https://wyckdelta.com/huong-dan.html">
 <meta property="og:site_name" content="Wyckdelta">
-<meta property="og:title" content="Cài đặt Wyckdelta Chart · Hướng dẫn từng bước">
-<meta property="og:description" content="iPhone, Android, Windows, Mac: 3 bước, khoảng 5 phút, chỉ làm một lần.">
+<meta property="og:title" content="Đăng nhập Wyckdelta Chart · Hướng dẫn cho Thành viên VIP">
+<meta property="og:description" content="Thành viên VIP vào chart.wyckdelta.com bằng email: 3 bước, không cài app, không mật khẩu.">
 <meta property="og:image" content="https://wyckdelta.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
@@ -84,7 +84,7 @@ h1 { margin: 12px 0 0; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.15; l
 /* Device picker */
 .picker { position: sticky; top: 60px; z-index: 10; background: var(--bg); padding: 12px 0; margin-top: 16px; border-bottom: 1px solid var(--line); }
 .picker .lbl { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .tabs button { font: inherit; font-size: 15px; font-weight: 700; min-height: 46px; padding: 6px 4px; border-radius: 10px; cursor: pointer;
   border: 1px solid var(--line2); background: var(--panel); color: var(--muted); }
 .tabs button[aria-pressed="true"] { border-color: #f5b301; background: #f5b301; color: var(--on-gold); }
@@ -92,10 +92,9 @@ h1 { margin: 12px 0 0; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.15; l
 @media (min-width: 481px) { .tabs .short { display: none; } }
 
 /* Device switching: a block tagged with d-* classes shows only when one of them is the chosen device */
-body[data-d="iphone"] :is(.d-android,.d-win,.d-mac):not(.d-iphone),
-body[data-d="android"] :is(.d-iphone,.d-win,.d-mac):not(.d-android),
-body[data-d="win"] :is(.d-iphone,.d-android,.d-mac):not(.d-win),
-body[data-d="mac"] :is(.d-iphone,.d-android,.d-win):not(.d-mac) { display: none !important; }
+body[data-d="iphone"] :is(.d-android,.d-pc):not(.d-iphone),
+body[data-d="android"] :is(.d-iphone,.d-pc):not(.d-android),
+body[data-d="pc"] :is(.d-iphone,.d-android):not(.d-pc) { display: none !important; }
 
 /* Overview card */
 .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 0; }
@@ -140,8 +139,9 @@ table.m td:first-child { font-weight: 700; width: 34%; }
 @media (max-width: 560px) { table.m, table.m tbody, table.m tr, table.m td { display: block; width: auto !important; } table.m td:first-child { padding-bottom: 0; } table.m td + td { border-top: 0; padding-top: 2px; } }
 .faq { border-top: 1px solid var(--line); padding: 12px 0; }
 .faq:first-of-type { border: 0; padding-top: 4px; }
-.faq b { display: block; }
-.faq span { color: var(--muted); }
+.faq > b { display: block; }
+.faq > span { color: var(--muted); }
+.faq > span b { color: var(--text); }
 
 /* App screenshots */
 .shot { margin: 12px auto 4px; max-width: 460px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line2); line-height: 0; background: #131722; }
@@ -186,38 +186,12 @@ table.m td:first-child { font-weight: 700; width: 34%; }
 .home .ap { width: 34px; height: 34px; border-radius: 9px; margin: 0 auto; background: #fff8; }
 .home img { width: 34px; height: 34px; border-radius: 9px; display: block; margin: 0 auto; }
 .home span { display: block; font-size: 9.5px; color: #fff; margin-top: 3px; text-shadow: 0 1px 2px #0007; }
-.tray { background: #1f2430; border-radius: 10px; padding: 10px; color: #fff; font-size: 13px; text-align: left; }
-.tray .menu { background: #fff; color: #111; border-radius: 8px; padding: 4px; width: 170px; margin: 0 0 8px auto; }
-.tray .menu div { padding: 6px 8px; border-radius: 5px; }
-.tray .tb { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
-.tray .ic { width: 22px; height: 22px; border-radius: 5px; background: #fff; color: #111; font-weight: 800; text-align: center; line-height: 22px; font-size: 11px; }
-.tray .ic.tsdots { font-size: 15px; letter-spacing: -1px; }
-/* Tailscale admin console mock (the "Machines / Add your first device" page guests mistake for the end of sign-in) */
-.tsweb { position: relative; background: #fff; color: #1f1f1f; border: 1px solid #d5d5d5; border-radius: 8px; padding: 10px 12px 14px; text-align: left; font-size: 12px; line-height: 1.4; }
-.tsweb .tsnav { display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 6px; margin-bottom: 8px; color: #666; }
-.tsweb .tsnav b { color: #1f1f1f; margin-right: 6px; }
-.tsweb h4 { margin: 0; font-size: 16px; }
-.tsweb p { margin: 2px 0 8px; color: #666; }
-.tsweb .tscard { border: 1px solid #e5e5e5; border-radius: 6px; padding: 8px 10px; background: #fafafa; }
-.tsweb .tscard b { font-size: 13px; }
-.tsweb .tsbtn { display: inline-block; background: #4b70cc; color: #fff; border-radius: 4px; padding: 3px 10px; font-weight: 700; }
-.tsweb .nope { position: absolute; right: 10px; top: 34px; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: #dc2626; color: #fff; font-weight: 800; font-size: 16px; }
 h3.sub { margin: 26px 0 6px; font-size: 18px; padding-top: 14px; border-top: 1px dashed var(--line2); scroll-margin-top: 80px; }
-/* Windows SmartScreen mock */
-.ss { background: #0067b8; color: #fff; border-radius: 6px; padding: 14px 16px 12px; font-size: 13px; line-height: 1.4; min-height: 172px; position: relative; text-align: left; }
-.ss h4 { margin: 0 0 8px; font-size: 17px; font-weight: 400; }
-.ss u { color: #fff; }
-.ss .bt { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
-.ss .bt span { border: 2px solid #fff; padding: 3px 12px; font-size: 12.5px; }
-.ss .bt span.solid { background: #fff; color: #0067b8; }
-.ss .hl { border-radius: 4px; outline-color: #ffd54f; }
 .figs.wide .fig { max-width: 330px; min-width: 240px; }
 .fig .cap::after { content: " · hình minh hoạ"; opacity: .75; }   /* drawn figures, told apart from real screenshots */
 html[lang="en"] .fig .cap::after { content: " · illustration"; }   /* CSS text is out of reach of i18n.js */
 .shots .shot { position: relative; }   /* numbered pins on side-by-side screenshots */
 .ring { position: absolute; width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid #ef4444; border-radius: 50%; box-shadow: 0 0 0 3px rgba(239,68,68,.3); }
-.en-only { display: none; }
-html[lang="en"] .en-only { display: block; }   /* English-only notes (data-i18n-skip): the Windows app has no English */
 
 /* The address card: the one thing a guest must open, with copy / open buttons */
 .addrcard { margin: 12px 0 4px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 14px; }
@@ -233,6 +207,7 @@ html[lang="en"] .en-only { display: block; }   /* English-only notes (data-i18n-
 @media (max-width: 640px) { .anno { grid-template-columns: 1fr; } }
 .anno .shot { margin: 0; position: relative; }
 .anno .shot.tall { max-width: 250px; margin: 0 auto; }   /* a whole phone screen: phone-sized, not page-wide */
+body[data-d="pc"] .anno.pc-solo { grid-template-columns: 1fr; } body[data-d="pc"] .anno.pc-solo table.m td:first-child { width: 170px; }   /* phone screenshot hidden on PC: text takes the full width */
 .pin { position: absolute; width: 26px; height: 26px; line-height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; text-align: center;
   background: #dc2626; color: #fff; font: 800 14px/26px "Be Vietnam Pro", sans-serif; box-shadow: 0 0 0 3px rgba(239,68,68,.35); }
 ol.pins { list-style: none; padding: 0; margin: 0; }
@@ -272,7 +247,7 @@ footer p { margin: 6px 0; }
 .site-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding-top: 8px; padding-bottom: 8px; }
 .site-note p { margin: 0; flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
 .site-note b { color: var(--text); font-weight: 700; }
-.site-note .sn-links { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+.site-note .sn-links { display: flex; flex-wrap: wrap; gap: 6px; flex: 0 1 auto; min-width: 0; }
 .site-note a { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 10px; border-radius: 7px;
   border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font-weight: 700; font-size: 12.5px; text-decoration: none; white-space: nowrap; }
 .site-note a.pri { border-color: color-mix(in srgb, var(--gold) 55%, var(--line2)); color: var(--gold); background: var(--gold-soft); }
@@ -282,7 +257,10 @@ footer p { margin: 6px 0; }
 .langsw { display: inline-flex; height: 44px; padding: 3px; gap: 2px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); flex: none; }
 .langsw button { min-width: 40px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .langsw button[aria-pressed="true"] { background: var(--panel2); color: var(--text); box-shadow: 0 0 0 1px var(--line2); }
-@media (max-width: 420px) { .topbar .tools { gap: 6px; } .langsw button { min-width: 32px; } .topbar .logo { font-size: 17px; } }
+@media (max-width: 420px) { .topbar .tools { gap: 6px; } .langsw button { min-width: 32px; } .topbar .logo { font-size: 17px; } .topbar .btn.sm { padding: 7px 11px; } }
+@media (max-width: 380px) { .topbar #theme { display: none; } }
+@media (max-width: 440px) { .topbar .logo { font-size: 0; gap: 0; } }
+.step p, .step li, table.err td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body data-d="iphone">
@@ -297,14 +275,14 @@ footer p { margin: 6px 0; }
       <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
       </button>
-      <a class="btn gold sm" href="https://m.me/61596278051545?ref=wyckdelta_huongdan" target="_blank" rel="noopener"><span class="cta-long">Inbox để nhận link dùng thử</span><span class="cta-short">Nhận link</span></a>
+      <a class="btn gold sm" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
     </div>
   </div>
 </header>
 
 <div class="site-note" role="note">
   <div class="wrap">
-    <p>wyckdelta.com là trang giới thiệu và hướng dẫn. Biểu đồ nằm trong <b>Wyckdelta Chart</b>: app Windows, hoặc https://wyckdelta.tail65e625.ts.net trên điện thoại / Mac (cần Tailscale). Hướng dẫn này dành cho bản đầy đủ; bản Free (crypto) mở ngay tại https://fchart.wyckdelta.com, không cần cài.</p>
+    <p>wyckdelta.com là trang giới thiệu và hướng dẫn. Biểu đồ nằm trong <b>Wyckdelta Chart</b>: bản đầy đủ cho Thành viên VIP tại https://chart.wyckdelta.com (đăng nhập bằng email), bản Free (crypto) mở ngay tại https://fchart.wyckdelta.com. Không cần cài gì.</p>
     <div class="sn-links">
       <a class="pri" href="chart.html">Mở Wyckdelta Chart</a>
       <a href="https://fchart.wyckdelta.com/">Mở bản Free</a>
@@ -315,9 +293,9 @@ footer p { margin: 6px 0; }
 <main class="wrap">
 
 <section class="intro">
-  <span class="eyebrow"><i></i>Hướng dẫn cài đặt</span>
-  <h1>Vào Wyckdelta Chart trong 3 bước</h1>
-  <p class="lead">Cài Tailscale, nhận lời mời, rồi tự tạo tài khoản tại <b>wyckdelta.tail65e625.ts.net</b>. Khoảng 5 phút, chỉ làm một lần. Chọn thiết bị bạn đang dùng, trang sẽ chỉ hiện đúng các bước cho thiết bị đó.</p>
+  <span class="eyebrow"><i></i>Hướng dẫn đăng nhập</span>
+  <h1>Vào Wyckdelta Chart bằng email trong 3 bước</h1>
+  <p class="lead">Dành cho <b>Thành viên VIP</b>: mở <b>chart.wyckdelta.com</b>, nhập email đã đăng ký, nhập mã trong thư. Không cài app, không mật khẩu. Chọn thiết bị bạn đang dùng, trang sẽ chỉ hiện đúng các bước cho thiết bị đó.</p>
 </section>
 
 <div class="picker">
@@ -325,412 +303,107 @@ footer p { margin: 6px 0; }
   <div class="tabs" role="group" aria-label="Chọn thiết bị">
     <button type="button" data-d="iphone">iPhone</button>
     <button type="button" data-d="android">Android</button>
-    <button type="button" data-d="win"><span class="long">Máy tính </span>Windows</button>
-    <button type="button" data-d="mac"><span class="long">Mac / máy khác</span><span class="short">Mac</span></button>
+    <button type="button" data-d="pc"><span class="long">Máy tính (Windows / Mac)</span><span class="short">Máy tính</span></button>
   </div>
 </div>
 
 <!-- ===== Tổng quan ===== -->
-<div class="road d-iphone d-android d-mac">
-  <div><i class="n">1</i>Cài app Tailscale</div>
-  <div><i class="n">2</i>Bấm link mời</div>
-  <div><i class="n">3</i>Mở Wyckdelta Chart, tạo tài khoản</div>
-</div>
-<div class="road d-win">
-  <div><i class="n">1</i>Tải và mở app Wyckdelta Chart</div>
-  <div><i class="n">2</i>Bấm nút xanh trong app</div>
-  <div><i class="n">3</i>Tạo tài khoản Wyckdelta Chart</div>
+<div class="road">
+  <div><i class="n">1</i>Đăng ký Thành viên VIP</div>
+  <div><i class="n">2</i>Mở chart.wyckdelta.com, nhập email</div>
+  <div><i class="n">3</i>Nhập mã trong thư</div>
 </div>
 <div class="have">
-  <b class="h">Trước khi bắt đầu, bạn cần có (link mời: Wyckdelta gửi qua tin nhắn khi bạn inbox xin dùng thử):</b>
+  <b class="h">Trước khi bắt đầu, bạn cần có:</b>
   <ul>
-    <li class="d-win">File <b>Wyckdelta.zip</b> (app cho Windows): tải ở <a href="#win-1">Bước 1</a> ngay bên dưới</li>
-    <li><b>1 link mời</b> Tailscale (dùng ở Bước 2)</li>
-    <li>Một <b>Gmail cá nhân</b> để đăng nhập Tailscale (không dùng email công ty)</li>
+    <li>Một <b>email</b> bạn mở được ngay trên máy đang dùng (Gmail, Outlook…). Mỗi lần đăng nhập, mã được gửi tới email này.</li>
+    <li>Email đó đã được <b>kích hoạt Thành viên VIP</b> (<a href="#buoc-1">Bước 1</a>).</li>
+    <li><span class="d-iphone"><b>Safari</b></span><span class="d-android"><b>Chrome</b></span><span class="d-pc"><b>Chrome</b>, <b>Edge</b> hoặc <b>Safari</b></span>. Không cần cài app, không cần mật khẩu.</li>
   </ul>
-  <p class="small" style="margin:8px 0 0">Không cần ai gửi tên đăng nhập hay mật khẩu: bạn <b>tự tạo tài khoản Wyckdelta Chart</b> ở <a href="#buoc-3">Bước 3</a>.</p>
-  <p class="small" style="margin:8px 0 0">Địa chỉ Wyckdelta Chart luôn là <b>wyckdelta.tail65e625.ts.net</b> (có nút sao chép ở <a href="#buoc-3">Bước 3</a>).</p>
+  <p class="small" style="margin:8px 0 0">Địa chỉ Wyckdelta Chart luôn là <b>https://chart.wyckdelta.com</b> (có nút sao chép ở <a href="#buoc-2">Bước 2</a>).</p>
 </div>
-<p class="meta">Tailscale là app miễn phí, giống “chìa khoá” để máy bạn vào được Wyckdelta Chart một cách riêng tư. Không cần thẻ, không mất tiền.</p>
+<p class="meta">Chưa muốn đăng ký? Bản Free (crypto) mở ngay tại <a href="https://fchart.wyckdelta.com/">https://fchart.wyckdelta.com</a>, không cần đăng nhập.</p>
 
 <nav class="toc" aria-label="Mục lục">
   <b>Trong trang này</b>
   <ol>
-    <li class="d-iphone d-android d-mac"><a href="#buoc-1">Bước 1 · Cài Tailscale</a></li>
-    <li class="d-iphone d-android d-mac"><a href="#buoc-2">Bước 2 · Bấm link mời</a></li>
-    <li class="d-win"><a href="#win-1">Bước 1 · Tải và mở app Wyckdelta Chart</a></li>
-    <li class="d-win"><a href="#win-2">Bước 2 · Bấm nút xanh trong app</a></li>
-    <li class="d-win"><a href="#win-trang-machines">Kẹt ở trang “Machines” của Tailscale</a></li>
-    <li class="d-win"><a href="#win-ket">Tailscale tắt hoặc không chạy</a></li>
-    <li><a href="#buoc-3">Bước 3 · Tạo tài khoản, đăng nhập</a></li>
+    <li><a href="#buoc-1">Bước 1 · Đăng ký Thành viên VIP</a></li>
+    <li><a href="#buoc-2">Bước 2 · Mở chart.wyckdelta.com, nhập email</a></li>
+    <li><a href="#buoc-3">Bước 3 · Nhập mã trong thư</a></li>
     <li><a href="#sau-dang-nhap">Sau khi đăng nhập</a></li>
-    <li><a href="#tai-khoan">Tài khoản: đổi mật khẩu, đăng xuất</a></li>
+    <li><a href="#tai-khoan">Tài khoản: hạn gói, gia hạn, đăng xuất</a></li>
     <li class="d-iphone d-android"><a href="#man-hinh-chinh">Đưa ra màn hình chính</a></li>
-    <li class="d-win"><a href="#win-menu">Các nút trong app Windows</a></li>
     <li><a href="#loi">Lỗi hay gặp</a></li>
     <li><a href="#hoi-dap">Câu hỏi thường gặp</a></li>
   </ol>
 </nav>
 
-<!-- =================== iPhone / Android / Mac: BƯỚC 1 =================== -->
-<section class="step d-iphone d-android d-mac" id="buoc-1">
-  <h2><i class="n">1</i><span><small>BƯỚC 1</small>Cài app Tailscale</span></h2>
-
-  <a class="big d-iphone" href="https://apps.apple.com/app/tailscale/id1470499037" target="_blank" rel="noopener">Mở Tailscale trên App Store</a>
-  <a class="big d-android" href="https://play.google.com/store/apps/details?id=com.tailscale.ipn" target="_blank" rel="noopener">Mở Tailscale trên Google Play</a>
-  <a class="big d-mac" href="https://tailscale.com/download" target="_blank" rel="noopener">Tải Tailscale<small>tailscale.com/download</small></a>
-
-  <ol class="s d-iphone">
-    <li>Bấm <span class="k">Nhận</span> để cài, rồi mở app <b>Tailscale</b>.</li>
-    <li>Bấm <span class="k">Get Started</span>.</li>
-    <li>Máy hỏi <i>“Tailscale muốn thêm cấu hình VPN”</i> → bấm <span class="k">Cho phép</span>, nhập mật mã mở máy.</li>
-    <li>Bấm <span class="k">Log in</span> → <span class="k">Sign in with Google</span> → chọn <b>Gmail cá nhân</b> của bạn.</li>
-  </ol>
-  <ol class="s d-android">
-    <li>Bấm <span class="k">Cài đặt</span>, rồi mở app <b>Tailscale</b>.</li>
-    <li>Bấm <span class="k">Get Started</span>.</li>
-    <li>Màn hình “Welcome to Tailscale” hiện ra → bấm <span class="k">Connect</span>. Máy hỏi <i>“Yêu cầu kết nối”</i> (VPN) → bấm <span class="k">OK</span>. Máy hỏi quyền thông báo → bấm <span class="k">Cho phép</span>.</li>
-    <li>Bấm <span class="k">Log in</span> → <span class="k">Sign in with Google</span> → chọn <b>Gmail cá nhân</b> của bạn.</li>
-  </ol>
-  <ol class="s d-mac">
-    <li><b>Mac</b> (cần macOS 13 trở lên): tải bản cho macOS (file .pkg), mở file để cài, rồi mở app Tailscale.<br>      Lần đầu mở, macOS chặn “phần mở rộng hệ thống” của Tailscale: vào <b>Cài đặt hệ thống</b> (System Settings) → <b>Cài đặt chung</b> (General) → <b>Login Items &amp; Extensions</b> → <b>Network Extensions</b> → bấm ⓘ → bật <b>Tailscale Network Extension</b> (macOS 14 trở xuống: <b>Quyền riêng tư &amp; bảo mật</b> (Privacy &amp; Security) → <span class="k">Allow</span> / <span class="k">Cho phép</span>), nhập mật khẩu máy. Máy hỏi thêm cấu hình VPN → bấm <span class="k">Cho phép</span>.<br>      <span class="small">Không làm được bước này thì cài Tailscale từ <b>Mac App Store</b> (cần Apple ID): bản đó chỉ hỏi cấu hình VPN. Không cài cả hai bản cùng lúc.</span><br>
-      <span class="small"><b>Máy Windows không cài được app Wyckdelta Chart</b> (máy công ty): bấm <span class="k">Download</span> bản Windows, mở file vừa tải, bấm <span class="k">Install</span>.</span></li>
-    <li>Tìm biểu tượng Tailscale: Mac ở <b>thanh menu trên cùng</b>; Windows ở <b>góc phải dưới, cạnh đồng hồ</b> (không thấy thì bấm mũi tên <b>^</b>).</li>
-    <li>Bấm vào biểu tượng (Windows: chuột phải) → <span class="k">Log in</span>.</li>
-    <li>Trình duyệt mở ra → <span class="k">Sign in with Google</span> → chọn <b>Gmail cá nhân</b> → <span class="k">Connect</span>.</li>
-  </ol>
-
-  <div class="figs d-iphone d-android">
-    <div class="fig">
-      <div class="phone dim"><div class="bar"></div>
-        <div class="dlg"><p class="d-iphone">“Tailscale” muốn thêm cấu hình VPN</p><p class="d-android">Yêu cầu kết nối<br>Tailscale muốn thiết lập kết nối VPN</p>
-          <div><span class="d-iphone">Không</span><span class="d-android">Hủy</span><span class="hl"><span class="d-iphone" style="padding:0">Cho phép</span><span class="d-android" style="padding:0;border:0">OK</span></span></div></div>
-      </div>
-      <div class="cap">Máy hỏi thì bấm nút khoanh đỏ</div>
-    </div>
-    <div class="fig">
-      <div class="phone"><div class="bar"><span>9:41</span><span class="vpn">VPN</span></div>
-        <div class="scr"><div class="tsh">Tailscale <span class="toggle hl"></span></div>
-          <div style="color:#1a9e45;font-weight:800">● Connected</div>
-          <div class="row" style="margin-top:8px"><span class="dot"></span>máy của bạn</div></div>
-      </div>
-      <div class="cap">Kết quả: công tắc xanh</div>
-    </div>
-  </div>
-  <figure class="shot d-mac" style="max-width:340px;position:relative"><img src="img/huong-dan/ts-tray.webp" width="680" height="408" loading="lazy" alt="Khay biểu tượng mở ra sau khi bấm mũi tên ^ cạnh đồng hồ Windows; biểu tượng Tailscale 9 chấm ở hàng đầu được khoanh đỏ"><span class="ring" style="left:49.4%;top:21.6%"></span></figure>
-  <div class="cap d-mac">Máy Windows: bấm ^ cạnh đồng hồ → chuột phải ô <b>9 chấm</b> (vòng đỏ) → Log in. Mac: biểu tượng Tailscale trên thanh menu trên cùng.</div>
-
-  <div class="box done"><b class="t">✔ Xong Bước 1 khi:</b> <span class="d-iphone">app Tailscale có <b>công tắc màu xanh lá</b> và chữ <b>Connected</b>.</span><span class="d-android">app Tailscale có <b>công tắc đang bật</b> (màu xanh dương) và chữ <b>Connected</b>.</span><span class="d-mac">bấm vào biểu tượng Tailscale thấy chữ <b>Connected</b>.</span></div>
-  <div class="box warn"><b>Nhớ Gmail bạn vừa chọn.</b> Bước 2 phải dùng đúng Gmail đó.</div>
-</section>
-
-<!-- =================== iPhone / Android / Mac: BƯỚC 2 =================== -->
-<section class="step d-iphone d-android d-mac" id="buoc-2">
-  <h2><i class="n">2</i><span><small>BƯỚC 2</small>Bấm link mời</span></h2>
+<!-- =================== BƯỚC 1 =================== -->
+<section class="step" id="buoc-1">
+  <h2><i class="n">1</i><span><small>BƯỚC 1</small>Đăng ký Thành viên VIP</span></h2>
+  <a class="big" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Mở kênh Telegram Wyckdelta Chart</a>
   <ol class="s">
-    <li>Mở tin nhắn, bấm vào <b>link mời</b> Wyckdelta đã gửi.<br><span class="small">Link bắt đầu bằng <b>login.tailscale.com</b></span></li>
-    <li>Nếu trang hỏi đăng nhập: bấm <span class="k">Sign in with Google</span>, chọn <b>đúng Gmail ở Bước 1</b>.</li>
-    <li>Bấm nút <span class="k">Accept</span> (có thể ghi <b>Accept invite</b>; nghĩa là “Nhận lời mời”).</li>
+    <li>Mở kênh Telegram <b>Wyckdelta Chart</b> (t.me/wyckdeltachart) bằng nút trên. Thông tin gói thành viên nằm ở <b>bài ghim</b> đầu kênh.</li>
+    <li>Nhắn Wyckdelta theo hướng dẫn trong bài ghim để đăng ký.</li>
+    <li>Gửi cho Wyckdelta <b>email bạn sẽ dùng để đăng nhập</b>. Gõ thật đúng: chỉ email này nhận được mã.</li>
+    <li>Đợi Wyckdelta báo đã kích hoạt. Từ lúc đó email của bạn vào được Wyckdelta Chart cho tới hết hạn gói.</li>
   </ol>
-  <div class="figs">
-    <div class="fig">
-      <div class="phone"><div class="bar"><span>9:41</span></div><div class="addr">🔒 login.tailscale.com</div>
-        <div class="scr" style="text-align:center"><b>Bạn được mời dùng máy</b><div style="font-weight:700;margin-top:4px">wyckdelta</div>
-          <div class="ibtn hl">Accept</div></div>
-      </div>
-      <div class="cap">Bấm <b>Accept</b></div>
-    </div>
-    <div class="fig">
-      <div class="phone"><div class="bar"><span>9:41</span><span class="vpn">VPN</span></div>
-        <div class="scr"><div class="tsh">Tailscale <span class="toggle"></span></div>
-          <div class="row"><span class="dot"></span>máy của bạn</div>
-          <div class="row hl"><span class="dot"></span><b>wyckdelta</b></div></div>
-      </div>
-      <div class="cap">Kết quả: có thêm dòng máy chủ</div>
-    </div>
-  </div>
-  <div class="box done"><b class="t">✔ Xong Bước 2 khi:</b> mở lại Tailscale, <span class="d-iphone d-android">thấy thêm dòng <b>wyckdelta</b> có chấm xanh. Đó là máy chủ Wyckdelta Chart; bấm vào dòng này sẽ thấy địa chỉ dùng ở Bước 3.</span><span class="d-mac">trong mục <b>Network Devices</b> có máy <b>wyckdelta</b>. Đó là máy chủ Wyckdelta Chart; sang Bước 3 để mở địa chỉ.</span></div>
-  <div class="box warn"><b>Link mở ra bên trong Messenger / Zalo?</b> Trình duyệt bên trong app nhắn tin không cho đăng nhập Google. Bấm <span class="k">⋯</span> → <b>Mở bằng <span class="d-iphone">Safari</span><span class="d-android d-win d-mac">Chrome</span></b> (hoặc giữ ngón tay trên link → <b>Sao chép</b> → dán vào <span class="d-iphone">Safari</span><span class="d-android d-win d-mac">trình duyệt</span>).</div>
-  <div class="box warn">Link mời <b>chỉ dùng được 1 lần, cho 1 người</b>, và hết hạn sau <b>30 ngày</b> nếu chưa dùng. Trang báo link hết hạn hoặc đã dùng → nhắn Wyckdelta xin link mới.</div>
+  <div class="box done"><b class="t">✔ Xong Bước 1 khi:</b> Wyckdelta báo email của bạn đã được kích hoạt.</div>
 </section>
 
-<!-- =================== Windows app: BƯỚC 1 =================== -->
-<section class="step d-win" id="win-1">
-  <h2><i class="n">1</i><span><small>BƯỚC 1</small>Tải và mở app Wyckdelta Chart</span></h2>
-  <a class="big" href="download/Wyckdelta.zip" download>Tải app Wyckdelta Chart cho Windows<small>Wyckdelta.zip · 3,6 MB · Windows 10 / 11</small></a>
-  <ol class="s">
-    <li>Bấm nút vàng ở trên. File <b>Wyckdelta.zip</b> nằm trong thư mục <b>Tải xuống</b> (Downloads). Trình duyệt hỏi có giữ file không thì bấm <span class="k">Giữ lại</span> (Keep).</li>
-    <li>Bấm <b>chuột phải</b> vào file <b>Wyckdelta.zip</b> → <span class="k">Giải nén tất cả…</span> (Extract All) → <span class="k">Giải nén</span>.</li>
-    <li>Thư mục mới mở ra. Bấm đúp vào <b>Wyckdelta.exe</b>.</li>
-    <li>Nếu Windows hiện khung xanh <b>“Windows đã bảo vệ PC của bạn”</b>: bấm <span class="k">Thông tin bổ sung</span> → <span class="k">Vẫn chạy</span>.</li>
-  </ol>
-  <div class="figs wide">
-    <div class="fig">
-      <div class="ss"><h4>Windows đã bảo vệ PC của bạn</h4>
-        Microsoft Defender SmartScreen đã ngăn một ứng dụng không xác định khởi động…<br><br>
-        <u class="hl">Thông tin bổ sung</u>
-        <div class="bt"><span class="solid">Không chạy</span></div></div>
-      <div class="cap">① Bấm <b>Thông tin bổ sung</b> (More info)</div>
-    </div>
-    <div class="fig">
-      <div class="ss"><h4>Windows đã bảo vệ PC của bạn</h4>
-        Ứng dụng: Wyckdelta.exe<br>Nhà phát hành: Không xác định
-        <div class="bt"><span class="hl">Vẫn chạy</span><span class="solid">Không chạy</span></div></div>
-      <div class="cap">② Bấm <b>Vẫn chạy</b> (Run anyway)</div>
-    </div>
-  </div>
-  <div class="box note">Khung xanh này chỉ hiện <b>lần đầu</b>. Windows hiện nó vì app chưa mua chứng chỉ ký số, không phải vì có virus.</div>
-  <div class="box done"><b class="t">✔ Xong Bước 1 khi:</b> thấy cửa sổ <b>Kết nối Wyckdelta Chart</b>, và trên màn hình (Desktop) có thêm biểu tượng <b>Wyckdelta Chart</b>.</div>
-  <figure class="shot"><img src="img/huong-dan/win-1-chua-cai.webp" width="760" height="701" loading="lazy" alt="Cửa sổ Kết nối Wyckdelta Chart lúc mới mở, bước 1 Cài Tailscale"></figure>
-  <div class="cap">Cửa sổ Kết nối Wyckdelta Chart lúc mới mở</div>
-</section>
-
-<!-- =================== Windows app: BƯỚC 2 =================== -->
-<section class="step d-win" id="win-2">
-  <h2><i class="n">2</i><span><small>BƯỚC 2</small>Bấm nút xanh trong app</span></h2>
-  <p>Cửa sổ <b>Kết nối Wyckdelta Chart</b> có 4 dòng. App tự kiểm tra máy bạn và chỉ mở <b>đúng dòng cần làm</b>; làm xong dòng nào, app tự đánh dấu ✓ xanh và mở dòng tiếp theo. Bạn chỉ cần làm theo 4 phần 2a → 2d dưới đây và <b>để cửa sổ app mở</b> trong lúc làm. Lỡ tắt thì bấm đúp biểu tượng <b>Wyckdelta Chart</b> trên màn hình, app tự nhận ra bạn đã làm tới đâu.</p>
-  <div class="box note en-only" data-i18n-skip>The Wyckdelta Chart app has a <b>VI | EN</b> switch at the top right of its window: click <b>EN</b> to see it in English (version 1.3.3 and later). The pictures below show the Vietnamese screen; its button names are: <b>Cài Tailscale</b> = Install Tailscale · <b>Mở lại cửa sổ cài</b> = Reopen installer · <b>Đăng nhập Tailscale</b> = Sign in to Tailscale · <b>Mở lại trang đăng nhập</b> = Reopen sign-in page · <b>Dán link mời vào đây</b> = Paste the invite link here · <b>Mở link mời</b> = Open invite link · <b>Bật Tailscale</b> = Turn on Tailscale · <b>Mở Tailscale</b> = Open Tailscale · <b>Thử lại</b> = Try again · <b>Mở Wyckdelta Chart</b> = Open Wyckdelta Chart · <b>Sao chép thông tin gửi chủ</b> = Copy info for the owner. The window title <b>Kết nối Wyckdelta Chart</b> means “Connect Wyckdelta Chart”.</div>
-
-  <h3 id="win-2a" class="sub">2a · Cài Tailscale</h3>
-  <div class="anno">
-    <figure class="shot"><img src="img/huong-dan/win-2a-cai.webp" width="760" height="766" loading="lazy" alt="Dòng 1 Cài Tailscale đang mở: cửa sổ cài Tailscale đã mở, hướng dẫn bấm Yes / Có, tích ô đồng ý, bấm Install, nút Mở lại cửa sổ cài"></figure>
-    <ol class="pins">
-      <li><i>1</i>Bấm nút xanh <span class="k b">Cài Tailscale</span> (dòng 1, như ảnh cuối Bước 1). App tự tải Tailscale (miễn phí), mở cửa sổ cài và chuyển sang như ảnh bên.</li>
-      <li><i>2</i>Windows hỏi <b>“Bạn có muốn cho phép ứng dụng này thực hiện thay đổi…?”</b> (có thể hiện trước hoặc sau khi bấm Install) → bấm <span class="k">Yes / Có</span>.</li>
-      <li><i>3</i>Trong cửa sổ cài Tailscale: tích ô đồng ý điều khoản → bấm <span class="k">Install</span> → đợi thanh chạy xong → bấm <span class="k">Close</span>.</li>
-      <li><i>4</i>Quay lại cửa sổ <b>Kết nối Wyckdelta Chart</b>. Dòng 1 có dấu ✓ là xong.</li>
-    </ol>
-  </div>
-  <div class="box note">Cài xong, Tailscale có thể <b>tự mở thêm một cửa sổ chào mừng</b> của riêng nó. Không cần làm theo cửa sổ đó: đóng lại (dấu ✕), quay về app Wyckdelta Chart. Lỡ đóng cửa sổ cài thì bấm <span class="k">Mở lại cửa sổ cài</span> trong app.</div>
-
-  <h3 id="win-2b" class="sub">2b · Đăng nhập Tailscale bằng Gmail</h3>
-  <p>Phần này hay làm khách kẹt nhất. Đọc hết 4 bước con trước khi bấm.</p>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/win-2b-dang-nhap.webp" width="760" height="716" loading="lazy" alt="Dòng 2 Bật và đăng nhập Tailscale: Tailscale chưa đăng nhập, nút xanh Đăng nhập Tailscale được đánh số 1">
-      <span class="pin" style="left:9%;top:49.8%">1</span>
-    </figure>
-    <ol class="pins">
-      <li><i>1</i>Bấm nút xanh <span class="k b">Đăng nhập Tailscale</span>. Trình duyệt mặc định của máy (Chrome, Edge…) tự mở trang đăng nhập của Tailscale.</li>
-    </ol>
-  </div>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/ts-sign-in.webp" width="760" height="1038" loading="lazy" alt="Trang đăng nhập Tailscale trên trình duyệt: ô Enter your email, nút Sign in, chữ OR, các nút Sign in with Google, Microsoft, GitHub, Apple, passkey; nút Sign in with Google được đánh số 2">
-      <span class="pin" style="left:16%;top:37.2%">2</span>
-    </figure>
-    <ol class="pins" start="2">
-      <li><i>2</i>Trên trang <b>tailscale</b> trong trình duyệt, bấm <span class="k">Sign in with Google</span>, rồi chọn <b>Gmail cá nhân</b> của bạn. Nhớ Gmail này: link mời ở phần 2c phải mở bằng đúng Gmail đó.</li>
-      <li><i>3</i><b>Lần đầu dùng Tailscale</b>, trang sẽ hỏi thêm vài câu để tạo tài khoản Tailscale (ví dụ chọn <b>Personal use</b>, dùng cá nhân). Cứ chọn rồi bấm tiếp, miễn phí, không cần thẻ.</li>
-      <li><i>4</i>Trang hỏi có cho máy tính này vào mạng không thì bấm <span class="k">Connect</span>. Quay lại app: dòng 2 có dấu ✓ và ghi Gmail của bạn là xong.</li>
-    </ol>
-  </div>
-
-  <div class="box warn" id="win-trang-machines"><b>Trình duyệt hiện trang “Machines” / “Add your first device” mà app vẫn quay mãi ở dòng 2?</b><br>
-    Đây là chỗ khách hay kẹt nhất. Trang đó là <b>trang quản trị</b> của Tailscale: tài khoản Tailscale đã tạo xong, nhưng <b>máy tính của bạn chưa được nối vào</b>. Ở trang đó không có gì cần bấm (đừng bấm <b>Add device</b>, đừng tải thêm gì). Làm như sau:
-    <ol class="s">
-      <li>Quay về cửa sổ <b>Kết nối Wyckdelta Chart</b>, bấm <span class="k">Mở lại trang đăng nhập</span> (ảnh dưới, số 1).</li>
-      <li>Trình duyệt mở lại trang Tailscale. Lần này Gmail đã đăng nhập sẵn nên trang chỉ hỏi nối máy: bấm <span class="k">Connect</span>.</li>
-      <li>Đợi vài giây, dòng 2 trong app có dấu ✓.</li>
-    </ol>
-    Đã bấm Accept link mời trên trang đó rồi thì không cần link mới: khi máy nối xong, app tự đánh dấu cả dòng 3.
-  </div>
-  <div class="figs wide">
-    <div class="fig">
-      <div class="tsweb"><div class="tsnav"><b>tailscale</b><span>Machines</span><span>Apps</span><span>Users</span></div>
-        <h4>Machines</h4><p>Manage the devices connected to your tailnet.</p>
-        <div class="tscard"><b>Add your first device</b><p>How to connect devices to your secure, private network</p><span class="tsbtn">Add first device</span></div>
-        <span class="nope">✕</span></div>
-      <div class="cap">Trang quản trị Tailscale: <b>chưa xong</b>, quay về app</div>
-    </div>
-  </div>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/win-2b-mo-lai.webp" width="760" height="831" loading="lazy" alt="Dòng 2 đang chờ: Trình duyệt đã mở trang đăng nhập Tailscale, ba bước Sign in with Google, Connect, quay lại app; dòng nhắc vàng về trang Machines; nút Mở lại trang đăng nhập được đánh số 1">
-      <span class="pin" style="left:9%;top:67.3%">1</span>
-    </figure>
-    <ol class="pins">
-      <li><i>1</i><span class="k">Mở lại trang đăng nhập</span>: bấm khi lỡ đóng tab trình duyệt, khi trình duyệt hiện trang Machines, hoặc khi đợi quá 1 phút mà dòng 2 chưa có ✓.</li>
-    </ol>
-  </div>
-  <div class="box note">Link đăng nhập Tailscale dùng được 7 ngày, bấm lại nút này vẫn mở đúng link đó. Trang Tailscale báo lỗi hoặc link hết hạn: <b>khởi động lại máy tính</b>, mở lại Wyckdelta Chart rồi bấm <span class="k b">Đăng nhập Tailscale</span>, Tailscale sẽ tạo link mới.</div>
-
-  <h3 id="win-2c" class="sub">2c · Nhận lời mời của chủ</h3>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/win-2c-link-moi.webp" width="760" height="856" loading="lazy" alt="Dòng 3 Nhận lời mời của chủ: ô Dán link mời vào đây được đánh số 1, nút xanh Mở link mời được đánh số 2, dòng nhắc chọn đúng Gmail">
-      <span class="pin" style="left:9%;top:59.2%">1</span>
-      <span class="pin" style="left:91%;top:53.8%">2</span>
-    </figure>
-    <ol class="pins">
-      <li><i>1</i>Mở tin nhắn Wyckdelta gửi (Messenger / Zalo), bấm <b>chuột phải</b> vào link mời (bắt đầu bằng <b>https://login.tailscale.com</b>) → <b>Sao chép liên kết</b> (Copy link). Bấm vào ô <b>Dán link mời vào đây</b> → <b>Ctrl+V</b>.</li>
-      <li><i>2</i>Bấm <span class="k b">Mở link mời</span>. Trên trang Tailscale mở ra, bấm <span class="k">Accept</span>.</li>
-    </ol>
-  </div>
-  <div class="box warn">Trang hỏi đăng nhập thì chọn <b>đúng Gmail</b> app ghi trong dòng vàng (Gmail của dòng 2). Đừng dùng email công ty. Link mời chỉ dùng được 1 lần.</div>
-
-  <h3 id="win-2d" class="sub">2d · Kết nối tới Wyckdelta Chart</h3>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/win-2d-san-sang.webp" width="760" height="731" loading="lazy" alt="Cả 4 dòng có dấu tích xanh, dòng 4 ghi Kết nối tốt (bảo mật HTTPS), nút lớn Mở Wyckdelta Chart được đánh số 1">
-      <span class="pin" style="left:7%;top:72.7%">1</span>
-    </figure>
-    <ol class="pins">
-      <li><i>1</i>App tự kiểm tra đường tới máy chủ. Đủ 4 dấu ✓, app <b>tự mở trang Wyckdelta Chart sau khoảng 1 giây</b>. Không tự mở thì bấm nút lớn <span class="k b">Mở Wyckdelta Chart</span>. Sang Bước 3 để tạo tài khoản.</li>
-    </ol>
-  </div>
-  <div class="box warn"><b>Dòng 4 báo đỏ “Đã thấy máy chủ nhưng chưa vào được”?</b> Làm lần lượt như app ghi: tắt rồi bật lại Tailscale (chuột phải biểu tượng Tailscale cạnh đồng hồ → bấm dòng <b>Tailscale</b> trên cùng để tắt, bấm lần nữa để bật lại, thấy <a href="#win-ket">✓ Connected</a>), tắt VPN khác nếu có, rồi bấm <span class="k b">Thử lại</span>. Vẫn không được thì bấm <span class="k">Sao chép thông tin gửi chủ</span> và gửi cho Wyckdelta.</div>
-  <div class="box done"><b class="t">✔ Xong Bước 2 khi:</b> cả 4 dòng có dấu ✓ xanh và hiện nút lớn <b>Mở Wyckdelta Chart</b>.</div>
-
-  <h3 id="win-ket" class="sub">Dòng 2 báo Tailscale tắt hoặc chưa chạy</h3>
-  <div class="shots">
-    <div><figure class="shot"><img src="img/huong-dan/win-2-dang-tat.webp" width="760" height="600" loading="lazy" alt="Dòng 2 báo Tailscale đang tắt, nút xanh Bật Tailscale"><span class="pin" style="left:9%;top:54.7%">1</span></figure>
-      <div class="cap">“Tailscale đang <b>tắt</b>”: bấm <b>Bật Tailscale</b></div></div>
-    <div><figure class="shot"><img src="img/huong-dan/win-2-chua-chay.webp" width="760" height="687" loading="lazy" alt="Dòng 2 có dấu chấm than vàng: Tailscale đã cài nhưng chưa chạy, nút xanh Mở Tailscale"><span class="pin" style="left:9%;top:47.6%">1</span></figure>
-      <div class="cap">“Tailscale đã cài nhưng <b>chưa chạy</b>”: bấm <b>Mở Tailscale</b></div></div>
-  </div>
-  <ol class="s">
-    <li>Bấm nút xanh trong app (số 1 trên ảnh), đợi 30 giây.</li>
-    <li>Vẫn vậy: <b>khởi động lại máy tính</b> (Start → Nguồn → Khởi động lại), rồi mở lại <b>Wyckdelta Chart</b> bằng biểu tượng trên màn hình.</li>
-    <li>Máy có app VPN khác (Cloudflare WARP, FortiClient, VPN công ty…) hoặc phần mềm diệt virus chặn mạng: tắt VPN đó, rồi thử lại. Máy chỉ chạy được một VPN một lúc.</li>
-    <li>Cách tự làm bằng tay: bấm mũi tên <span class="k">^</span> cạnh đồng hồ góc phải dưới → bấm <b>chuột phải</b> vào biểu tượng Tailscale (ô <b>9 chấm</b>, ảnh trái) → menu Tailscale hiện ra (ảnh phải). Chưa đăng nhập thì bấm <span class="k">Log in</span>; đang tắt thì bấm dòng trên cùng <b>Tailscale</b> cho có dấu ✓ và chữ <b>Connected</b>.</li>
-  </ol>
-  <div class="shots">
-    <div><figure class="shot"><img src="img/huong-dan/ts-tray.webp" width="680" height="408" loading="lazy" alt="Khay biểu tượng mở ra sau khi bấm mũi tên ^ cạnh đồng hồ Windows; biểu tượng Tailscale 9 chấm ở hàng đầu được khoanh đỏ"><span class="ring" style="left:49.4%;top:21.6%"></span></figure>
-      <div class="cap">Bấm <b>^</b> cạnh đồng hồ: biểu tượng Tailscale là ô <b>9 chấm</b> (vòng đỏ)</div></div>
-    <div><figure class="shot"><img src="img/huong-dan/ts-menu.webp" width="1140" height="744" loading="lazy" alt="Menu Tailscale trên Windows khi đã xong: dòng trên cùng có dấu tích, chữ Tailscale và Connected được đánh số 1; dưới là Gmail, This device, Network devices, Exit nodes, Preferences, About, Exit"><span class="pin" style="left:32%;top:10%">1</span></figure>
-      <div class="cap">Menu Tailscale khi đã xong: dòng đầu có <b>✓ Tailscale · Connected</b> (số 1) và Gmail của bạn</div></div>
-  </div>
-  <div class="box note">Đã làm hết vẫn kẹt: bấm <span class="k">Sao chép thông tin gửi chủ</span> ở dưới cùng cửa sổ app, dán vào tin nhắn gửi Wyckdelta, kèm ảnh chụp cả màn hình (phím <b>Windows + Shift + S</b>).</div>
-</section>
-
-<!-- =================== iPhone / Android / Mac: BƯỚC 3 =================== -->
-<section class="step" id="buoc-3">
-  <h2><i class="n">3</i><span><small>BƯỚC 3</small>Mở Wyckdelta Chart, tạo tài khoản</span></h2>
-
-  <p class="d-win">App Wyckdelta Chart tự mở trang Wyckdelta Chart khi đủ 4 dấu ✓ (hoặc bấm <span class="k b">Mở Wyckdelta Chart</span>). Trang trong app giống hệt trang trên trình duyệt bên dưới.</p>
-  <p class="d-iphone d-android d-mac"><b>Trước tiên:</b> mở app Tailscale, kiểm tra đang <b>bật</b> (công tắc xanh / Connected). Địa chỉ dưới đây <b>chỉ mở được khi Tailscale đang bật</b>.</p>
+<!-- =================== BƯỚC 2 =================== -->
+<section class="step" id="buoc-2">
+  <h2><i class="n">2</i><span><small>BƯỚC 2</small>Mở chart.wyckdelta.com, nhập email</span></h2>
 
   <div class="addrcard" id="addr">
     <div class="lbl">Địa chỉ Wyckdelta Chart (gõ đúng như sau, hoặc bấm nút)</div>
-    <code>https://wyckdelta.tail65e625.ts.net</code>
+    <code>https://chart.wyckdelta.com</code>
     <div class="acts">
-      <a class="btn gold" href="https://wyckdelta.tail65e625.ts.net/" target="_blank" rel="noopener">Mở Wyckdelta Chart</a>
+      <a class="btn gold" href="https://chart.wyckdelta.com/" target="_blank" rel="noopener">Mở Wyckdelta Chart</a>
       <button class="btn" type="button" id="copyAddr">Sao chép địa chỉ</button>
     </div>
-    <div class="ok" role="status" aria-live="polite">Đã sao chép. Dán vào thanh địa chỉ<span class="d-iphone"> Safari</span><span class="d-android"> Chrome</span><span class="d-mac d-win"> trình duyệt</span> rồi bấm Đi / Enter.</div>
+    <div class="ok" role="status" aria-live="polite">Đã sao chép. Dán vào thanh địa chỉ<span class="d-iphone"> Safari</span><span class="d-android"> Chrome</span><span class="d-pc"> trình duyệt</span> rồi bấm Đi / Enter.</div>
   </div>
-  <div class="d-iphone d-android" style="margin-top:14px">
-    <b>Hoặc lấy địa chỉ ngay trong app Tailscale:</b>
-    <ol class="s">
-      <li>Mở app <b>Tailscale</b>. Trong danh sách máy, bấm vào dòng <b>wyckdelta</b> (có chấm xanh).</li>
-      <li>Màn hình chi tiết hiện ra như ảnh dưới. <span class="d-iphone">Bấm nút <b>sao chép</b> (khoanh đỏ) ở dòng</span><span class="d-android">Bấm vào dòng</span> <b>wyckdelta.tail65e625.ts.net</b> · MagicDNS <span class="d-android">(mục <b>Tailscale addresses</b>) để sao chép</span>.</li>
-      <li>Mở <b class="d-iphone">Safari</b><b class="d-android">Chrome</b>, bấm vào thanh địa chỉ, gõ <b>https://</b> rồi dán (giữ ngón tay → <span class="k">Dán</span>) ngay sau đó, bấm <span class="k">Đi</span>.<br>
-        <span class="small">Phải có <b>https://</b> ở đầu: chỉ dán mỗi tên máy thì trình duyệt có thể không mở được.</span></li>
-    </ol>
-    <figure class="shot" style="max-width:420px"><img src="img/huong-dan/ts-may-wyckdelta.webp" width="780" height="334" loading="lazy" alt="App Tailscale trên iPhone, màn hình chi tiết máy wyckdelta đang Connected, dòng wyckdelta.tail65e625.ts.net MagicDNS với nút sao chép được khoanh đỏ"></figure>
-    <div class="cap">App Tailscale → bấm <b>wyckdelta</b> → nút sao chép địa chỉ<span class="d-android"> (ảnh chụp trên iPhone, Android có màn hình tương tự)</span></div>
-  </div>
+  <p class="small">Mở bằng <span class="d-iphone"><b>Safari</b> (để sau này đưa được ra màn hình chính)</span><span class="d-android"><b>Chrome</b></span><span class="d-pc"><b>Chrome</b>, <b>Edge</b> hoặc <b>Safari</b></span>, không mở bên trong Messenger / Zalo / Telegram: trình duyệt bên trong các app đó hay quên đăng nhập.</p>
 
-  <p class="small">Mở bằng <span class="d-iphone"><b>Safari</b> (để sau này đưa được ra màn hình chính)</span><span class="d-android"><b>Chrome</b></span><span class="d-mac"><b>Chrome</b>, <b>Edge</b> hoặc <b>Safari</b></span><span class="d-win"><b>Chrome</b> hoặc <b>Edge</b></span>, không mở bên trong Messenger / Zalo. Thanh địa chỉ có biểu tượng ổ khoá 🔒 và tên <b>wyckdelta.tail65e625.ts.net</b> là đúng trang. Địa chỉ cũ (trước 20/11/2026) đã ngừng dùng: xoá dấu trang hoặc biểu tượng cũ, mở lại bằng địa chỉ mới.</p>
-
-  <h3 id="tao-tai-khoan" style="margin:20px 0 4px;font-size:18px">Lần đầu: tự tạo tài khoản</h3>
-  <p>Lần đầu mở, trang hiện ngay khung <b>Tạo tài khoản</b>. Tên đăng nhập và mật khẩu do <b>bạn tự đặt</b>, không ai gửi cho bạn.</p>
-  <div class="box warn"><b>Trang chỉ hiện Đăng nhập, không có khung Tạo tài khoản?</b> Trang chưa nhận ra Tailscale của bạn: bật Tailscale (xanh), mở đúng <b>https://wyckdelta.tail65e625.ts.net</b> (có https://, không dùng địa chỉ dạng số 100.x). Vẫn vậy thì inbox Wyckdelta.</div>
+  <p>Trang đăng nhập hiện ra như ảnh. Trang này do <b>Cloudflare Access</b> (lớp bảo vệ của Wyckdelta Chart) hiển thị và chỉ có tiếng Anh.</p>
   <div class="anno">
     <figure class="shot">
-      <img src="img/huong-dan/dang-ky.webp" width="780" height="1328" loading="lazy" alt="Trang Tạo tài khoản Wyckdelta Chart: dòng xanh Bạn vào bằng Tailscale kèm Gmail và số ngày dùng thử, ô Tên đăng nhập, Tên hiển thị, Mật khẩu, Nhập lại mật khẩu, nút xanh Tạo tài khoản và vào chart">
-      <span class="pin" style="left:6%;top:23.6%">1</span>
-      <span class="pin" style="left:6%;top:35.7%">2</span>
-      <span class="pin" style="left:6%;top:46.7%">3</span>
-      <span class="pin" style="left:6%;top:57.7%">4</span>
-      <span class="pin" style="left:6%;top:68.7%">5</span>
-      <span class="pin" style="left:6%;top:77.6%">6</span>
+      <img src="img/huong-dan/cf-dang-nhap.webp" width="780" height="940" loading="lazy" alt="Trang đăng nhập Cloudflare Access của Wyckdelta Chart: dòng Log in to Wyckdelta Chart, nút Cloudflare, chữ or, ô Email và nút xanh Send login code">
+      <span class="pin" style="left:4.5%;top:49.6%">1</span>
+      <span class="pin" style="left:4.5%;top:74.5%">2</span>
+      <span class="pin" style="left:4.5%;top:85.5%">3</span>
     </figure>
     <ol class="pins">
-      <li><i>1</i><b>Dòng xanh</b> <q>Bạn vào bằng Tailscale … · dùng thử 30 ngày</q>: Gmail bạn dùng cho Tailscale và số ngày dùng thử. Mỗi Gmail Tailscale chỉ tạo được <b>1 tài khoản</b> Wyckdelta Chart.</li>
-      <li><i>2</i><b>Tên đăng nhập</b>: tự đặt, 2 – 32 ký tự, chỉ gồm <b>chữ thường a-z, số 0-9, dấu chấm, gạch dưới, gạch ngang</b> (không dấu, không dấu cách). Đây không phải Gmail. Ghi lại để lần sau đăng nhập.</li>
-      <li><i>3</i><b>Tên hiển thị</b>: tên bạn muốn hiện trong app, gõ có dấu được. Bỏ trống thì dùng tên đăng nhập.</li>
-      <li><i>4</i><b>Mật khẩu</b>: tự đặt, <b>ít nhất 8 ký tự</b>, phân biệt hoa / thường.</li>
-      <li><i>5</i><b>Nhập lại mật khẩu</b>: gõ lại đúng như ô trên.</li>
-      <li><i>6</i>Bấm <span class="k b">Tạo tài khoản và vào chart</span>. Trang tự đăng nhập và mở biểu đồ. Máy hỏi có lưu mật khẩu không thì bấm <b>Lưu</b>.</li>
+      <li><i>1</i>Nút <b>Cloudflare</b>: chỉ dành cho quản trị. <b>Bạn không bấm nút này.</b></li>
+      <li><i>2</i>Ô <b>Email</b>: gõ đúng email đã kích hoạt ở Bước 1 (không dấu cách thừa).</li>
+      <li><i>3</i>Bấm <span class="k b">Send login code</span> (gửi mã đăng nhập). Trang chuyển sang chỗ nhập mã.</li>
     </ol>
   </div>
-  <div class="box done"><b class="t">✔ Xong Bước 3 khi:</b> khung tạo tài khoản biến mất và hiện biểu đồ (xem <a href="#sau-dang-nhap">Sau khi đăng nhập</a>).</div>
+  <p class="small">Thanh địa chỉ lúc này hiện <b>throbbing-night-0b59.cloudflareaccess.com</b>: đó đúng là trang đăng nhập của Wyckdelta Chart.</p>
+</section>
 
-  <h3 id="dang-nhap" style="margin:20px 0 4px;font-size:18px">Những lần sau: đăng nhập</h3>
-  <p>Mỗi thiết bị giữ đăng nhập 30 ngày. Khi trang hỏi lại, hoặc khi dùng thiết bị khác, nhập tên đăng nhập và mật khẩu <b>bạn đã tạo</b>. Đã có tài khoản mà trang vẫn hiện khung Tạo tài khoản thì bấm <span class="k">Đăng nhập</span> ở cuối khung.</p>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/dang-nhap.webp" width="780" height="953" loading="lazy" alt="Trang đăng nhập Wyckdelta Chart: logo, tiêu đề Đăng nhập, ô Tên đăng nhập, ô Mật khẩu, nút Đăng nhập màu xanh, nút chọn ngôn ngữ ở góc phải trên">
-      <span class="pin" style="left:66%;top:7%">1</span>
-      <span class="pin" style="left:6%;top:45.8%">2</span>
-      <span class="pin" style="left:6%;top:61.2%">3</span>
-      <span class="pin" style="left:6%;top:73.6%">4</span>
-    </figure>
-    <ol class="pins">
-      <li><i>1</i><b>Ngôn ngữ</b>: bấm để đổi Tiếng Việt / English. Không bắt buộc.</li>
-      <li><i>2</i><b>Tên đăng nhập</b>: tên bạn đã tạo, <b>chữ thường, không dấu, không dấu cách</b>. Đây không phải Gmail.</li>
-      <li><i>3</i><b>Mật khẩu</b>: gõ đúng từng ký tự (phân biệt hoa / thường). <span class="d-iphone d-android">Gõ chậm, kiểm tra chữ hoa / thường.</span><span class="d-mac d-win">Kiểm tra phím Caps Lock đang tắt.</span></li>
-      <li><i>4</i>Bấm <span class="k b">Đăng nhập</span>.</li>
-    </ol>
-  </div>
-
-  <h3 style="margin:20px 0 4px;font-size:18px">Gmail Tailscale này đã có tài khoản</h3>
-  <div class="anno">
-    <figure class="shot">
-      <img src="img/huong-dan/dang-ky-da-co.webp" width="780" height="1116" loading="lazy" alt="Trang đăng nhập Wyckdelta Chart với dòng đỏ: Tailscale đã có tài khoản, đăng nhập bằng tài khoản đó; ô Tên đăng nhập đã điền sẵn, ô Mật khẩu, nút Đăng nhập">
-      <span class="pin" style="left:6%;top:39.1%">1</span>
-      <span class="pin" style="left:6%;top:55.1%">2</span>
-      <span class="pin" style="left:6%;top:68.2%">3</span>
-      <span class="pin" style="left:6%;top:78.8%">4</span>
-    </figure>
-    <ol class="pins">
-      <li><i>1</i><b>Dòng đỏ</b> <q>Tailscale … đã có tài khoản …: đăng nhập bằng tài khoản đó</q>: Gmail này đã tạo tài khoản trước đây, không tạo thêm được.</li>
-      <li><i>2</i><b>Tên đăng nhập</b>: trang điền sẵn tên tài khoản đó.</li>
-      <li><i>3</i><b>Mật khẩu</b>: mật khẩu bạn đã đặt lúc tạo. Quên thì nhắn Wyckdelta đặt lại.</li>
-      <li><i>4</i>Bấm <span class="k b">Đăng nhập</span>. Hết hạn hay bị khoá thì inbox Wyckdelta.</li>
-    </ol>
-  </div>
-
-  <div class="box warn"><b>Gõ sai?</b> Dòng chữ đỏ hiện ngay dưới nút cho biết lý do. Xem bảng <a href="#loi-dang-nhap">thông báo trên trang</a> ngay bên dưới.</div>
-
-  <h3 id="loi-dang-nhap" style="margin:20px 0 4px;font-size:18px">Thông báo trên trang và cách xử lý</h3>
-  <div class="anno">
-    <figure class="shot"><img src="img/huong-dan/dang-nhap-loi.webp" width="780" height="953" loading="lazy" alt="Trang đăng nhập báo dòng chữ đỏ: sai tên đăng nhập hoặc mật khẩu"></figure>
-    <table class="err">
-      <thead><tr><th>Dòng chữ đỏ</th><th>Nghĩa là gì, làm gì</th></tr></thead>
-      <tbody>
-        <tr><td colspan="2"><b>Khi tạo tài khoản</b></td></tr>
-        <tr><td><q>chỉ tạo được tài khoản qua lời mời Tailscale, khi Wyckdelta Chart mở đăng ký</q></td><td>Trang không nhận ra Tailscale của bạn. Bật Tailscale (xanh), mở đúng <b>https://wyckdelta.tail65e625.ts.net</b> (có https://, không dùng địa chỉ dạng số 100.x). Vẫn báo thì inbox Wyckdelta.</td></tr>
-        <tr><td><q>tên đăng nhập đã có</q></td><td>Người khác đã dùng tên này: chọn tên khác.</td></tr>
-        <tr><td><q>tên đăng nhập: 2-32 ký tự a-z 0-9 _ . -</q></td><td>Tên có dấu tiếng Việt, dấu cách ở giữa, ký tự khác (vd. @ của Gmail), hoặc ngắn hơn 2 / dài hơn 32 ký tự. Chỉ dùng chữ không dấu, số, dấu chấm, gạch dưới, gạch ngang.</td></tr>
-        <tr><td><q>mật khẩu ít nhất 8 ký tự</q></td><td>Đặt mật khẩu dài hơn.</td></tr>
-        <tr><td><q>Hai mật khẩu không giống nhau</q></td><td>Ô Nhập lại mật khẩu khác ô Mật khẩu: gõ lại cả hai.</td></tr>
-        <tr><td><q>Tailscale này đã có tài khoản …: đăng nhập bằng tài khoản đó</q></td><td>Mỗi Gmail Tailscale chỉ 1 tài khoản. Đăng nhập bằng tài khoản đã có (xem ảnh ở trên).</td></tr>
-        <tr><td><q>tài khoản Tailscale này đã bị xoá khỏi Wyckdelta Chart, inbox Wyckdelta</q></td><td>Inbox Wyckdelta.</td></tr>
-        <tr><td><q>quá nhiều lượt đăng ký, thử lại sau</q></td><td>Đợi một lúc rồi bấm lại.</td></tr>
-        <tr><td><q>quá nhiều yêu cầu đăng nhập, thử lại sau 1 phút</q></td><td>Bấm quá nhiều lần trong 1 phút. Đợi 1 phút rồi bấm lại.</td></tr>
-        <tr><td colspan="2"><b>Khi đăng nhập</b></td></tr>
-        <tr><td><q>sai tên đăng nhập hoặc mật khẩu</q></td><td>Gõ lại: tên chữ thường, không dấu cách; mật khẩu đúng hoa / thường. Quên mật khẩu thì nhắn Wyckdelta đặt lại.</td></tr>
-        <tr><td><q>sai quá nhiều lần, thử lại sau 10 phút</q></td><td>Sai 5 lần trong vòng 10 phút nên bị tạm khoá: lúc này gõ đúng mật khẩu cũng bị từ chối. Đợi đủ 10 phút rồi thử lại.</td></tr>
-        <tr><td><q>tài khoản khách đã hết hạn, inbox Wyckdelta để gia hạn</q></td><td>Hết thời gian dùng thử (dòng này chỉ hiện khi mật khẩu đã đúng). Inbox Wyckdelta để gia hạn.</td></tr>
-        <tr><td><q>tài khoản đã bị khoá, inbox Wyckdelta</q></td><td>Tài khoản đang bị tạm khoá. Inbox Wyckdelta.</td></tr>
-        <tr><td><q>Load failed</q>, <q>Failed to fetch</q> hoặc <q>Lỗi 502</q></td><td>Mạng chập chờn, Tailscale vừa tắt, hoặc máy chủ đang khởi động lại. Kiểm tra Tailscale đang xanh, đợi 10 – 20 giây rồi bấm lại.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small">Nếu trang đăng nhập <b>không hiện ra</b> (trang trắng, quay mãi, hoặc báo “không tìm thấy máy chủ”), lỗi nằm ở Tailscale chứ không phải tài khoản: xem <a href="#loi">Lỗi hay gặp</a>.</p>
+<!-- =================== BƯỚC 3 =================== -->
+<section class="step" id="buoc-3">
+  <h2><i class="n">3</i><span><small>BƯỚC 3</small>Nhập mã trong thư</span></h2>
+  <ol class="s">
+    <li>Trang báo <q>A code has been emailed to you</q> (đã gửi mã vào email của bạn). <b>Giữ nguyên trang này.</b></li>
+    <li>Mở hộp thư của email vừa nhập. Thư gửi từ <b>noreply@notify.cloudflare.com</b>. Không thấy trong Hộp thư đến thì xem mục <b>Spam / Quảng cáo</b>.</li>
+    <li>Sao chép mã trong thư, quay lại trang đăng nhập, dán vào ô mã rồi bấm <span class="k b">Sign in</span> (đăng nhập).</li>
+  </ol>
+  <div class="box warn"><b>Mã chỉ dùng được 1 lần và hết hạn sau 10 phút.</b> Bấm gửi mã lần nữa thì mã cũ hết tác dụng: luôn dùng mã trong thư <b>mới nhất</b>.</div>
+  <div class="box done"><b class="t">✔ Xong Bước 3 khi:</b> trang đăng nhập biến mất và hiện biểu đồ (xem <a href="#sau-dang-nhap">Sau khi đăng nhập</a>).</div>
+  <p class="small">Nhập mã mà trang báo lỗi, hoặc không nhận được thư: xem <a href="#loi">Lỗi hay gặp</a>.</p>
 </section>
 
 <!-- =================== Sau khi đăng nhập =================== -->
 <section class="step" id="sau-dang-nhap">
   <h2><i class="n alt">✓</i><span><small>SAU KHI ĐĂNG NHẬP</small>Bạn sẽ thấy gì</span></h2>
-  <div class="anno">
+  <div class="anno pc-solo">
     <figure class="shot tall d-iphone d-android"><img src="img/huong-dan/sau-dang-nhap.webp" width="780" height="1688" loading="lazy" alt="Màn hình Wyckdelta Chart sau khi đăng nhập trên điện thoại: biểu đồ nến vàng GC 1 phút, khối lượng, dòng giá mua bán, thanh dưới có mã GCZ6, khung 1m, nút vẽ, chỉ báo và menu"></figure>
     <div>
-      <p>Biểu đồ hiện ngay. <span class="d-iphone d-android">Thanh dưới cùng có:</span><span class="d-mac d-win">Bản máy tính chia làm 4 vùng:</span></p>
-      <table class="m d-mac d-win">
+      <p>Biểu đồ hiện ngay. <span class="d-iphone d-android">Thanh dưới cùng có:</span><span class="d-pc">Bản máy tính chia làm 4 vùng:</span></p>
+      <table class="m d-pc">
         <tr><td>Thanh trên cùng</td><td>Từ trái sang: ô <b>mã</b> (bấm hoặc Ctrl+K để tìm GC, ES, NQ, BTC…), các <b>khung thời gian</b> (1m, 5m, 15m, 1h…), <b>loại biểu đồ</b> (Nến, Footprint, Heatmap, GEX…), <b>chỉ báo</b>, <b>cảnh báo giá</b>; bên phải là bố cục nhiều chart, cài đặt, toàn màn hình, chụp ảnh và ô <a href="#tai-khoan">tên tài khoản</a>.</td></tr>
         <tr><td>Cột trái</td><td>Công cụ vẽ: đường xu hướng, vùng giá, Fibonacci…</td></tr>
         <tr><td>Cột phải</td><td>Danh sách theo dõi và các bảng phụ.</td></tr>
@@ -743,27 +416,43 @@ footer p { margin: 6px 0; }
         <tr><td>fx</td><td>Thêm chỉ báo: Volume Profile, VWAP, CVD, mức GEX…</td></tr>
         <tr><td>•••</td><td>Loại biểu đồ (Nến, Footprint, Heatmap, GEX…), cảnh báo, danh sách theo dõi, <b>Cài đặt</b> (trong đó có ngôn ngữ, múi giờ) và <a href="#tai-khoan">Tài khoản</a>.</td></tr>
       </table>
-      <div class="box note"><b>Phiên đăng nhập giữ 30 ngày kể từ lúc đăng nhập</b> trên thiết bị đó: trong thời gian này mở ra là vào thẳng biểu đồ. Hết 30 ngày, khi đổi mật khẩu, hoặc khi tài khoản dùng thử hết hạn thì phải đăng nhập lại. <span class="d-iphone">Biểu tượng trên màn hình chính có thể hỏi đăng nhập thêm một lần, dù Safari đã đăng nhập.</span> Mỗi thiết bị (điện thoại, máy tính) đăng nhập riêng một lần; bố cục, chỉ báo và hình vẽ của bạn tự đồng bộ giữa các thiết bị.</div>
-      <div class="box note"><b>Những lần sau</b> chỉ cần 2 việc: <span class="d-iphone d-android d-mac">bật Tailscale (công tắc xanh) → mở Wyckdelta Chart.</span><span class="d-win">bấm đúp biểu tượng <b>Wyckdelta Chart</b> trên màn hình. Tailscale tự bật cùng Windows; nếu nó đang tắt, app hiện nút <b>Bật Tailscale</b>.</span></div>
+      <div class="box note"><b>Mỗi trình duyệt giữ đăng nhập 1 tuần.</b> Trong thời gian này mở https://chart.wyckdelta.com là vào thẳng biểu đồ. Hết 1 tuần, hoặc khi dùng máy khác, trang hỏi email lại: làm lại <a href="#buoc-2">Bước 2</a> và <a href="#buoc-3">Bước 3</a> để nhận mã mới. Bố cục, chỉ báo và hình vẽ của bạn đi theo email, tự đồng bộ giữa các máy.</div>
     </div>
   </div>
 </section>
 
 <!-- =================== Tài khoản =================== -->
 <section class="step" id="tai-khoan">
-  <h2><i class="n q">👤</i><span><small>TÀI KHOẢN CỦA BẠN</small>Đổi mật khẩu, đăng xuất, xem hạn dùng thử</span></h2>
-  <div class="anno">
-    <figure class="shot d-iphone d-android"><img src="img/huong-dan/tai-khoan.webp" width="780" height="522" loading="lazy" alt="Mục Tài khoản trong Cài đặt: tên tài khoản, nút Đổi mật khẩu và Đăng xuất"></figure>
-    <div>
-      <ol class="s">
-        <li><span class="d-iphone d-android">Bấm <span class="k">•••</span> ở góc phải dưới → <span class="k">Tài khoản</span> → kéo xuống cuối trang, tới mục <b>TÀI KHOẢN</b> (như ảnh).</span><span class="d-mac d-win">Bản máy tính: bấm ô <b>tên tài khoản</b> (vòng tròn có chữ cái đầu tên bạn) ở góc phải trên cùng. Trên điện thoại: <span class="k">•••</span> → <span class="k">Tài khoản</span>.</span></li>
-        <li><span class="k">Đổi mật khẩu</span>: nhập mật khẩu hiện tại, rồi mật khẩu mới (ít nhất 8 ký tự). Đổi xong, các máy khác của bạn phải đăng nhập lại.</li>
-        <li><span class="k">Đăng xuất</span>: dùng khi đăng nhập trên máy của người khác.</li>
-        <li>Tài khoản dùng thử hiện <b>số ngày còn lại</b> (máy tính: ngay cạnh tên bạn; điện thoại: dòng <b>Tài khoản khách: còn lại</b> trong Cài đặt). Sắp hết hạn thì nhắn Wyckdelta để gia hạn.</li>
-      </ol>
-      <div class="box warn">Tài khoản là của riêng bạn: không đưa mật khẩu cho người khác. Mỗi người cần link mời và tài khoản riêng.</div>
-    </div>
+  <h2><i class="n q">👤</i><span><small>TÀI KHOẢN CỦA BẠN</small>Hạn gói, gia hạn, đăng xuất</span></h2>
+  <p><span class="d-iphone d-android">Bấm <span class="k">•••</span> ở góc phải dưới → <span class="k">Tài khoản</span>. Trang Cài đặt mở ra (ảnh ghép phần đầu và phần cuối trang).</span><span class="d-pc">Bấm ô <b>tên tài khoản</b> (vòng tròn có chữ cái đầu tên bạn) ở góc phải trên cùng.</span></p>
+  <div class="anno d-iphone d-android">
+    <figure class="shot">
+      <img src="img/huong-dan/tai-khoan-vip.webp" width="780" height="494" loading="lazy" alt="Cài đặt trên điện thoại: dòng Tài khoản khách: còn lại với số ngày và ngày hết hạn, nút Gia hạn gói, mục Tài khoản với tên và nút Đăng xuất">
+      <span class="pin" style="left:56%;top:10%">1</span>
+      <span class="pin" style="left:90%;top:30.4%">2</span>
+      <span class="pin" style="left:90%;top:91.7%">3</span>
+    </figure>
+    <ol class="pins">
+      <li><i>1</i><b>Tài khoản khách: còn lại</b>: thời gian còn lại của gói và ngày hết hạn.</li>
+      <li><i>2</i><span class="k">Gia hạn gói</span>: mở kênh Telegram Wyckdelta Chart để gia hạn trước khi hết hạn.</li>
+      <li><i>3</i><span class="k">Đăng xuất</span>: dùng khi đăng nhập trên máy của người khác. Lần sau vào lại thì nhận mã mới qua email.</li>
+    </ol>
   </div>
+  <div class="anno d-pc">
+    <figure class="shot">
+      <img src="img/huong-dan/tai-khoan-vip-pc.webp" width="650" height="390" loading="lazy" alt="Menu tài khoản trên máy tính: tên, dòng Còn lại và ngày hết hạn, Gia hạn gói (Telegram), Đăng xuất">
+      <span class="pin" style="left:63.4%;top:24%">1</span>
+      <span class="pin" style="left:92%;top:73%">2</span>
+      <span class="pin" style="left:92%;top:90%">3</span>
+    </figure>
+    <ol class="pins">
+      <li><i>1</i>Ô <b>tên tài khoản</b>: bên cạnh hiện thời gian còn lại của gói. Bấm vào để mở menu; dòng <b>Còn lại: … · hết hạn …</b> cho biết ngày hết hạn.</li>
+      <li><i>2</i><span class="k">Gia hạn gói (Telegram)</span>: mở kênh Telegram Wyckdelta Chart để gia hạn trước khi hết hạn.</li>
+      <li><i>3</i><span class="k">Đăng xuất</span>: dùng khi đăng nhập trên máy của người khác. Lần sau vào lại thì nhận mã mới qua email.</li>
+    </ol>
+  </div>
+  <div class="box note">Thành viên VIP <b>không có mật khẩu</b>: mỗi lần đăng nhập là một mã mới gửi tới email của bạn, nên không có mục Đổi mật khẩu.</div>
+  <div class="box warn">Gói gắn với email của riêng bạn: không chuyển mã đăng nhập cho người khác. Mỗi người cần một gói riêng.</div>
 </section>
 
 <!-- =================== iPhone / Android: màn hình chính =================== -->
@@ -782,6 +471,7 @@ footer p { margin: 6px 0; }
     <li>Từ nay mở bằng biểu tượng <b>Wyckdelta Chart</b> trên màn hình chính.</li>
     <li>Khi máy hỏi cho phép thông báo → bấm <span class="k">Cho phép</span>.</li>
   </ol>
+  <p class="small d-iphone">Biểu tượng trên màn hình chính có thể hỏi email và mã thêm một lần, dù Safari đã đăng nhập.</p>
   <div class="figs">
     <div class="fig d-iphone">
       <div class="phone"><div class="bar"><span>9:41</span></div><div class="scr"><div style="font-weight:800;text-align:center">Chia sẻ</div>
@@ -794,54 +484,33 @@ footer p { margin: 6px 0; }
       <div class="cap">⋮ → Thêm vào màn hình chính</div>
     </div>
     <div class="fig">
-      <div class="phone"><div class="home"><div><div class="ap"></div><span>Ảnh</span></div><div><div class="ap"></div><span>Tin nhắn</span></div><div><div class="ap"></div><span>Tailscale</span></div>
+      <div class="phone"><div class="home"><div><div class="ap"></div><span>Ảnh</span></div><div><div class="ap"></div><span>Tin nhắn</span></div><div><div class="ap"></div><span>Thư</span></div>
         <div><img class="hl" src="img/logo.png" alt=""><span>Wyckdelta Chart</span></div></div></div>
       <div class="cap">Kết quả: có biểu tượng Wyckdelta Chart</div>
     </div>
   </div>
 </section>
 
-<section class="step d-win" id="win-menu">
-  <h2><i class="n q">☰</i><span><small>MENU TRÊN CÙNG CỬA SỔ</small>Các nút có sẵn trong app</span></h2>
-  <table class="m">
-    <tr><td>Wyckdelta Chart → Tải lại trang</td><td>Biểu đồ đứng hình hoặc lỗi hiển thị.</td></tr>
-    <tr><td>Wyckdelta Chart → Kiểm tra kết nối</td><td>Quay lại màn hình kiểm tra 4 bước.</td></tr>
-    <tr><td>Wyckdelta Chart → Mở bằng trình duyệt</td><td>Mở Wyckdelta Chart bằng Chrome / Edge thay vì app.</td></tr>
-    <tr><td>Trợ giúp → Hướng dẫn sử dụng</td><td>Mở lại tài liệu hướng dẫn.</td></tr>
-    <tr><td>Trợ giúp → Sao chép thông tin gửi chủ</td><td>Sao chép tình trạng máy bạn để dán vào tin nhắn gửi Wyckdelta.</td></tr>
-  </table>
-</section>
-
 <!-- =================== Lỗi hay gặp =================== -->
 <section class="step" id="loi">
   <h2><i class="n q">?</i><span><small>NẾU KHÔNG VÀO ĐƯỢC</small>Lỗi hay gặp</span></h2>
-  <div class="faq d-win"><b>Không có nút “Vẫn chạy”, hoặc phần mềm diệt virus xoá Wyckdelta.exe</b>
-    <span>Máy công ty thường chặn app lạ. Nếu máy vẫn cho cài Tailscale: bấm tab <a href="?d=mac#buoc-1" data-go="mac">Mac / máy khác</a> ở trên, cài Tailscale bản Windows rồi mở Wyckdelta Chart bằng Chrome hoặc Edge. Nếu máy chặn cả Tailscale: dùng điện thoại hoặc máy cá nhân.</span></div>
-  <div class="faq d-win"><b>App quay mãi ở dòng 2, trình duyệt hiện trang “Machines” / “Add your first device”</b>
-    <span>Tài khoản Tailscale đã tạo nhưng máy tính chưa nối. Trong app bấm <span class="k">Mở lại trang đăng nhập</span> → trên trang mở ra bấm <span class="k">Connect</span>. Xem <a href="#win-trang-machines">ảnh hướng dẫn</a>.</span></div>
-  <div class="faq d-win"><b>“Máy không chạy được Tailscale”, không thấy biểu tượng Tailscale</b>
-    <span>Khởi động lại máy rồi mở lại Wyckdelta Chart; tắt VPN khác (Cloudflare WARP, FortiClient…). Biểu tượng Tailscale nằm sau mũi tên ^ cạnh đồng hồ. Xem <a href="#win-ket">các bước</a>.</span></div>
-  <div class="faq d-win"><b>Bước “Nhận lời mời” mãi không có dấu ✓</b>
-    <span>Bạn chưa bấm Accept, hoặc mở link mời bằng Gmail khác với Gmail của Tailscale. Nhắn Wyckdelta xin link mới, mở bằng đúng Gmail. Link chỉ dùng được 1 lần.</span></div>
-  <div class="faq d-win"><b>App báo “Máy chủ Wyckdelta Chart đang tạm tắt”</b>
-    <span>Không phải lỗi của bạn. Cứ để app mở, app tự vào lại khi máy chủ bật.</span></div>
-  <div class="faq"><b>Trang quay mãi, trang trắng, hoặc báo “không tìm thấy máy chủ” / “không thể kết nối”</b>
-    <span>Gần như luôn là do Tailscale đang tắt. Mở app Tailscale, bật cho xanh (Connected), rồi tải lại trang. Kiểm tra địa chỉ gõ <b>đủ</b>: <b>https://wyckdelta.tail65e625.ts.net</b> (thiếu phần sau chữ “wyckdelta” sẽ không mở được).</span></div>
-  <div class="faq"><b>Đang bật một app VPN khác</b>
-    <span>Máy chỉ chạy được <b>một VPN một lúc</b>. Tắt VPN kia, mở Tailscale bật lại cho xanh. <span class="d-iphone">Trên iPhone, sau khi dùng VPN khác, Tailscale có thể không tự bật lại: mở app Tailscale và bật bằng tay.</span></span></div>
-  <div class="faq d-android"><b>Tailscale trên Android cứ tự tắt</b>
-    <span>Vào Cài đặt điện thoại → Ứng dụng → Tailscale → Pin → chọn <b>Không hạn chế</b> (tên mục có thể hơi khác tùy hãng máy). Nếu đã bật “Luôn bật VPN / Chặn kết nối không qua VPN” cho app khác thì tắt đi.</span></div>
-  <div class="faq d-iphone d-android d-mac"><b>Không thấy dòng <i>wyckdelta</i> trong Tailscale</b>
-    <span>Bạn chưa bấm Accept, hoặc bấm link mời bằng Gmail khác với Gmail đang đăng nhập Tailscale. Nhắn Wyckdelta xin link mới và làm lại Bước 2 bằng đúng Gmail đó.</span></div>
-  <div class="faq"><b>Link mời báo đã dùng hoặc hết hạn</b>
-    <span>Mỗi link mời chỉ dùng <b>một lần</b> và hết hạn sau <b>30 ngày</b> nếu chưa dùng. Nhắn Wyckdelta xin link mới.</span></div>
-  <div class="faq"><b>Mở được trang nhưng đăng nhập báo chữ đỏ</b>
-    <span>Xem bảng <a href="#loi-dang-nhap">thông báo trên trang đăng nhập</a>: sai mật khẩu, bị khoá 10 phút, hết hạn dùng thử, hoặc máy chủ đang khởi động.</span></div>
-  <div class="faq"><b>Bấm vào biểu tượng cũ trên màn hình chính không vào được</b>
-    <span>Biểu tượng tạo trước 20/11/2026 trỏ về địa chỉ cũ. Xoá biểu tượng đó, mở <b>https://wyckdelta.tail65e625.ts.net</b> rồi <span class="d-iphone d-android"><a href="#man-hinh-chinh">thêm lại vào màn hình chính</a></span><span class="d-mac d-win">lưu dấu trang mới</span>. Cho phép thông báo lại nếu bạn dùng cảnh báo giá.</span></div>
-  <div class="faq"><b>Máy công ty / máy trường học</b>
-    <span>Máy do công ty quản lý thường chặn cài VPN. Dùng điện thoại hoặc máy cá nhân.</span></div>
-  <div class="box note"><b>Vẫn không được?</b> <span class="d-win">Trong app bấm <span class="k">Sao chép thông tin gửi chủ</span> (dưới cùng cửa sổ), dán vào tin nhắn gửi Wyckdelta, kèm ảnh chụp màn hình.</span><span class="d-iphone d-android d-mac">Chụp màn hình chỗ đang bị kẹt và gửi cho Wyckdelta qua tin nhắn.</span></div>
+  <div class="faq"><b>Bấm Send login code mà không nhận được thư</b>
+    <span>Xem mục <b>Spam / Quảng cáo</b>, tìm thư từ <b>noreply@notify.cloudflare.com</b>. Kiểm tra email gõ đúng từng chữ. Trang luôn báo đã gửi mã, nhưng thư <b>chỉ được gửi khi email đó đang là Thành viên VIP còn hạn</b>: email chưa kích hoạt, gõ sai, hoặc gói đã hết hạn thì không có thư. Đợi 1 – 2 phút rồi gửi lại mã; vẫn không có thì nhắn Wyckdelta qua kênh Telegram.</span></div>
+  <div class="faq"><b>Trang báo <q>That account does not have access.</q></b>
+    <span>Mã sai, đã quá 10 phút, hoặc email chưa là Thành viên VIP còn hạn (khi đó không có thư nào được gửi). Gửi mã mới (<b>Request new code</b>) và dùng mã trong thư mới nhất; không có thư thì xem mục trên.</span></div>
+  <div class="faq"><b>Trang báo <q>This One-Time PIN has already been used.</q></b>
+    <span>Mã đã được dùng. Một số phần mềm lọc thư của công ty tự mở link trong thư nên mã bị “dùng mất”. Bấm <b>Request new code</b> rồi thử lại; vẫn vậy thì dùng email cá nhân (Gmail).</span></div>
+  <div class="faq"><b>Trang trắng báo <q>Email bạn vừa đăng nhập chưa có gói thành viên Wyckdelta Chart, hoặc gói đã hết hạn.</q></b>
+    <span>Email này chưa được kích hoạt hoặc gói đã hết hạn. Bấm <b>Wyckdelta Chart</b> trên trang đó để mở kênh Telegram gia hạn. Đăng nhập nhầm email thì bấm <b>Đăng nhập bằng email khác / Sign in with another email</b>.</span></div>
+  <div class="faq"><b>Trang báo <q>member session: try again in a minute</q></b>
+    <span>Đăng nhập quá nhiều lần trong 1 phút. Đợi 1 phút rồi tải lại trang.</span></div>
+  <div class="faq"><b>Đang xem thì chart tự chuyển về trang đăng nhập</b>
+    <span>Gói vừa hết hạn, hoặc đã hết 1 tuần giữ đăng nhập. Còn hạn thì nhập email và mã mới như <a href="#buoc-2">Bước 2</a>; hết hạn thì gia hạn qua kênh Telegram.</span></div>
+  <div class="faq"><b>Mở link trong Messenger / Zalo / Telegram cứ bắt đăng nhập lại</b>
+    <span>Trình duyệt bên trong các app đó không giữ đăng nhập. Mở https://chart.wyckdelta.com bằng <span class="d-iphone">Safari</span><span class="d-android">Chrome</span><span class="d-pc">Chrome, Edge hoặc Safari</span>.</span></div>
+  <div class="faq"><b>Trang quay mãi hoặc báo lỗi 502 / 530</b>
+    <span>Máy chủ Wyckdelta Chart đang khởi động lại hoặc mạng chập chờn. Đợi 10 – 20 giây rồi tải lại trang.</span></div>
+  <div class="box note"><b>Vẫn không được?</b> Chụp màn hình chỗ đang bị kẹt và nhắn Wyckdelta qua kênh Telegram <a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Wyckdelta Chart</a>, kèm email bạn đã đăng ký.</div>
 </section>
 
 <!-- =================== Hỏi đáp =================== -->
@@ -849,31 +518,28 @@ footer p { margin: 6px 0; }
   <h2><i class="n q">i</i><span><small>CÂU HỎI THƯỜNG GẶP</small>Hỏi đáp</span></h2>
   <div class="faq"><b>Wyckdelta Chart có phải EA / bot tự giao dịch không?</b>
     <span>Không. Wyckdelta Chart là phần mềm biểu đồ: footprint, heatmap sổ lệnh, lệnh lớn, iceberg và các mức GEX. Không đặt lệnh thay bạn, không có EA hay bot để tải. Bạn tự đọc biểu đồ và tự quyết định.</span></div>
-  <div class="faq"><b>Vì sao phải cài Tailscale?</b>
-    <span>Wyckdelta Chart không mở công khai trên Internet. Tailscale tạo một đường riêng, mã hoá, giữa máy bạn và máy chủ Wyckdelta Chart, nên chỉ người được mời mới vào được.</span></div>
-  <div class="faq"><b>Tailscale có xem được dữ liệu của tôi không? Có làm chậm mạng không?</b>
-    <span>Tailscale chỉ dùng cho đường tới Wyckdelta Chart; web, mạng xã hội và các app khác của bạn vẫn đi như bình thường. Kết nối được mã hoá đầu cuối.</span></div>
-  <div class="faq"><b>Có mất phí gì không?</b>
-    <span>Tailscale miễn phí cho cá nhân, không cần thẻ. Tài khoản Wyckdelta Chart dùng thử miễn phí, hiện là 30 ngày (số ngày hiện ở dòng xanh khi tạo tài khoản).</span></div>
+  <div class="faq"><b>Bản Free và bản Thành viên VIP khác gì nhau?</b>
+    <span>Bản Free (https://fchart.wyckdelta.com) xem crypto, không cần đăng nhập. Bản đầy đủ (https://chart.wyckdelta.com) dành cho Thành viên VIP: thêm vàng GC, ES, NQ với order flow, heatmap sổ lệnh và GEX.</span></div>
+  <div class="faq"><b>Đăng ký và gia hạn ở đâu?</b>
+    <span>Ở kênh Telegram <a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Wyckdelta Chart</a> (t.me/wyckdeltachart), xem bài ghim đầu kênh. wyckdelta.com không nhận thanh toán.</span></div>
+  <div class="faq"><b>Có mật khẩu không? Quên thì sao?</b>
+    <span>Không có mật khẩu. Mỗi lần đăng nhập bạn nhận một mã mới qua email, nên không có gì để quên. Chỉ cần mở được hộp thư của email đã đăng ký.</span></div>
   <div class="faq"><b>Dùng trên nhiều máy được không?</b>
-    <span>Được. Cài Tailscale trên máy thứ hai và đăng nhập bằng <b>đúng Gmail</b> đã nhận link mời, máy đó tự thấy máy chủ Wyckdelta Chart, không cần link mới. Sau đó mở <b>https://wyckdelta.tail65e625.ts.net</b> và đăng nhập bằng tài khoản đã tạo (không tạo thêm tài khoản); bố cục và hình vẽ của bạn đi theo tài khoản.</span></div>
-  <div class="faq"><b>Tạo thêm tài khoản thứ hai được không?</b>
-    <span>Không. Mỗi Gmail Tailscale chỉ tạo được 1 tài khoản Wyckdelta Chart. Cần thêm ngày dùng thì inbox Wyckdelta để gia hạn.</span></div>
-  <div class="faq"><b>Tại sao phải đăng nhập hai lần (Tailscale rồi Wyckdelta Chart)?</b>
-    <span>Gmail đăng nhập Tailscale là để mở đường vào máy chủ. Tên + mật khẩu Wyckdelta Chart là tài khoản của bạn trong app (bố cục, cảnh báo giá, hạn dùng thử). Hai việc này độc lập.</span></div>
-  <div class="faq"><b>Quên mật khẩu Wyckdelta Chart?</b>
-    <span>Nhắn Wyckdelta để đặt lại mật khẩu, rồi vào <a href="#tai-khoan">Tài khoản → Đổi mật khẩu</a> để đặt mật khẩu của riêng bạn.</span></div>
-  <div class="faq"><b>Không xem nữa thì tắt thế nào?</b>
-    <span>Tắt công tắc trong app Tailscale (hoặc gỡ app). Lần sau muốn xem chỉ cần bật lại.</span></div>
+    <span>Được. Trên máy thứ hai mở https://chart.wyckdelta.com, nhập đúng email đó và mã mới. Bố cục và hình vẽ của bạn đi theo email.</span></div>
+  <div class="faq"><b>Muốn đổi sang email khác?</b>
+    <span>Nhắn Wyckdelta qua kênh Telegram, kèm email cũ và email mới.</span></div>
+  <div class="faq"><b>Có cần cài app không?</b>
+    <span>Không. Wyckdelta Chart chạy trên trình duyệt của điện thoại và máy tính. <span class="d-iphone d-android">Muốn mở như app thì <a href="#man-hinh-chinh">đưa ra màn hình chính</a>.</span></span></div>
   <div class="faq"><b>Wyckdelta Chart có đặt lệnh hay giữ tiền của tôi không?</b>
     <span>Không. Wyckdelta Chart chỉ để xem biểu đồ và dữ liệu, không có nút mua / bán, không kết nối tài khoản giao dịch của bạn.</span></div>
 </section>
 
 <section class="final" aria-labelledby="final-h">
-  <h2 id="final-h">Chưa có link mời?</h2>
-  <p>Inbox Wyckdelta để nhận link mời, rồi tự tạo tài khoản để vào xem footprint, heatmap và GEX.</p>
+  <h2 id="final-h">Chưa là Thành viên VIP?</h2>
+  <p>Đăng ký ở kênh Telegram Wyckdelta Chart để xem footprint, heatmap và GEX. Trong lúc chờ, dùng bản Free (crypto).</p>
   <div class="actions">
-    <a class="btn gold" href="https://m.me/61596278051545?ref=wyckdelta_huongdan" target="_blank" rel="noopener">Inbox để nhận link dùng thử</a>
+    <a class="btn gold" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
+    <a class="btn" href="https://fchart.wyckdelta.com/">Mở bản Free</a>
     <a class="btn" href="./">Về trang chủ</a>
   </div>
 </section>
@@ -882,14 +548,15 @@ footer p { margin: 6px 0; }
 
 <footer class="wrap">
   <p>Wyckdelta Chart chỉ để xem dữ liệu và phân tích, không phải lời khuyên đầu tư. Giao dịch phái sinh và tài sản số có rủi ro cao.</p>
-  <p>Tài khoản của riêng bạn, vui lòng không chia sẻ mật khẩu. Tailscale, App Store, Google Play, Windows là tên của các chủ sở hữu tương ứng.</p>
+  <p>Gói gắn với email của riêng bạn, vui lòng không chia sẻ mã đăng nhập. Cloudflare, Telegram là tên của các chủ sở hữu tương ứng.</p>
 </footer>
 
 <script>
 (function () {
-  var OK = { iphone: 1, android: 1, win: 1, mac: 1 };
+  var OK = { iphone: 1, android: 1, pc: 1 };
   var buttons = document.querySelectorAll(".tabs button");
   function pick(d, push) {
+    if (d === "win" || d === "mac") d = "pc";   // links from the old guide (?d=win / ?d=mac)
     if (!OK[d]) d = "iphone";
     document.body.dataset.d = d;
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.d === d)); });
@@ -900,18 +567,13 @@ footer p { margin: 6px 0; }
     if (/Android/i.test(ua)) return "android";
     // iPadOS reports itself as a Mac; touch points tell them apart
     if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
-    if (/Windows/i.test(ua)) return "win";
-    if (/Macintosh|Mac OS X|Linux|CrOS/i.test(ua)) return "mac";
-    return "iphone";
+    return "pc";
   }
   var q = new URLSearchParams(location.search).get("d");
-  pick(q && OK[q] ? q : guess(), false);
+  pick(q || guess(), false);
   buttons.forEach(function (b) { b.onclick = function () { pick(b.dataset.d, true); }; });
-  document.querySelectorAll("[data-go]").forEach(function (a) {
-    a.onclick = function (e) { e.preventDefault(); pick(a.dataset.go, true); document.getElementById("buoc-1").scrollIntoView(); };
-  });
 
-  // Copy the server address (clipboard API on https; a selected textarea + execCommand where it is missing)
+  // Copy the chart address (clipboard API on https; a selected textarea + execCommand where it is missing)
   var card = document.getElementById("addr"), copyBtn = document.getElementById("copyAddr");
   if (card && copyBtn) copyBtn.onclick = function () {
     var text = card.querySelector("code").textContent.trim();
