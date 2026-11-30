@@ -158,6 +158,13 @@ function doText(n) {
 }
 function doAttrs(el) {
   if (el.closest && el.closest('[data-i18n-skip]')) return;
+  // screenshots with an English version: <img data-src-en="…" data-height-en="…"> (height keeps the aspect ratio)
+  if (el.tagName === 'IMG' && el.dataset.srcEn && el.getAttribute('src') !== el.dataset.srcEn) {
+    if (el.dataset.heightEn) el.setAttribute('height', el.dataset.heightEn);
+    el.setAttribute('src', el.dataset.srcEn);
+  }
+  // marks placed on those screenshots: <span class="pin" data-style-en="left:…;top:…">
+  if (el.dataset && el.dataset.styleEn && el.getAttribute('style') !== el.dataset.styleEn) el.setAttribute('style', el.dataset.styleEn);
   for (const a of ATTRS) {
     if (a === 'content' && el.tagName !== 'META') continue;
     const v = el.getAttribute(a);
