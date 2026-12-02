@@ -518,7 +518,7 @@ def right_rail(p):
 </aside>'''
 
 
-def page(p, v_css, v_js):
+def page(p, v_css, v_js, v_i18n):
     path, cat = p["path"], p["cat"]
     url = BASE + path
     title_tag = p["title"] if "Wyckdelta" in p["title"] else f'{p["title"]} · Wyckdelta'
@@ -556,7 +556,7 @@ def page(p, v_css, v_js):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v={v_i18n}"></script>
 <script>try {{ if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/img/favicon-16.svg" type="image/svg+xml">
@@ -662,8 +662,8 @@ def out_path(path):
 
 
 def build():
-    v_css, v_js = ver("app.css"), ver("app.js", "charts.js")
-    return {out_path(p["path"]): page(p, v_css, v_js) for p in PAGES}
+    v_css, v_js, v_i18n = ver("app.css"), ver("app.js", "charts.js"), ver("i18n.js")
+    return {out_path(p["path"]): page(p, v_css, v_js, v_i18n) for p in PAGES}
 
 
 def extras():

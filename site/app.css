@@ -115,9 +115,17 @@ img { max-width: 100%; }
   details.lesson summary { min-height: 44px; align-items: center; }
   .cta-long { display: none; } .cta-short { display: inline; }
 }
-@media (max-width: 400px) { .topbar { gap: 4px; padding: 0 8px 0 4px; } .logo { font-size: 17px; gap: 8px; } .logo img { width: 26px; height: 26px; }
-  .tools { gap: 6px; } .tools .btn.sm { padding: 7px 10px; } }
-@media (max-width: 340px) { .logo { font-size: 0; } }
+@media (max-width: 440px) {
+  .topbar { gap: 4px; padding: 0 8px 0 4px; }
+  #menu.iconbtn { width: 34px; height: 36px; }
+  .logo { font-size: 15.5px; gap: 5px; }
+  .logo img { width: 24px; height: 24px; }
+  .iconbtn { width: 36px; height: 36px; }
+  .tools { gap: 4px; }
+  .tools .langsw { height: 36px; }
+  .tools .btn.sm { min-height: 36px; padding: 0 9px; font-size: 12.5px; }
+}
+@media (max-width: 340px) { .logo { font-size: 0; gap: 0; } }
 @media (max-width: 1099px) { .side { padding-top: 16px; } }
 /* source notes folded behind a one-line toggle */
 details.src { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -623,7 +631,6 @@ body.drawer { overflow: hidden; }
 .langsw { display: inline-flex; height: 44px; padding: 3px; gap: 2px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); flex: none; }
 .langsw button { min-width: 40px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .langsw button[aria-pressed="true"] { background: var(--panel2); color: var(--text); box-shadow: 0 0 0 1px var(--line2); }
-@media (max-width: 899px) { .tools .langsw { display: none; } }
 .side-lang { margin-bottom: 12px; width: 100%; } .side-lang button { flex: 1; }
 @media (min-width: 1100px) { body.mini .side-lang { display: none; } }
 /* price ticker (licensed embed; spot gold, index CFDs, WTI, EUR/USD) */

@@ -14,13 +14,33 @@ function readLang() {
     const q = new URLSearchParams(location.search).get('lang');
     if (q) { const l = q.toLowerCase() === 'en' ? 'EN' : 'VI'; localStorage.setItem(KEY, l); return l; }
   } catch (e) { /* no storage */ }
-  try { return localStorage.getItem(KEY) === 'EN' ? 'EN' : 'VI'; } catch (e) { return 'VI'; }
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved === 'EN' || saved === 'VI') return saved;
+  } catch (e) { /* no storage */ }
+  try {
+    const ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+      .map(x => String(x || '').toLowerCase());
+    if (ls.some(Boolean) && !ls.some(l => l === 'vi' || l.startsWith('vi-'))) return 'EN';
+  } catch (e) { /* default VI */ }
+  return 'VI';
 }
 const LANG = readLang();
 const VI_RE = /[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵÀÁẢÃẠẰẮẲẴẶẦẤẨẪẬÈÉẺẼẸỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌỒỐỔỖỘỜỚỞỠỢÙÚỦŨỤỪỨỬỮỰỲÝỶỸỴ]/;
+const FLAG = {
+  VI: '<svg class="wd-flag" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/>' +
+      '<polygon fill="#ffdf00" points="15,4.4 16.39,8.68 20.9,8.68 17.25,11.33 18.64,15.62 15,12.97 11.36,15.62 12.75,11.33 9.1,8.68 13.61,8.68"/></svg>',
+  EN: '<svg class="wd-flag" viewBox="0 0 38 20" width="18" height="12" aria-hidden="true"><rect width="38" height="20" fill="#b22234"/>' +
+      '<path stroke="#fff" stroke-width="1.54" fill="none" d="M0 2.31h38M0 5.38h38M0 8.46h38M0 11.54h38M0 14.62h38M0 17.69h38"/>' +
+      '<rect width="15.2" height="10.77" fill="#3c3b6e"/>' +
+      '<g fill="#fff">' + [...Array(9)].map((_, r) => [...Array(r % 2 ? 5 : 6)].map((__, c) =>
+        `<circle cx="${(r % 2 ? 2.53 : 1.27) + c * 2.53}" cy="${1.08 + r * 1.08}" r=".42"/>`).join('')).join('') + '</g></svg>',
+};
+const NAMES = { VI: 'Tiếng Việt', EN: 'English' };
+const HAS_POPOVER = typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover');
 const API = window.WD_I18N = {
   lang: LANG, en: LANG === 'EN', locale: LANG === 'EN' ? 'en-US' : 'vi-VN', missing: new Set(),
-  t: (vi, en) => (LANG === 'EN' ? en : vi), tr: s => s,
+  flag: l => FLAG[l] || '', t: (vi, en) => (LANG === 'EN' ? en : vi), tr: s => s,
 };
 document.documentElement.lang = LANG === 'EN' ? 'en' : 'vi';
 
@@ -31,13 +51,106 @@ API.setLang = l => {
   if (u.searchParams.has('lang')) u.searchParams.set('lang', l.toLowerCase());
   if (u.href !== location.href) location.href = u.href; else location.reload();
 };
-// every element with [data-lang-switch] becomes a VI | EN toggle
+
+const LANG_CSS = `
+.wd-flag{display:inline-block;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(128,128,128,.28);vertical-align:middle}
+[data-lang-switch] button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;white-space:nowrap}
+.wd-lang-caret{display:none;width:11px;height:11px;flex:none;opacity:.75;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wd-lang-menu{position:fixed;inset:auto;margin:0;padding:5px;min-width:164px;background:var(--panel,#161b26);color:var(--text,#e8edf5);border:1px solid var(--line2,#2a3346);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:2147483500;font:600 13.5px/1.3 inherit}
+.wd-lang-menu:not(.open):not(:popover-open){display:none}
+.wd-lang-item{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.wd-lang-item:hover,.wd-lang-item:focus-visible{background:var(--panel2,#21293a);outline:none}
+.wd-lang-item.on{color:var(--gold,#f5c451)}
+.wd-lang-chk{margin-left:auto;font-size:14px}
+@media (max-width:899px){
+  .topbar .tools .langsw{display:inline-flex!important;padding:2px}
+  .topbar .tools .langsw button[aria-pressed="false"]{display:none}
+  .topbar .tools .langsw button[aria-pressed="true"]{min-width:0;padding:0 7px;gap:4px;background:transparent;box-shadow:none;color:var(--text)}
+  .topbar .tools .langsw .wd-lang-caret{display:inline-block}
+}
+@media (max-width:440px){
+  .topbar .tools .langsw button[aria-pressed="true"]{padding:0 6px;gap:3px}
+  .topbar .tools .langsw button[aria-pressed="true"]>span{display:none}
+  .topbar .tools .langsw .wd-flag{width:20px;height:14px}
+}
+`;
+
+let menuEl = null, menuAnchor = null;
+function isMenuOpen() {
+  if (!menuEl) return false;
+  if (HAS_POPOVER) { try { return menuEl.matches(':popover-open'); } catch (e) {} }
+  return menuEl.classList.contains('open');
+}
+function closeMenu() {
+  if (!menuEl || !isMenuOpen()) return;
+  if (HAS_POPOVER) { try { menuEl.hidePopover(); } catch (e) {} }
+  menuEl.classList.remove('open');
+  if (menuAnchor) menuAnchor.setAttribute('aria-expanded', 'false');
+}
+function toggleMenu(anchor) {
+  if (menuEl && isMenuOpen() && menuAnchor === anchor) { closeMenu(); return; }
+  if (!menuEl) {
+    menuEl = document.createElement('div');
+    menuEl.className = 'wd-lang-menu';
+    menuEl.setAttribute('data-i18n-skip', '');
+    menuEl.setAttribute('role', 'menu');
+    menuEl.setAttribute('aria-label', 'Language');
+    if (HAS_POPOVER) menuEl.setAttribute('popover', 'auto');
+    for (const l of ['VI', 'EN']) {
+      const it = document.createElement('button');
+      it.type = 'button';
+      it.setAttribute('role', 'menuitemradio');
+      it.setAttribute('aria-checked', String(l === LANG));
+      it.className = 'wd-lang-item' + (l === LANG ? ' on' : '');
+      it.innerHTML = FLAG[l] + '<span>' + NAMES[l] + '</span>' + (l === LANG ? '<span class="wd-lang-chk">✓</span>' : '');
+      it.onclick = e => { e.stopPropagation(); closeMenu(); if (l !== LANG) API.setLang(l); };
+      menuEl.appendChild(it);
+    }
+    if (HAS_POPOVER) {
+      menuEl.addEventListener('toggle', e => { if (e.newState === 'closed' && menuAnchor) menuAnchor.setAttribute('aria-expanded', 'false'); });
+    } else {
+      document.addEventListener('pointerdown', e => {
+        if (isMenuOpen() && !menuEl.contains(e.target) && (!menuAnchor || !menuAnchor.contains(e.target))) closeMenu();
+      }, true);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && isMenuOpen()) closeMenu(); });
+    }
+    document.body.appendChild(menuEl);
+  }
+  menuAnchor = anchor;
+  if (HAS_POPOVER) { try { menuEl.showPopover(); } catch (e) { menuEl.classList.add('open'); } }
+  else menuEl.classList.add('open');
+  anchor.setAttribute('aria-expanded', 'true');
+  const r = anchor.getBoundingClientRect(), w = menuEl.offsetWidth || 164;
+  menuEl.style.top = Math.round(r.bottom + 6) + 'px';
+  menuEl.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))) + 'px';
+}
+
+// every element with [data-lang-switch] gets national flags + VI | EN toggle (compact dropdown on phone topbar)
 function wire() {
+  if (!document.getElementById('wd-i18n-css')) {
+    const st = document.createElement('style');
+    st.id = 'wd-i18n-css';
+    st.textContent = LANG_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  const CARET = '<svg class="wd-lang-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
   for (const b of document.querySelectorAll('[data-lang-switch]')) {
     b.setAttribute('data-i18n-skip', '');
+    const inTopbar = !!b.closest('.topbar .tools');
     for (const o of b.querySelectorAll('[data-l]')) {
-      o.setAttribute('aria-pressed', String(o.dataset.l === LANG));
-      o.onclick = () => { if (o.dataset.l !== LANG) API.setLang(o.dataset.l); };
+      const l = o.dataset.l === 'EN' ? 'EN' : 'VI';
+      const active = l === LANG;
+      o.setAttribute('aria-pressed', String(active));
+      o.title = NAMES[l];
+      o.innerHTML = (FLAG[l] || '') + '<span>' + l + '</span>' + (inTopbar && active ? CARET : '');
+      o.onclick = e => {
+        if (inTopbar && active && window.matchMedia('(max-width: 899px)').matches) {
+          e.stopPropagation();
+          toggleMenu(b);
+          return;
+        }
+        if (!active) API.setLang(l);
+      };
     }
   }
 }
