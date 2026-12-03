@@ -106,14 +106,31 @@ NAV = [
     ]),
     ("wyckdelta-chart", "Wyckdelta Chart", "/wyckdelta-chart/", "chart", [
         ("Tính năng", "/wyckdelta-chart/", "Order flow + GEX trên một biểu đồ"),
-        ("Hướng dẫn đăng nhập", "/huong-dan.html", "Thành viên VIP, máy tính và điện thoại"),
+        ("Kết nối MT5 / Exness", "/cau-noi-mt5.html", "Lấy giá vàng, forex từ MT5 lên bản Free"),
+        ("Hướng dẫn đăng nhập", "/huong-dan.html", "Thành viên VIP vào chart bằng email"),
+        ("Mở Wyckdelta Chart", "/chart.html", "Chọn bản Free hoặc bản đầy đủ"),
         ("Mở bản Free", "https://fchart.wyckdelta.com/", "Crypto, mở ngay trên trình duyệt"),
-        ("Mở Wyckdelta Chart", "/chart.html", "Bản Free hoặc bản đầy đủ"),
     ]),
 ]
 SECTION = {k: (label, url, subs) for k, label, url, _i, subs in NAV}
 TABBAR = [("thi-truong", "Thị trường", "market"), ("vi-the", "Vị thế", "position"), ("vi-mo", "Vĩ mô", "macro"),
-          ("tin-tuc", "Tin tức", "news")]
+          ("wyckdelta-chart", "Chart", "chart")]
+
+
+def topnav(cat):
+    """Desktop horizontal navigation with rich dropdown menus (replaces the cramped left icon rail on PC)."""
+    out = []
+    for k, label, url, _icon, subs in NAV:
+        if k == "home":
+            continue
+        on = ' aria-current="true"' if k == cat else ""
+        links = "".join(f'<a href="{u}"><b>{l}</b><span>{d}</span></a>' for l, u, d in subs)
+        out.append(
+            f'<div class="tn-item{" on" if k == cat else ""}" data-cat="{k}">'
+            f'<a class="tn-a" href="{url}"{on}><span>{label}</span>{svg("down", "tn-chev")}</a>'
+            f'<div class="tn-dd">{links}</div></div>'
+        )
+    return '<nav class="topnav" aria-label="Điều hướng chính">' + "".join(out) + "</nav>"
 
 
 def rail(cat):
@@ -123,7 +140,7 @@ def rail(cat):
         fly = ""
         if subs:
             up = " up" if i >= 4 else ""   # lower sections open upwards so long lists stay on screen
-            links = "".join(f'<a href="{u}">{l}</a>' for l, u, _d in subs)
+            links = "".join(f'<a href="{u}"><b>{l}</b><span>{d}</span></a>' for l, u, d in subs)
             fly = (f'<button class="ri-tog" type="button" aria-expanded="{str(k == cat).lower()}" aria-label="Mở mục {label}">'
                    f'{svg("down")}</button>'
                    f'<div class="fly{up}"><p class="fly-h">{label}</p>{links}</div>')
@@ -384,8 +401,8 @@ PAGES = [
       "Wyckdelta Chart: footprint, heatmap sổ lệnh, iceberg và các mức GEX trên một biểu đồ cho Vàng, ES, NQ, crypto. "
       "Kèm nhịp thị trường miễn phí: COT, tồn kho dầu, vĩ mô, lịch kinh tế, tin tức.",
       grid(card("cot"), card("vn-gold", full=True), card("calendar"), card("macro"), card("crypto"), card("crowd")) + directory(),
-      intro="Vàng, ES, NQ, dầu, BTC, ETH: quỹ lớn, vĩ mô, lịch tin. Tự cập nhật mỗi 30 phút. Mỗi mục có trang riêng ở menu bên trái.",
-      kicker="Miễn phí cho tất cả", ticker=True, pulse=True, note=True, hero=True, fold=True),
+      intro="Vàng, ES, NQ, dầu, BTC, ETH: quỹ lớn, vĩ mô, lịch tin. Tự cập nhật mỗi 30 phút. Chọn bộ lọc bên dưới hoặc mở từng chuyên mục trên thanh menu.",
+      kicker="Miễn phí cho tất cả", ticker=True, pulse=True, note=False, hero=True, fold=True),
 
     # ---- Thị trường
     P("/thi-truong/", "thi-truong", "Thị trường hôm nay", "Thị trường hôm nay",
@@ -488,8 +505,8 @@ PAGES = [
       "Xem ai đang giữ giá, ngay trên chart",
       "Footprint, heatmap sổ lệnh, iceberg và các mức GEX trên một biểu đồ cho Vàng, ES, NQ, crypto.",
       read("features.html"),
-      intro="Mọi ảnh dưới đây chụp từ Wyckdelta Chart với dữ liệu Vàng thật, phiên Mỹ ngày 11/11.",
-      kicker="Tính năng", data=False, note=True),
+      intro="wyckdelta.com là trang giới thiệu; biểu đồ chạy trong Wyckdelta Chart (bản Free và bản Thành viên VIP). Mọi ảnh dưới đây chụp với dữ liệu Vàng thật, phiên Mỹ ngày 11/11.",
+      kicker="Tính năng", data=False, note=False),
 ]
 
 
@@ -512,8 +529,9 @@ def right_rail(p):
   {vn_box}
   {news_box}
   <section class="rr rr-cta"><h2>Wyckdelta Chart</h2><p>Footprint, heatmap sổ lệnh và các mức GEX trên một biểu đồ, cho Vàng, ES, NQ, crypto.</p>
-    <a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free (crypto)</a>
+    <a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free</a>
     <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    <a class="btn" href="/cau-noi-mt5.html">Kết nối MT5 / Exness</a>
     <a class="btn" href="/chart.html">Mở Wyckdelta Chart</a></section>
 </aside>'''
 
@@ -564,27 +582,30 @@ def page(p, v_css, v_js, v_i18n):
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css?v={v_css}">
 </head>
 <body{body_attrs}>
 <!-- generated by scripts/build_pages.py: edit scripts/site_src/ or that script, not this file -->
 <header class="topbar" id="top">
-  <button class="iconbtn ghost" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false" title="Menu">
-    {svg("menu")}
-  </button>
-  <a class="logo" href="/" aria-label="Wyckdelta, trang chủ"><img src="/img/logo.png" alt="" width="30" height="30">Wyckdelta</a>
-  <form class="gsearch" id="gsearch" role="search" action="/tin-tuc/" method="get">
-    <input id="gq" name="q" type="search" placeholder="Tìm tin thị trường… (Powell, CPI, OPEC, bitcoin)" autocomplete="off" aria-label="Tìm tin thị trường">
-    <button type="submit" aria-label="Tìm">{svg("search")}</button>
-  </form>
-  <div class="tools">
-    <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
-    <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
+  <div class="topbar-in">
+    <button class="iconbtn ghost" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false" title="Menu">
+      {svg("menu")}
     </button>
-    <a class="btn sm chart-link" href="/chart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Mở Wyckdelta Chart</a>
-    <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    <a class="logo" href="/" aria-label="Wyckdelta, trang chủ"><img src="/img/logo.png" alt="" width="30" height="30">Wyckdelta</a>
+    {topnav(cat)}
+    <div class="tools">
+      <form class="gsearch" id="gsearch" role="search" action="/tin-tuc/" method="get">
+        <input id="gq" name="q" type="search" placeholder="Tìm tin… (CPI, Fed)" autocomplete="off" aria-label="Tìm tin thị trường">
+        <button type="submit" aria-label="Tìm">{svg("search")}</button>
+      </form>
+      <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+      <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
+      </button>
+      <a class="btn sm chart-link" href="/chart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Mở Chart</span></a>
+      <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    </div>
   </div>
 </header>
 
@@ -619,6 +640,8 @@ def page(p, v_css, v_js, v_i18n):
 </div>''')
     if cat != "home":
         parts.append(subnav(cat, path))
+    if p["hero"]:
+        parts.append(read("hero.html").rstrip().replace('src="img/', 'src="/img/').replace('href="#thi-truong"', 'href="#nhip"'))
     if p["ticker"]:
         parts.append('''<div class="wrap ticker-wrap">
   <div class="ticker" id="ticker" data-i18n-skip translate="no"></div>
@@ -626,8 +649,14 @@ def page(p, v_css, v_js, v_i18n):
 </div>''')
     if p["pulse"]:
         parts.append('<div class="wrap pulse-wrap"><div class="pulse" id="pulse"></div></div>')
-    if p["hero"]:
-        parts.append(read("hero.html").rstrip().replace('src="img/', 'src="/img/').replace('href="#thi-truong"', 'href="#nhip"'))
+    home_tabs = (
+        '<div class="home-tabs" id="home-tabs" role="tablist" aria-label="Lọc nhóm dữ liệu">'
+        '<button type="button" role="tab" aria-selected="true" data-g="all">Tất cả</button>'
+        '<button type="button" role="tab" aria-selected="false" data-g="gold">Quỹ lớn &amp; Vàng</button>'
+        '<button type="button" role="tab" aria-selected="false" data-g="macro">Lịch tin &amp; Vĩ mô</button>'
+        '<button type="button" role="tab" aria-selected="false" data-g="crypto">Crypto &amp; Tâm lý</button>'
+        '</div>'
+    ) if cat == "home" else ""
     parts.append(f'''<main class="wrap" id="nhip">
   {crumb}
   <div class="page-head">
@@ -638,6 +667,7 @@ def page(p, v_css, v_js, v_i18n):
     </div>
     {pill}
   </div>
+{home_tabs}
 {'<div class="topstrip" id="topstrip"></div>' if p["data"] else ""}
 {f'<div class="layout"><div class="main-col">{p["body"]}</div>{right_rail(p)}</div>' if p["data"] else p["body"]}''')
     if p["final"]:
@@ -668,7 +698,7 @@ def build():
 
 def extras():
     """robots.txt and sitemap.xml for the section pages."""
-    urls = [BASE + p["path"] for p in PAGES] + [BASE + "/huong-dan.html"]
+    urls = [BASE + p["path"] for p in PAGES] + [BASE + "/cau-noi-mt5.html", BASE + "/huong-dan.html", BASE + "/chart.html"]
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     return {SITE / "sitemap.xml": sm, SITE / "robots.txt": f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n"}

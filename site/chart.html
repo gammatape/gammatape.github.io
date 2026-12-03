@@ -4,119 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mở Wyckdelta Chart</title>
-<meta name="description" content="Mở Wyckdelta Chart: bản Free cho crypto mở ngay trên trình duyệt, hoặc bản đầy đủ order flow + GEX cho Thành viên VIP.">
+<meta name="description" content="Mở Wyckdelta Chart: bản Free cho crypto (kèm nối giá MT5 / Exness trên Windows), hoặc bản đầy đủ order flow + GEX cho Thành viên VIP.">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://wyckdelta.com/chart.html">
 <meta property="og:site_name" content="Wyckdelta">
 <meta property="og:title" content="Mở Wyckdelta Chart">
 <meta property="og:image" content="https://wyckdelta.com/img/og.jpg">
-<link rel="manifest" href="manifest.webmanifest">
-<script src="i18n.js?v=4"></script>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/favicon-16.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/i18n.js?v=1fac4a62"></script>
+<script>try { if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/img/favicon-16.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>
-  // Apply the saved theme before first paint (same key as the other pages)
-  try { if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}
-</script>
-<style>
-/* Brand tokens: same as index.html. Dark is the default; light is opt-in. */
-:root {
-  color-scheme: dark;
-  --bg: #0b0f17; --panel: #121826; --panel2: #161e2e; --line: #1f2a3d; --line2: #2a3650;
-  --text: #e8edf5; --muted: #8a96ab; --gold: #f5b301; --gold-soft: rgba(245,179,1,.12); --on-gold: #0b0f17;
-  --green: #22c55e; --red: #ef4444;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f5f7fa; --panel: #ffffff; --panel2: #f8fafc; --line: #e2e7ef; --line2: #cfd7e3;
-  --text: #0f1724; --muted: #4f5a6c; --gold: #8a6100; --gold-soft: rgba(245,179,1,.16); --on-gold: #0b0f17;
-  --green: #15803d; --red: #dc2626;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); }
-body { font: 16px/1.55 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
-a { color: inherit; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-.topbar { border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -.3px; }
-.logo img { width: 30px; height: 30px; }
-.langsw { display: inline-flex; border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; }
-.langsw button { min-width: 40px; min-height: 40px; border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
-.langsw button[aria-pressed="true"], .langsw button.on { background: var(--panel2); color: var(--text); }
-main.wrap { padding-top: 28px; padding-bottom: 48px; }
-h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.4px; margin: 0 0 8px; }
-.lead { color: var(--muted); margin: 0 0 20px; }
-.cases { display: grid; gap: 12px; }
-.case { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px; }
-.case h2 { font-size: 17px; margin: 0 0 4px; }
-.case p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-.case.first { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 16px; border-radius: 10px;
-  border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600;
-  line-height: 1.2; text-decoration: none; cursor: pointer; }
-.btn.gold { background: #f5b301; border-color: #f5b301; color: var(--on-gold); }
-@media (hover: hover) and (pointer: fine) { .btn:hover { border-color: var(--muted); } .btn.gold:hover { background: #ffc21a; border-color: #ffc21a; } }
-.addr { font-family: ui-monospace, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; color: var(--text); }
-.foot { color: var(--muted); font-size: 13px; margin-top: 24px; }
-[hidden] { display: none !important; }
-.auto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px; margin: 0 0 16px; border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); background: var(--gold-soft); }
-.auto p { margin: 0; flex: 1 1 220px; font-weight: 600; }
-.auto .acts { flex: none; }
-@media (max-width: 480px) { h1 { font-size: 24px; } .acts .btn { flex: 1 1 100%; } }
-.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 22px; }
-.tier { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px; display: flex; flex-direction: column; }
-.tier.free { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); }
-.tier.full { border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); }
-.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin: 0 0 8px; align-self: flex-start; }
-.free .tag { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
-.full .tag { background: var(--gold-soft); color: var(--gold); }
-.tier h2 { font-size: 18px; margin: 0 0 6px; }
-.tier ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 14.5px; flex: 1; }
-.tier li { margin: 2px 0; }
-.btn.green { background: var(--green); border-color: var(--green); color: #06130b; }
-h3.sub { font-size: 16px; margin: 6px 0 10px; color: var(--muted); font-weight: 600; }
-@media (max-width: 640px) { .tiers { grid-template-columns: 1fr; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css?v=38a73a65">
+<link rel="stylesheet" href="/guide.css?v=1e42f6bf">
 </head>
-<body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="Wyckdelta, về trang chủ"><img src="img/logo.png" alt="" width="30" height="30">Wyckdelta</a>
-    <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+<body data-cat="wyckdelta-chart">
+<header class="topbar" id="top">
+  <div class="topbar-in">
+    <button class="iconbtn ghost" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false" title="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="logo" href="/" aria-label="Wyckdelta, trang chủ"><img src="/img/logo.png" alt="" width="30" height="30">Wyckdelta</a>
+    <nav class="topnav" aria-label="Điều hướng chính"><div class="tn-item" data-cat="thi-truong"><a class="tn-a" href="/thi-truong/"><span>Thị trường</span><svg class="tn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="tn-dd"><a href="/thi-truong/"><b>Tổng quan</b><span>Sáu mã trên một màn hình</span></a><a href="/thi-truong/vang/"><b>Vàng</b><span>COT, quỹ GLD, lợi suất thực</span></a><a href="/thi-truong/chung-khoan-my/"><b>S&P 500 · Nasdaq</b><span>Vị thế quỹ lớn ES, NQ</span></a><a href="/thi-truong/dau/"><b>Dầu WTI</b><span>COT, tồn kho EIA</span></a><a href="/thi-truong/crypto/"><b>Crypto</b><span>Giá, tâm lý, vị thế CME</span></a></div></div><div class="tn-item" data-cat="vi-the"><a class="tn-a" href="/vi-the/"><span>Vị thế</span><svg class="tn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="tn-dd"><a href="/vi-the/"><b>Tổng quan</b><span>Ai đang nắm giữ gì</span></a><a href="/vi-the/cot/"><b>Quỹ lớn (COT)</b><span>Vị thế ròng 52 tuần</span></a><a href="/vi-the/ai-mua-ai-ban/"><b>Ai mua, ai bán</b><span>Quỹ, nhà sản xuất, ngân hàng</span></a><a href="/vi-the/dong-nguoi/"><b>Ai đang đông người</b><span>COT Index 0–100</span></a><a href="/vi-the/quy-vang-gld/"><b>Quỹ vàng GLD</b><span>Số tấn vàng quỹ đang giữ</span></a></div></div><div class="tn-item" data-cat="vi-mo"><a class="tn-a" href="/vi-mo/"><span>Vĩ mô</span><svg class="tn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="tn-dd"><a href="/vi-mo/"><b>Tổng quan</b><span>Lịch tin, lãi suất, dầu</span></a><a href="/vi-mo/lich-tin/"><b>Lịch tin tuần</b><span>Tin USD theo giờ VN</span></a><a href="/vi-mo/loi-suat/"><b>Lợi suất Mỹ</b><span>Đường cong trái phiếu</span></a><a href="/vi-mo/chi-so/"><b>Chỉ số vĩ mô Mỹ</b><span>Lợi suất thực, EFFR</span></a><a href="/vi-mo/ton-kho-dau/"><b>Tồn kho dầu</b><span>Báo cáo EIA thứ Tư</span></a></div></div><div class="tn-item" data-cat="tin-tuc"><a class="tn-a" href="/tin-tuc/"><span>Tin tức</span><svg class="tn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="tn-dd"><a href="/tin-tuc/"><b>Tin liên quan</b><span>Mọi tin về các mã đang theo dõi</span></a><a href="/tin-tuc/vang/"><b>Vàng</b><span>Tin vàng</span></a><a href="/tin-tuc/chung-khoan/"><b>S&P · Nasdaq</b><span>Tin chứng khoán Mỹ</span></a><a href="/tin-tuc/dau/"><b>Dầu</b><span>Tin dầu</span></a><a href="/tin-tuc/crypto/"><b>Crypto</b><span>Tin crypto</span></a><a href="/tin-tuc/fed/"><b>Fed & vĩ mô</b><span>Fed, lạm phát, việc làm</span></a><a href="/tin-tuc/chinh-thuc/"><b>Nguồn chính thức</b><span>Fed, EIA, CFTC</span></a></div></div><div class="tn-item" data-cat="hoc"><a class="tn-a" href="/hoc/"><span>Học</span><svg class="tn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="tn-dd"><a href="/hoc/"><b>Tất cả bài học</b><span>Bốn khái niệm nền</span></a><a href="/hoc/footprint/"><b>Footprint</b><span>Bid/ask tại từng mức giá</span></a><a href="/hoc/delta-cvd/"><b>Delta & CVD</b><span>Lệnh chủ động mua/bán</span></a><a href="/hoc/volume-profile/"><b>Volume Profile</b><span>POC, Value Area</span></a><a href="/hoc/cot/"><b>Báo cáo COT</b><span>Đọc vị thế quỹ lớn</span></a></div></div><div class="tn-item on" data-cat="wyckdelta-chart"><a class="tn-a" href="/wyckdelta-chart/" aria-current="true"><span>Wyckdelta Chart</span><svg class="tn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="tn-dd"><a href="/wyckdelta-chart/"><b>Tính năng</b><span>Order flow + GEX trên một biểu đồ</span></a><a href="/cau-noi-mt5.html"><b>Kết nối MT5 / Exness</b><span>Lấy giá vàng, forex từ MT5 lên bản Free</span></a><a href="/huong-dan.html"><b>Hướng dẫn đăng nhập</b><span>Thành viên VIP vào chart bằng email</span></a><a href="/chart.html"><b>Mở Wyckdelta Chart</b><span>Chọn bản Free hoặc bản đầy đủ</span></a><a href="https://fchart.wyckdelta.com/"><b>Mở bản Free</b><span>Crypto, mở ngay trên trình duyệt</span></a></div></div></nav>
+    <div class="tools">
+      <form class="gsearch" id="gsearch" role="search" action="/tin-tuc/" method="get">
+        <input id="gq" name="q" type="search" placeholder="Tìm tin… (CPI, Fed)" autocomplete="off" aria-label="Tìm tin thị trường">
+        <button type="submit" aria-label="Tìm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </form>
+      <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+      <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
+      </button>
+      <a class="btn sm chart-link" href="/chart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Mở Chart</span></a>
+      <a class="btn gold sm" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <h1>Mở Wyckdelta Chart</h1>
-  <p class="lead">Wyckdelta Chart có 2 bản. Chọn bản bạn cần.</p>
+<aside class="side" id="side" aria-label="Điều hướng">
+  <nav class="rail">
+    <div class="ri" data-cat="home"><a class="rl" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a></div>
+    <div class="ri" data-cat="thi-truong"><a class="rl" href="/thi-truong/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Thị trường</span></a><button class="ri-tog" type="button" aria-expanded="false" aria-label="Mở mục Thị trường"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fly"><p class="fly-h">Thị trường</p><a href="/thi-truong/"><b>Tổng quan</b><span>Sáu mã trên một màn hình</span></a><a href="/thi-truong/vang/"><b>Vàng</b><span>COT, quỹ GLD, lợi suất thực</span></a><a href="/thi-truong/chung-khoan-my/"><b>S&amp;P 500 · Nasdaq</b><span>Vị thế quỹ lớn ES, NQ</span></a><a href="/thi-truong/dau/"><b>Dầu WTI</b><span>COT, tồn kho EIA</span></a><a href="/thi-truong/crypto/"><b>Crypto</b><span>Giá, tâm lý, vị thế CME</span></a></div></div>
+    <div class="ri" data-cat="vi-the"><a class="rl" href="/vi-the/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M11 20V4M17 20v-8M3 20h18"/></svg><span>Vị thế</span></a><button class="ri-tog" type="button" aria-expanded="false" aria-label="Mở mục Vị thế"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fly"><p class="fly-h">Vị thế</p><a href="/vi-the/"><b>Tổng quan</b><span>Ai đang nắm giữ gì</span></a><a href="/vi-the/cot/"><b>Quỹ lớn (COT)</b><span>Vị thế ròng 52 tuần</span></a><a href="/vi-the/ai-mua-ai-ban/"><b>Ai mua, ai bán</b><span>Quỹ, nhà sản xuất, ngân hàng</span></a><a href="/vi-the/dong-nguoi/"><b>Ai đang đông người</b><span>COT Index 0–100</span></a><a href="/vi-the/quy-vang-gld/"><b>Quỹ vàng GLD</b><span>Số tấn vàng quỹ đang giữ</span></a></div></div>
+    <div class="ri" data-cat="vi-mo"><a class="rl" href="/vi-mo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"/></svg><span>Vĩ mô</span></a><button class="ri-tog" type="button" aria-expanded="false" aria-label="Mở mục Vĩ mô"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fly"><p class="fly-h">Vĩ mô</p><a href="/vi-mo/"><b>Tổng quan</b><span>Lịch tin, lãi suất, dầu</span></a><a href="/vi-mo/lich-tin/"><b>Lịch tin tuần</b><span>Tin USD theo giờ VN</span></a><a href="/vi-mo/loi-suat/"><b>Lợi suất Mỹ</b><span>Đường cong trái phiếu</span></a><a href="/vi-mo/chi-so/"><b>Chỉ số vĩ mô Mỹ</b><span>Lợi suất thực, EFFR</span></a><a href="/vi-mo/ton-kho-dau/"><b>Tồn kho dầu</b><span>Báo cáo EIA thứ Tư</span></a></div></div>
+    <div class="ri" data-cat="tin-tuc"><a class="rl" href="/tin-tuc/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg><span>Tin tức</span></a><button class="ri-tog" type="button" aria-expanded="false" aria-label="Mở mục Tin tức"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fly up"><p class="fly-h">Tin tức</p><a href="/tin-tuc/"><b>Tin liên quan</b><span>Mọi tin về các mã đang theo dõi</span></a><a href="/tin-tuc/vang/"><b>Vàng</b><span>Tin vàng</span></a><a href="/tin-tuc/chung-khoan/"><b>S&amp;P · Nasdaq</b><span>Tin chứng khoán Mỹ</span></a><a href="/tin-tuc/dau/"><b>Dầu</b><span>Tin dầu</span></a><a href="/tin-tuc/crypto/"><b>Crypto</b><span>Tin crypto</span></a><a href="/tin-tuc/fed/"><b>Fed &amp; vĩ mô</b><span>Fed, lạm phát, việc làm</span></a><a href="/tin-tuc/chinh-thuc/"><b>Nguồn chính thức</b><span>Fed, EIA, CFTC</span></a></div></div>
+    <div class="ri" data-cat="hoc"><a class="rl" href="/hoc/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"/></svg><span>Học</span></a><button class="ri-tog" type="button" aria-expanded="false" aria-label="Mở mục Học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fly up"><p class="fly-h">Học</p><a href="/hoc/"><b>Tất cả bài học</b><span>Bốn khái niệm nền</span></a><a href="/hoc/footprint/"><b>Footprint</b><span>Bid/ask tại từng mức giá</span></a><a href="/hoc/delta-cvd/"><b>Delta &amp; CVD</b><span>Lệnh chủ động mua/bán</span></a><a href="/hoc/volume-profile/"><b>Volume Profile</b><span>POC, Value Area</span></a><a href="/hoc/cot/"><b>Báo cáo COT</b><span>Đọc vị thế quỹ lớn</span></a></div></div>
+    <div class="ri open" data-cat="wyckdelta-chart"><a class="rl" href="/wyckdelta-chart/" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 2 2 5-5M8 21h8"/></svg><span>Wyckdelta Chart</span></a><button class="ri-tog" type="button" aria-expanded="true" aria-label="Mở mục Wyckdelta Chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fly up"><p class="fly-h">Wyckdelta Chart</p><a href="/wyckdelta-chart/"><b>Tính năng</b><span>Order flow + GEX trên một biểu đồ</span></a><a href="/cau-noi-mt5.html"><b>Kết nối MT5 / Exness</b><span>Lấy giá vàng, forex từ MT5 lên bản Free</span></a><a href="/huong-dan.html"><b>Hướng dẫn đăng nhập</b><span>Thành viên VIP vào chart bằng email</span></a><a href="/chart.html" aria-current="page"><b>Mở Wyckdelta Chart</b><span>Chọn bản Free hoặc bản đầy đủ</span></a><a href="https://fchart.wyckdelta.com/"><b>Mở bản Free</b><span>Crypto, mở ngay trên trình duyệt</span></a></div></div>
+  </nav>
+  <div class="side-foot">
+    <div class="langsw side-lang" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+    <a class="btn gold" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
+    <p>Công cụ phân tích dữ liệu, không phải lời khuyên đầu tư.</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="tabbar" aria-label="Mục chính">
+  <a href="/thi-truong/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Thị trường</a><a href="/vi-the/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M11 20V4M17 20v-8M3 20h18"/></svg>Vị thế</a><a href="/vi-mo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"/></svg>Vĩ mô</a><a href="/wyckdelta-chart/" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 2 2 5-5M8 21h8"/></svg>Chart</a>
+  <button type="button" id="tab-more" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</nav>
+
+<div class="shell">
+<nav class="subnav" aria-label="Wyckdelta Chart"><div class="subnav-in"><a href="/wyckdelta-chart/">Tính năng</a><a href="/cau-noi-mt5.html">Kết nối MT5 / Exness</a><a href="/huong-dan.html">Hướng dẫn đăng nhập</a><a href="/chart.html" aria-current="page">Mở Wyckdelta Chart</a><a href="https://fchart.wyckdelta.com/">Mở bản Free</a></div></nav>
+
+<main class="guide-wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span class="sep" aria-hidden="true">›</span><a href="/wyckdelta-chart/">Wyckdelta Chart</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Mở Wyckdelta Chart</span></nav>
+
+  <section class="guide-intro">
+    <span class="eyebrow"><i></i>Wyckdelta Chart</span>
+    <h1>Mở Wyckdelta Chart</h1>
+    <p class="lead">Wyckdelta Chart có 2 bản. Chọn đúng bản bạn cần — mở trực tiếp trên trình duyệt, không phải EA hay bot.</p>
+  </section>
 
   <div class="auto" id="auto" role="status" hidden>
     <p><span id="auto-free" hidden>Đang mở Wyckdelta Chart Free sau 2 giây…</span><span id="auto-full" hidden>Đang mở Wyckdelta Chart bản đầy đủ sau 2 giây…</span></p>
     <div class="acts">
-      <button class="btn" type="button" id="auto-cancel">Huỷ</button>
-      <button class="btn" type="button" id="auto-off">Không tự mở nữa</button>
+      <button class="btn sm" type="button" id="auto-cancel">Huỷ</button>
+      <button class="btn sm" type="button" id="auto-off">Không tự mở nữa</button>
     </div>
   </div>
   <p class="auto" id="auto-stopped" role="status" hidden>Đã dừng. Lần sau trang sẽ không tự mở biểu đồ nữa.</p>
+
   <div class="tiers">
     <section class="tier free">
       <span class="tag">BẢN FREE · mở ngay</span>
       <h2>Wyckdelta Chart Free</h2>
       <ul>
-        <li>Crypto: BTC, ETH, SOL... từ Binance, Bybit, OKX, Coinbase</li>
+        <li>Crypto: BTC, ETH, SOL… từ Binance, Bybit, OKX, Coinbase</li>
         <li>Footprint, delta, volume profile trên dữ liệu sàn</li>
-        <li>Mở trên trình duyệt, không cần cài gì</li>
-        <li>Lưu bố cục: tự tạo tài khoản</li>
+        <li>Nối thêm giá vàng, forex từ MT5 hoặc Exness trên Windows qua Wyckdelta Bridge</li>
+        <li>Mở trên trình duyệt, lưu bố cục khi tự tạo tài khoản</li>
       </ul>
-      <div class="acts"><a class="btn green" href="https://fchart.wyckdelta.com/" id="open-free">Mở bản Free</a></div>
-      <p class="addr" style="margin:10px 0 0">https://fchart.wyckdelta.com</p>
+      <div class="acts">
+        <a class="btn green" href="https://fchart.wyckdelta.com/" id="open-free">Mở bản Free</a>
+        <a class="btn" href="/cau-noi-mt5.html">Kết nối MT5 / Exness</a>
+      </div>
+      <p class="addr">https://fchart.wyckdelta.com</p>
     </section>
     <section class="tier full">
       <span class="tag">BẢN ĐẦY ĐỦ · Thành viên VIP</span>
@@ -127,10 +114,14 @@ h3.sub { font-size: 16px; margin: 6px 0 10px; color: var(--muted); font-weight: 
         <li>Mở trên trình duyệt máy tính và điện thoại, cảnh báo giá</li>
         <li>Đăng nhập bằng email Thành viên VIP</li>
       </ul>
-      <div class="acts"><a class="btn gold" href="https://chart.wyckdelta.com/" id="open">Mở bản đầy đủ</a></div>
-      <p class="addr" style="margin:10px 0 0">https://chart.wyckdelta.com</p>
+      <div class="acts">
+        <a class="btn gold" href="https://chart.wyckdelta.com/" id="open">Mở bản đầy đủ</a>
+        <a class="btn" href="/huong-dan.html">Hướng dẫn đăng nhập</a>
+      </div>
+      <p class="addr">https://chart.wyckdelta.com</p>
     </section>
   </div>
+
   <h3 class="sub">Bản đầy đủ: chọn đúng trường hợp của bạn</h3>
 
   <div class="cases">
@@ -138,27 +129,30 @@ h3.sub { font-size: 16px; margin: 6px 0 10px; color: var(--muted); font-weight: 
       <h2>Đã là Thành viên VIP</h2>
       <p>Bấm <b>Mở bản đầy đủ</b> ở trên, nhập email đã đăng ký rồi nhập mã đăng nhập gửi về email đó.</p>
       <div class="acts">
-        <a class="btn" href="huong-dan.html">Xem hướng dẫn đăng nhập</a>
+        <a class="btn sm" href="/huong-dan.html">Xem hướng dẫn đăng nhập</a>
       </div>
     </section>
     <section class="case">
       <h2>Chưa là Thành viên VIP</h2>
       <p>Đăng ký Thành viên VIP qua kênh Telegram Wyckdelta Chart, gửi email của bạn cho Wyckdelta. Trong lúc chờ, dùng bản Free.</p>
       <div class="acts">
-        <a class="btn gold" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
+        <a class="btn gold sm" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
       </div>
     </section>
     <section class="case">
       <h2>Tài khoản hết hạn</h2>
       <p>Trang đăng nhập không gửi mã, hoặc báo tài khoản đã hết hạn: inbox Wyckdelta để gia hạn.</p>
       <div class="acts">
-        <a class="btn" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta</a>
+        <a class="btn sm" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta</a>
       </div>
     </section>
   </div>
 
-  <p class="foot">Wyckdelta Chart là công cụ phân tích dữ liệu thị trường, không phải lời khuyên đầu tư.</p>
+  <footer class="guide-foot">
+    <p>Wyckdelta Chart là công cụ phân tích dữ liệu thị trường, không phải lời khuyên đầu tư.</p>
+  </footer>
 </main>
+</div>
 
 <!-- No reachability probe: the chart server sends Cross-Origin-Resource-Policy: same-origin (any cross-site fetch or
      image is refused) and Chrome may ask for local-network permission; a plain link (top-level navigation) has neither. -->
@@ -191,6 +185,7 @@ h3.sub { font-size: 16px; margin: 6px 0 10px; color: var(--muted); font-weight: 
   start();
 })();
 </script>
+<script type="module" src="/app.js?v=67563fd9"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5df5afcbbd9046bf8af0256168f49f57"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

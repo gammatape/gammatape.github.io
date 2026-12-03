@@ -557,7 +557,7 @@ async function ensureVn() {
     const v = await liveVn();
     if (market.vn?.sjc) return;
     market.vn = { ...v, history: [] };
-    renderVn(); renderRailVn();
+    renderVn(); renderRailVn(); renderSessions();
   } catch (e) { console.warn("vn live", e); }
 }
 
@@ -700,7 +700,59 @@ function renderRailNews() {
   $("rr-news").replaceChildren(...items.map(it => el("a", { href: safeUrl(it.link), target: "_blank", rel: "noopener noreferrer" },
     el("span", { textContent: it.title, translate: false }), el("small", { textContent: `${it.source} · ${ago(it.time)}`, translate: false }))));
 }
+function renderDeskStrip(g) {
+  const now = new Date();
+  const lab = { on: I18N.t("CME đang mở", "CME open"), brk: I18N.t("CME nghỉ 1 giờ", "CME daily pause"), off: I18N.t("CME nghỉ cuối tuần", "CME weekend") }[g.st];
+  const sub = (g.st === "on" ? I18N.t("tạm nghỉ sau ", "pauses in ") : I18N.t("mở lại sau ", "reopens in ")) + dur(g.next - now);
+  const hl = $("hero-live");
+  if (hl) {
+    hl.className = "live-pill " + g.st;
+    hl.replaceChildren(el("i"), el("span", { textContent: `${lab} · ${hm(now)} ${I18N.t("giờ VN", "VN time")}` }));
+  }
+  const ds = $("desk-sess");
+  if (ds) ds.replaceChildren(
+    el("span", { className: "dk-k", textContent: `${I18N.t("Phiên CME · giờ VN", "CME session · VN")} ${hm(now)}` }),
+    el("b", { className: "dk-v " + (g.st === "on" ? "up" : g.st === "brk" ? "gold" : ""), textContent: lab }),
+    el("span", { className: "dk-s", textContent: sub }));
+  const dn = $("desk-news");
+  if (dn && cal) {
+    const e = nextReds(1)[0];
+    dn.replaceChildren(
+      el("span", { className: "dk-k", textContent: I18N.t("Tin đỏ USD kế tiếp", "Next high-impact USD") }),
+      el("b", { className: "dk-v " + (e ? "gold" : ""), textContent: e ? viTitle(e.title) : I18N.t("Hết tin đỏ tuần này", "No more red releases") }),
+      el("span", { className: "dk-s", textContent: e ? `${vnDate(e.d, { weekday: "short", day: "2-digit", month: "2-digit" })} ${vnTime(e.d)} · ${until(e.d)}` : I18N.t("Lịch công bố chính thức Mỹ", "Official US schedule") }));
+  }
+  const dv = $("desk-vn");
+  if (dv && market) {
+    if (market.vn?.sjc) {
+      const v = market.vn;
+      dv.href = "/thi-truong/vang/";
+      dv.replaceChildren(
+        el("span", { className: "dk-k", textContent: I18N.t("Vàng SJC bán ra", "SJC gold sell") }),
+        el("b", { className: "dk-v num", textContent: tr(v.sjc.sell) + I18N.t(" tr/lượng", " M/tael") }),
+        el("span", { className: "dk-s", textContent: `${I18N.t("Chênh thế giới", "Vs world")} ${signed(v.spread / 1e6, 2)} tr (${signed(v.spread / v.world * 100, 1)}%)` }));
+    } else {
+      const ry = market.macro?.find(m => /thực/.test(m.name));
+      if (ry) {
+        dv.href = "/vi-mo/chi-so/";
+        dv.replaceChildren(
+          el("span", { className: "dk-k", textContent: I18N.t("Lợi suất thực 10 năm", "10Y US real yield") }),
+          el("b", { className: "dk-v num", textContent: `${fmtN(ry.value, 2)}% (${signed(ry.change, 2)})` }),
+          el("span", { className: "dk-s", textContent: ry.change < 0 ? I18N.t("Thường hỗ trợ Vàng", "Usually supportive for Gold") : I18N.t("Thường gây áp lực lên Vàng", "Usually a headwind for Gold") }));
+      }
+    }
+  }
+  const dc = $("desk-cot");
+  if (dc && market?.cot?.assets?.GC) {
+    const gc = market.cot.assets.GC;
+    dc.replaceChildren(
+      el("span", { className: "dk-k", textContent: I18N.t("Quỹ lớn · Vàng (COT)", "Large funds · Gold (COT)") }),
+      el("b", { className: "dk-v num " + cls(gc.net), textContent: signed(gc.net) + I18N.t(" HĐ", " cts") }),
+      el("span", { className: "dk-s", textContent: `COT Index ${gc.index26} · ${I18N.t(zone(gc.index26), gc.index26 >= 80 ? "crowded long" : gc.index26 <= 20 ? "crowded short" : "mid-range")}` }));
+  }
+}
 function renderTopstrip(g) {
+  renderDeskStrip(g);
   const box = $("topstrip"); if (!box) return;
   const e = nextReds(1)[0], now = new Date();
   const lab = { on: I18N.t("CME đang mở", "CME open"), brk: I18N.t("CME nghỉ 1 giờ", "CME daily pause"), off: I18N.t("CME nghỉ cuối tuần", "CME weekend") }[g.st];
@@ -836,19 +888,67 @@ for (const b of document.querySelectorAll(".ri-tog")) b.onclick = () => {
   const ri = b.closest(".ri"), open = !ri.classList.contains("open");
   ri.classList.toggle("open", open); b.ariaExpanded = String(open);
 };
-// PC flyout: opened by CSS on hover / focus-within; Escape closes it and puts focus back on the section link
+// PC flyout & topnav dropdown: Escape closes it and puts focus back on the trigger link
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if (document.body.classList.contains("drawer")) { setDrawer(false); $("menu").focus(); return; }
+  const tn = document.activeElement?.closest?.(".tn-item");
+  if (tn) { tn.classList.add("shut"); tn.querySelector(".tn-a")?.focus(); return; }
   const ri = document.activeElement?.closest?.(".ri");
   if (ri) { ri.classList.add("shut"); ri.querySelector(".rl").focus(); }
 });
-for (const ri of document.querySelectorAll(".ri")) {
+for (const ri of document.querySelectorAll(".ri, .tn-item")) {
   ri.addEventListener("pointerleave", () => ri.classList.remove("shut"));
   ri.addEventListener("focusout", e => { if (!ri.contains(e.relatedTarget)) ri.classList.remove("shut"); });
 }
-// current sub-page in the flyout / drawer
-for (const a of document.querySelectorAll(".fly a")) if (a.getAttribute("href") === location.pathname) a.setAttribute("aria-current", "page");
+// current sub-page in the flyout / drawer / topnav dropdown
+for (const a of document.querySelectorAll(".fly a, .tn-dd a")) if (a.getAttribute("href") === location.pathname) a.setAttribute("aria-current", "page");
+
+// Interactive Hero Showcase Stage: click tabs to inspect live Wyckdelta Chart features
+{
+  const stage = $("hero-stage");
+  if (stage) {
+    const img = $("stage-img"), view = $("stage-view"), cap = $("stage-cap");
+    const tabs = [...stage.querySelectorAll(".stage-tabs button")];
+    const CAPS = [
+      I18N.t("Heatmap sổ lệnh theo thời gian thực, bong bóng lệnh lớn và nhãn ICE phát hiện lệnh ẩn ngay trên Vàng.", "Live order book heatmap, big trade bubbles and ICE hidden-order labels on Gold."),
+      I18N.t("Call Wall, Put Wall, Gamma Flip (0DTE & GEX1–5) và profile gamma theo từng strike vẽ trực tiếp trên giá.", "Call Wall, Put Wall, Gamma Flip (0DTE & GEX1–5) and per-strike GEX profile drawn right on price."),
+      I18N.t("Footprint bid × ask từng mức giá, xếp chồng mất cân bằng, vùng hấp thụ và cú quét thanh khoản.", "Per-price bid × ask footprint, stacked imbalances, absorption zones and liquidity sweeps."),
+      I18N.t("Gamma Surface 10 phiên vẽ phía sau nến giúp nhìn nhanh vùng giá dealer đang phòng hộ mạnh nhất.", "10-session Gamma Surface behind the candles showing where dealer hedging concentrates."),
+      I18N.t("Đủ Bảng GEX, biên độ kỳ vọng 1 ngày, footprint và heatmap mượt mà ngay trên điện thoại.", "Full GEX panel, expected 1-day range, footprint and heatmap smoothly on your phone."),
+    ];
+    tabs.forEach((btn, idx) => btn.addEventListener("click", () => {
+      tabs.forEach(t => t.setAttribute("aria-selected", String(t === btn)));
+      if (img && btn.dataset.img) {
+        img.style.opacity = "0.25";
+        img.src = btn.dataset.img;
+        if (btn.dataset.alt) img.alt = I18N.tr(btn.dataset.alt);
+        requestAnimationFrame(() => { img.style.opacity = "1"; });
+      }
+      if (view) {
+        view.classList.toggle("no-phone", idx !== 0);
+        view.classList.toggle("phone-mode", btn.dataset.mode === "phone");
+      }
+      if (cap && CAPS[idx]) cap.textContent = CAPS[idx];
+    }));
+  }
+}
+
+// Homepage interactive market focus tabs
+{
+  const htabs = $("home-tabs");
+  if (htabs) {
+    const GROUPS = { all: null, gold: ["cot", "vn-gold"], macro: ["calendar", "macro"], crypto: ["crypto", "crowd"] };
+    const btns = [...htabs.querySelectorAll("button")];
+    btns.forEach(btn => btn.addEventListener("click", () => {
+      btns.forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      const allow = GROUPS[btn.dataset.g];
+      for (const c of document.querySelectorAll(".grid > .card")) c.hidden = !!(allow && !allow.includes(c.id));
+      if (market) { renderFour(); renderVn(); renderCrypto(); renderMap(); renderMacro(); }
+      if (cal) renderWeek();
+    }));
+  }
+}
 // the sub-page tab strip scrolls so the current tab is in view on a phone
 { const cur = document.querySelector('.subnav [aria-current="page"]'), bar = cur?.closest(".subnav-in");
   if (bar) bar.scrollLeft = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2; }

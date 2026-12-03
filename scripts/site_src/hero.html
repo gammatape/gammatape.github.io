@@ -1,24 +1,141 @@
-<section class="hero">
-  <div class="wrap">
-    <div class="copy">
-      <span class="eyebrow"><i></i>Order flow · GEX · Tiếng Việt</span>
-      <h1>Dòng tiền thật và <em>tường giá của dealer</em>, trên một biểu đồ</h1>
-      <p class="sub">Footprint, heatmap sổ lệnh, lệnh lớn, iceberg và các mức Call Wall, Put Wall, Gamma Flip nằm chung một chart. Dùng trên PC lẫn điện thoại.</p>
-      <div class="actions">
-        <a class="btn gold" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">
+<section class="hero-stage">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <div class="hero-badges">
+        <span class="live-pill" id="hero-live"><i></i><span>Wyckdelta Chart · Order flow &amp; GEX</span></span>
+        <span class="ver-pill">PC · Mac · iPhone · Android</span>
+      </div>
+      <h1>Nhìn xuyên dòng tiền thật và <em>tường giá dealer</em>, ngay trên một biểu đồ</h1>
+      <p class="hero-sub">Footprint bid × ask, heatmap sổ lệnh, lệnh lớn, iceberg và hệ mức Call Wall · Put Wall · Gamma Flip hội tụ trong một giao diện duy nhất — không cần mở nhiều phần mềm.</p>
+      <div class="hero-actions">
+        <a class="btn green lg" href="https://fchart.wyckdelta.com/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Mở bản Free ngay</a>
+        <a class="btn gold lg" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.1A8.5 8.5 0 1 1 21 12Z"/></svg>
           Thành viên VIP</a>
-        <a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free (crypto)</a>
-        <a class="btn" href="#thi-truong">Xem nhịp thị trường hôm nay</a>
+        <a class="btn glass lg" href="/cau-noi-mt5.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Kết nối MT5 / Exness</a>
       </div>
-      <p class="markets">Thị trường: <b>Vàng · ES · NQ · BTC · ETH · SOL</b></p>
-      <p class="risk">Wyckdelta Chart là công cụ phân tích dữ liệu thị trường, không phải lời khuyên đầu tư. Giao dịch phái sinh và tài sản số có rủi ro cao.</p>
+      <p class="hero-meta">Thị trường: <b>Vàng GC · ES · NQ · BTC · ETH · SOL</b> · Nối thêm giá MT5 / Exness trên Windows</p>
     </div>
-    <div class="visual">
-      <figure class="shot pc"><img src="img/hero_heatmap.webp" width="1600" height="1115" fetchpriority="high"
-        alt="Chart Vàng trên Wyckdelta Chart: heatmap sổ lệnh, bong bóng lệnh lớn, nhãn iceberg ICE và các mức GEX"></figure>
-      <figure class="shot phone"><img src="img/hero_phone.webp" width="780" height="1350" loading="lazy"
-        alt="Cùng chart heatmap trên điện thoại"></figure>
+
+    <div class="stage-box" id="hero-stage">
+      <div class="stage-tabs" role="tablist" aria-label="Xem trước tính năng Wyckdelta Chart">
+        <button type="button" role="tab" aria-selected="true" data-img="/img/hero_heatmap.webp" data-alt="Chart Vàng trên Wyckdelta Chart: heatmap sổ lệnh, bong bóng lệnh lớn, nhãn iceberg ICE và các mức GEX" data-cap="Heatmap sổ lệnh theo thời gian thực, bong bóng lệnh lớn và nhãn ICE phát hiện lệnh ẩn ngay trên Vàng.">Heatmap &amp; Iceberg</button>
+        <button type="button" role="tab" aria-selected="false" data-img="/img/f_gex.webp" data-alt="Chart Vàng 15 phút với Call Wall 4100, Zero Gamma 4085,6 và profile GEX theo strike" data-cap="Call Wall, Put Wall, Gamma Flip (0DTE &amp; GEX1–5) và profile gamma theo từng strike vẽ trực tiếp trên giá.">Tường giá GEX</button>
+        <button type="button" role="tab" aria-selected="false" data-img="/img/f_footprint.webp" data-alt="Footprint Vàng 1 phút với nhãn ICE, sweep bán và hai vùng hấp thụ" data-cap="Footprint bid × ask từng mức giá, xếp chồng mất cân bằng, vùng hấp thụ và cú quét thanh khoản.">Footprint Bid × Ask</button>
+        <button type="button" role="tab" aria-selected="false" data-img="/img/f_surface.webp" data-alt="Gamma Surface 10 phiên vẽ phía sau nến Vàng 1 giờ" data-cap="Gamma Surface 10 phiên vẽ phía sau nến giúp nhìn nhanh vùng giá dealer đang phòng hộ mạnh nhất.">Gamma Surface</button>
+        <button type="button" role="tab" aria-selected="false" data-img="/img/f_dash.webp" data-mode="phone" data-alt="Bảng GEX trên điện thoại: biên độ kỳ vọng, vị thế dealer, GEX theo kỳ hạn" data-cap="Đủ Bảng GEX, biên độ kỳ vọng 1 ngày, footprint và heatmap mượt mà ngay trên điện thoại.">Bảng GEX &amp; Mobile</button>
+      </div>
+      <div class="stage-frame">
+        <div class="stage-chrome" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">chart.wyckdelta.com · GC · Order flow + GEX</span>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="stage-view" id="stage-view">
+          <img id="stage-img" src="/img/hero_heatmap.webp" width="1600" height="1115" fetchpriority="high"
+            alt="Chart Vàng trên Wyckdelta Chart: heatmap sổ lệnh, bong bóng lệnh lớn, nhãn iceberg ICE và các mức GEX">
+          <figure class="stage-phone" aria-hidden="true"><img src="/img/hero_phone.webp" width="780" height="1350" loading="lazy" alt=""></figure>
+        </div>
+        <div class="stage-foot">
+          <p id="stage-cap">Heatmap sổ lệnh theo thời gian thực, bong bóng lệnh lớn và nhãn ICE phát hiện lệnh ẩn ngay trên Vàng.</p>
+          <a class="stage-more" href="/wyckdelta-chart/">Xem chi tiết tính năng →</a>
+        </div>
+      </div>
     </div>
+
+    <p class="hero-risk">Wyckdelta Chart là công cụ phân tích dữ liệu thị trường, không phải EA hay lời khuyên đầu tư. Giao dịch phái sinh và tài sản số có rủi ro cao.</p>
   </div>
+</section>
+
+<section class="wrap desk-strip" aria-label="Bàn nhịp phiên trực tiếp">
+  <div class="desk-grid" id="desk-strip">
+    <a class="desk-cell" href="/vi-mo/lich-tin/" id="desk-sess">
+      <span class="dk-k">Phiên CME · giờ VN</span>
+      <b class="dk-v num">Đang tải…</b>
+      <span class="dk-s">Tự cập nhật theo giờ mùa Mỹ</span>
+    </a>
+    <a class="desk-cell" href="/vi-mo/lich-tin/" id="desk-news">
+      <span class="dk-k">Tin đỏ USD kế tiếp</span>
+      <b class="dk-v">Đang tải…</b>
+      <span class="dk-s">Lịch công bố chính thức Mỹ</span>
+    </a>
+    <a class="desk-cell" href="/thi-truong/vang/" id="desk-vn">
+      <span class="dk-k">Vàng SJC so với thế giới</span>
+      <b class="dk-v num">Đang tải…</b>
+      <span class="dk-s">Quy đổi theo tỷ giá Vietcombank</span>
+    </a>
+    <a class="desk-cell" href="/vi-the/cot/" id="desk-cot">
+      <span class="dk-k">Quỹ lớn · Vàng (COT)</span>
+      <b class="dk-v num">Đang tải…</b>
+      <span class="dk-s">Báo cáo CFTC hàng tuần</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap bento-hub" aria-label="Bắt đầu với Wyckdelta Chart">
+  <div class="bento-head">
+    <div>
+      <span class="kicker">Bắt đầu trong 30 giây</span>
+      <h2>Chọn đúng lối vào <em>Wyckdelta Chart</em></h2>
+    </div>
+    <p><b>wyckdelta.com</b> là trang giới thiệu, hướng dẫn và nhịp thị trường miễn phí. Phần mềm biểu đồ nằm trong <b>Wyckdelta Chart</b>.</p>
+  </div>
+  <div class="bento-grid">
+    <article class="bento-card b-free">
+      <div class="b-top">
+        <span class="b-badge green">Miễn phí · mở ngay</span>
+        <span class="b-host num">fchart.wyckdelta.com</span>
+      </div>
+      <h3>Wyckdelta Chart Free + Cầu nối MT5</h3>
+      <p>Xem crypto (Binance, Bybit, OKX, Coinbase) ngay trên trình duyệt, không cần cài gì. Dùng Windows? Nối thêm giá vàng, forex từ MT5 hoặc Exness của bạn qua Wyckdelta Bridge.</p>
+      <ul class="b-list">
+        <li>Footprint, delta, volume profile trực tiếp từ sàn</li>
+        <li>Giá MT5 / Exness đi thẳng trên máy bạn, không qua máy chủ</li>
+        <li>Tạo tài khoản miễn phí nếu muốn lưu bố cục</li>
+      </ul>
+      <div class="b-acts">
+        <a class="btn green sm" href="https://fchart.wyckdelta.com/">Mở bản Free</a>
+        <a class="btn sm" href="/cau-noi-mt5.html">Kết nối MT5 / Exness</a>
+      </div>
+    </article>
+
+    <article class="bento-card b-vip">
+      <div class="b-top">
+        <span class="b-badge gold">Bản đầy đủ · Thành viên VIP</span>
+        <span class="b-host num">chart.wyckdelta.com</span>
+      </div>
+      <h3>Wyckdelta Chart · Order flow CME &amp; GEX</h3>
+      <p>Đầy đủ dữ liệu hợp đồng tương lai CME cho Vàng (GC), S&amp;P 500 (ES), Nasdaq (NQ) cùng crypto — đăng nhập nhanh bằng email Thành viên VIP, không cần cài app hay nhớ mật khẩu.</p>
+      <ul class="b-list">
+        <li>Heatmap sổ lệnh, footprint, big trade, sweep, hấp thụ, iceberg</li>
+        <li>Hệ mức GEX, 0DTE, Gamma Surface và bản tin phiên Á · Âu · Mỹ</li>
+        <li>Cảnh báo giá 24/7 đẩy về điện thoại, đồng bộ PC &amp; Mobile</li>
+      </ul>
+      <div class="b-acts">
+        <a class="btn gold sm" href="/chart.html">Mở Wyckdelta Chart</a>
+        <a class="btn sm" href="/huong-dan.html">Hướng dẫn đăng nhập</a>
+        <a class="btn sm" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
+      </div>
+      <div class="b-expired">
+        <span>Tài khoản hết hạn hoặc chưa kích hoạt?</span>
+        <a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta →</a>
+      </div>
+    </article>
+  </div>
+
+  <nav class="quick-markets" aria-label="Đi nhanh tới các mục thị trường">
+    <span class="qm-lbl">Khám phá nhanh:</span>
+    <a href="/thi-truong/vang/">Vàng · GC</a>
+    <a href="/thi-truong/chung-khoan-my/">S&amp;P 500 · Nasdaq</a>
+    <a href="/thi-truong/dau/">Dầu WTI</a>
+    <a href="/thi-truong/crypto/">Crypto</a>
+    <a href="/vi-the/cot/">Quỹ lớn (COT)</a>
+    <a href="/vi-mo/lich-tin/">Lịch tin tuần</a>
+    <a href="/hoc/">Học Order Flow</a>
+  </nav>
 </section>

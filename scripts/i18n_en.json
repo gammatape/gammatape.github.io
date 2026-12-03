@@ -1169,5 +1169,15 @@
  "Hộp Tìm mã của Wyckdelta Chart: ô tìm có chữ MT5:, thẻ CFD 47 và danh sách mã US30c, US500c, USTECc, USOILc… mỗi dòng ghi CFD MT5": "The Wyckdelta Chart symbol search: MT5: typed in the search box, the CFD 47 chip and the symbol list US30c, US500c, USTECc, USOILc… each row marked CFD MT5",
  "Lấy giá MT5 / Exness của bạn lên Wyckdelta Chart · Wyckdelta Bridge": "Bring your MT5 / Exness prices to Wyckdelta Chart · Wyckdelta Bridge",
  "Thẻ Exness (Trading API) trong cửa sổ Wyckdelta Bridge: link Mở tài khoản Exness, các ô Số tài khoản, API key, Private key, Gateway và nút Kết nối": "The Exness (Trading API) card in the Wyckdelta Bridge window: the Open an Exness account link, the Account number, API key, Private key and Gateway boxes, and the Connect button",
- "Wyckdelta Chart bản Free hiện mã XAUUSDc từ MT5 khung 1 giờ: biểu đồ nến, VWAP phiên, ô giá bên phải ghi XAUUSDc MT5 và giá hiện tại": "Wyckdelta Chart Free showing XAUUSDc from MT5 on the 1-hour timeframe: candles, session VWAP, and the price panel on the right with XAUUSDc MT5 and the current price"
+ "Wyckdelta Chart bản Free hiện mã XAUUSDc từ MT5 khung 1 giờ: biểu đồ nến, VWAP phiên, ô giá bên phải ghi XAUUSDc MT5 và giá hiện tại": "Wyckdelta Chart Free showing XAUUSDc from MT5 on the 1-hour timeframe: candles, session VWAP, and the price panel on the right with XAUUSDc MT5 and the current price",
+ "Bắt đầu với Wyckdelta Chart": "Get started with Wyckdelta Chart",
+ "Mở Wyckdelta Chart: bản Free cho crypto (kèm nối giá MT5 / Exness trên Windows), hoặc bản đầy đủ order flow + GEX cho Thành viên VIP.": "Open Wyckdelta Chart: Free version for crypto (with MT5 / Exness price feed on Windows), or full order flow + GEX for VIP members.",
+ "Bàn nhịp phiên trực tiếp": "Live session desk",
+ "Kết nối MT5 / Exness": "Connect MT5 / Exness",
+ "Lọc nhóm dữ liệu": "Filter market sections",
+ "Mở bản Free ngay": "Open Free version",
+ "Tìm tin… (CPI, Fed)": "Search news… (CPI, Fed)",
+ "Xem trước tính năng Wyckdelta Chart": "Preview Wyckdelta Chart features",
+ "Đi nhanh tới các mục thị trường": "Jump to market sections",
+ "Điều hướng chính": "Main navigation"
 }
