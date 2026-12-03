@@ -1108,10 +1108,10 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
   background: rgba(255,255,255,.04); border: 1px solid rgba(148,163,184,.12);
   padding: 3px 14px; border-radius: 999px; max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.stage-chrome .live-dot {
-  font-family: var(--mono); font-size: 11px; font-weight: 700; color: #34d399;
-  background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.35);
-  padding: 2px 8px; border-radius: 999px; letter-spacing: .04em;
+.stage-chrome .shot-tag {
+  font-size: 11.5px; font-weight: 600; color: #94a3b8;
+  background: rgba(148,163,184,.10); border: 1px solid rgba(148,163,184,.22);
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap;
 }
 .stage-view {
   position: relative; background: #070b13; aspect-ratio: 16 / 9.2; max-height: 540px; width: 100%; overflow: hidden;
@@ -1296,5 +1296,12 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
 }
 .ticker-wrap { margin-top: 20px; }
 body[data-cat="home"] .page-head { margin-top: 28px; }
+
+/* Vietnamese typography tuning: Plus Jakarta Sans has narrow spaces and tight negative tracking makes VI words run together */
+html[lang="vi"] body { word-spacing: .08em; }
+html[lang="vi"] .num, html[lang="vi"] code, html[lang="vi"] pre, html[lang="vi"] kbd { word-spacing: normal; }
+html[lang="vi"] .btn { letter-spacing: 0; }
+html[lang="vi"] .hero-top h1, html[lang="vi"] .hero h1 { letter-spacing: -.015em; word-spacing: .08em; }
+html[lang="vi"] .sec-head h2, html[lang="vi"] .bento-head h2, html[lang="vi"] .page-head h1, html[lang="vi"] .page-head h2, html[lang="vi"] .final h2, html[lang="vi"] .bento-card h3, html[lang="vi"] .feature h3 { letter-spacing: -.01em; }
 
 

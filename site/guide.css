@@ -8,6 +8,8 @@
 /* Intro */
 .guide-intro { padding: 10px 0 8px; }
 .guide-intro h1 { margin: 10px 0 0; font-size: clamp(26px, 3.8vw, 38px); line-height: 1.16; letter-spacing: -.8px; font-weight: 800; }
+html[lang="vi"] .guide-intro h1 { letter-spacing: -.015em; }
+html[lang="vi"] .step h2, html[lang="vi"] .tier h2 { letter-spacing: -.01em; }
 .guide-intro .lead { margin: 10px 0 0; color: var(--muted); font-size: 16.5px; max-width: 700px; line-height: 1.65; }
 
 /* Device picker (huong-dan.html) */
