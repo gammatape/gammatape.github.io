@@ -1,0 +1,3 @@
+# Build output outside the OneDrive folder, so cargo's target\ is never synced.
+[build]
+target-dir = "D:/Projects/.cargo-target/mach-thi-truong"

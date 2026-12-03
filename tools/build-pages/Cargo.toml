@@ -1,0 +1,14 @@
+[package]
+name = "build-pages"
+version = "0.1.0"
+edition = "2021"
+description = "Builds every page of wyckdelta.com from one shell (replaces scripts/build_pages.py)"
+publish = false
+
+[[bin]]
+name = "build-pages"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"
+sha1_smol = { version = "1", features = ["std"] }

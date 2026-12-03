@@ -1,0 +1,1000 @@
+//! Builds every page of wyckdelta.com from one shell (Rust port of the old scripts/build_pages.py, same output byte
+//! for byte).
+//!
+//! The site is split into sections with their own URLs, like the big finance portals: a top navigation with dropdowns
+//! on PC, a left rail of sections (icon + label) that is a drawer on a phone, plus a bottom tab bar. Every section page
+//! has a row of sub-page tabs under the header and a breadcrumb.
+//!
+//! Sources (edit these, then run this tool; the HTML under site/ is generated):
+//!   scripts/site_src/cards.html     the data cards (one <section class="card" id=...> each), drawn by site/app.js
+//!   scripts/site_src/hero.html      home hero
+//!   scripts/site_src/features.html  Wyckdelta Chart features
+//!   scripts/site_src/lessons.html   the four lessons (<details class="lesson">)
+//!   scripts/site_src/final.html     closing call to action
+//!   scripts/site_src/footer.html    footer
+//!   this file                       navigation, page list, page text (articles)
+//!
+//!     cargo run --release --manifest-path tools/build-pages/Cargo.toml             # write the pages
+//!     cargo run --release --manifest-path tools/build-pages/Cargo.toml -- --check  # exit 1 when a page differs
+//!
+//! Then run scripts/i18n_build.py so new Vietnamese text gets its English.
+
+use regex::Regex;
+use std::collections::HashMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
+const BASE: &str = "https://wyckdelta.com";
+/// Paid members: price list + contact on the Telegram channel (no trial, no Tailscale on the web)
+const VIP: &str = "https://t.me/wyckdeltachart";
+
+// ------------------------------------------------------------------ paths
+static ROOT: OnceLock<PathBuf> = OnceLock::new();
+
+fn root() -> &'static Path {
+    ROOT.get().expect("root set in main")
+}
+
+fn site() -> PathBuf {
+    root().join("site")
+}
+
+/// Text file read like Python's read_text: UTF-8 with universal newlines (\r\n and \r become \n).
+fn read_text(p: &Path) -> String {
+    let s = fs::read_to_string(p).unwrap_or_else(|e| panic!("read {}: {e}", p.display()));
+    s.replace("\r\n", "\n").replace('\r', "\n")
+}
+
+fn read(name: &str) -> String {
+    read_text(&root().join("scripts").join("site_src").join(name))
+}
+
+/// First 8 hex digits of the SHA-1 of the files' bytes (cache-busting ?v=).
+fn ver(files: &[&str]) -> String {
+    let mut h = sha1_smol::Sha1::new();
+    for f in files {
+        let p = site().join(f);
+        h.update(&fs::read(&p).unwrap_or_else(|e| panic!("read {}: {e}", p.display())));
+    }
+    h.digest().to_string()[..8].to_string()
+}
+
+// ------------------------------------------------------------------ icons (24x24 stroke paths)
+fn icon(name: &str) -> &'static str {
+    match name {
+        "home" => r#"<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>"#,
+        "market" => r#"<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>"#,
+        "position" => r#"<path d="M5 20V10M11 20V4M17 20v-8M3 20h18"/>"#,
+        "macro" => r#"<path d="M3 10l9-6 9 6M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"/>"#,
+        "news" => r#"<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>"#,
+        "learn" => r#"<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"/>"#,
+        "chart" => r#"<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 2 2 5-5M8 21h8"/>"#,
+        "menu" => r#"<path d="M4 6h16M4 12h16M4 18h16"/>"#,
+        "search" => r#"<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>"#,
+        "chev" => r#"<path d="M9 6l6 6-6 6"/>"#,
+        "down" => r#"<path d="M6 9l6 6 6-6"/>"#,
+        _ => panic!("unknown icon {name}"),
+    }
+}
+
+fn svg(name: &str) -> String {
+    svg_c(name, "")
+}
+
+fn svg_c(name: &str, cls: &str) -> String {
+    let c = if cls.is_empty() { String::new() } else { format!(r#" class="{cls}""#) };
+    format!(r#"<svg{c} viewBox="0 0 24 24" aria-hidden="true">{}</svg>"#, icon(name))
+}
+
+// ------------------------------------------------------------------ navigation: section -> sub-pages
+type Sub = (&'static str, &'static str, &'static str); // (label, url, short description for the section directory)
+type Sec = (&'static str, &'static str, &'static str, &'static str, &'static [Sub]); // (key, label, url, icon, subs)
+
+const NAV: &[Sec] = &[
+    ("home", "Trang chủ", "/", "home", &[]),
+    ("thi-truong", "Thị trường", "/thi-truong/", "market", &[
+        ("Tổng quan", "/thi-truong/", "Sáu mã trên một màn hình"),
+        ("Vàng", "/thi-truong/vang/", "COT, quỹ GLD, lợi suất thực"),
+        ("S&P 500 · Nasdaq", "/thi-truong/chung-khoan-my/", "Vị thế quỹ lớn ES, NQ"),
+        ("Dầu WTI", "/thi-truong/dau/", "COT, tồn kho EIA"),
+        ("Crypto", "/thi-truong/crypto/", "Giá, tâm lý, vị thế CME"),
+    ]),
+    ("vi-the", "Vị thế", "/vi-the/", "position", &[
+        ("Tổng quan", "/vi-the/", "Ai đang nắm giữ gì"),
+        ("Quỹ lớn (COT)", "/vi-the/cot/", "Vị thế ròng 52 tuần"),
+        ("Ai mua, ai bán", "/vi-the/ai-mua-ai-ban/", "Quỹ, nhà sản xuất, ngân hàng"),
+        ("Ai đang đông người", "/vi-the/dong-nguoi/", "COT Index 0–100"),
+        ("Quỹ vàng GLD", "/vi-the/quy-vang-gld/", "Số tấn vàng quỹ đang giữ"),
+    ]),
+    ("vi-mo", "Vĩ mô", "/vi-mo/", "macro", &[
+        ("Tổng quan", "/vi-mo/", "Lịch tin, lãi suất, dầu"),
+        ("Lịch tin tuần", "/vi-mo/lich-tin/", "Tin USD theo giờ VN"),
+        ("Lợi suất Mỹ", "/vi-mo/loi-suat/", "Đường cong trái phiếu"),
+        ("Chỉ số vĩ mô Mỹ", "/vi-mo/chi-so/", "Lợi suất thực, EFFR"),
+        ("Tồn kho dầu", "/vi-mo/ton-kho-dau/", "Báo cáo EIA thứ Tư"),
+    ]),
+    ("tin-tuc", "Tin tức", "/tin-tuc/", "news", &[
+        ("Tin liên quan", "/tin-tuc/", "Mọi tin về các mã đang theo dõi"),
+        ("Vàng", "/tin-tuc/vang/", "Tin vàng"),
+        ("S&P · Nasdaq", "/tin-tuc/chung-khoan/", "Tin chứng khoán Mỹ"),
+        ("Dầu", "/tin-tuc/dau/", "Tin dầu"),
+        ("Crypto", "/tin-tuc/crypto/", "Tin crypto"),
+        ("Fed & vĩ mô", "/tin-tuc/fed/", "Fed, lạm phát, việc làm"),
+        ("Nguồn chính thức", "/tin-tuc/chinh-thuc/", "Fed, EIA, CFTC"),
+    ]),
+    ("hoc", "Học", "/hoc/", "learn", &[
+        ("Tất cả bài học", "/hoc/", "Bốn khái niệm nền"),
+        ("Footprint", "/hoc/footprint/", "Bid/ask tại từng mức giá"),
+        ("Delta & CVD", "/hoc/delta-cvd/", "Lệnh chủ động mua/bán"),
+        ("Volume Profile", "/hoc/volume-profile/", "POC, Value Area"),
+        ("Báo cáo COT", "/hoc/cot/", "Đọc vị thế quỹ lớn"),
+    ]),
+    ("wyckdelta-chart", "Wyckdelta Chart", "/wyckdelta-chart/", "chart", &[
+        ("Tính năng", "/wyckdelta-chart/", "Order flow + GEX trên một biểu đồ"),
+        ("Kết nối MT5 / Exness", "/cau-noi-mt5.html", "Lấy giá vàng, forex từ MT5 lên bản Free"),
+        ("Hướng dẫn đăng nhập", "/huong-dan.html", "Thành viên VIP vào chart bằng email"),
+        ("Mở Wyckdelta Chart", "/chart.html", "Chọn bản Free hoặc bản đầy đủ"),
+        ("Mở bản Free", "https://fchart.wyckdelta.com/", "Crypto, mở ngay trên trình duyệt"),
+    ]),
+];
+
+const TABBAR: &[(&str, &str, &str)] = &[
+    ("thi-truong", "Thị trường", "market"),
+    ("vi-the", "Vị thế", "position"),
+    ("vi-mo", "Vĩ mô", "macro"),
+    ("wyckdelta-chart", "Chart", "chart"),
+];
+
+/// (label, url, subs) of a section
+fn section(key: &str) -> (&'static str, &'static str, &'static [Sub]) {
+    let s = NAV.iter().find(|s| s.0 == key).unwrap_or_else(|| panic!("unknown section {key}"));
+    (s.1, s.2, s.4)
+}
+
+fn sub_links(subs: &[Sub]) -> String {
+    subs.iter().map(|(l, u, d)| format!(r#"<a href="{u}"><b>{l}</b><span>{d}</span></a>"#)).collect()
+}
+
+/// Desktop horizontal navigation with rich dropdown menus (replaces the cramped left icon rail on PC).
+fn topnav(cat: &str) -> String {
+    let mut out = String::new();
+    for &(k, label, url, _icon, subs) in NAV {
+        if k == "home" {
+            continue;
+        }
+        let on = if k == cat { r#" aria-current="true""# } else { "" };
+        out += &format!(
+            r#"<div class="tn-item{}" data-cat="{k}"><a class="tn-a" href="{url}"{on}><span>{label}</span>{}</a><div class="tn-dd">{}</div></div>"#,
+            if k == cat { " on" } else { "" },
+            svg_c("down", "tn-chev"),
+            sub_links(subs)
+        );
+    }
+    format!(r#"<nav class="topnav" aria-label="Điều hướng chính">{out}</nav>"#)
+}
+
+fn rail(cat: &str) -> String {
+    let mut out = Vec::new();
+    for (i, &(k, label, url, icon, subs)) in NAV.iter().enumerate() {
+        let on = if k == cat { r#" aria-current="true""# } else { "" };
+        let mut fly = String::new();
+        if !subs.is_empty() {
+            let up = if i >= 4 { " up" } else { "" }; // lower sections open upwards so long lists stay on screen
+            fly = format!(
+                r#"<button class="ri-tog" type="button" aria-expanded="{}" aria-label="Mở mục {label}">{}</button><div class="fly{up}"><p class="fly-h">{label}</p>{}</div>"#,
+                k == cat,
+                svg("down"),
+                sub_links(subs)
+            );
+        }
+        out.push(format!(
+            r#"<div class="ri{}" data-cat="{k}"><a class="rl" href="{url}"{on}>{}<span>{label}</span></a>{fly}</div>"#,
+            if k == cat { " open" } else { "" },
+            svg(icon)
+        ));
+    }
+    out.join("\n    ")
+}
+
+fn subnav(cat: &str, path: &str) -> String {
+    let (label, _url, subs) = section(cat);
+    if subs.is_empty() {
+        return String::new();
+    }
+    let items: String = subs
+        .iter()
+        .map(|(l, u, _d)| {
+            let cur = if *u == path { r#" aria-current="page""# } else { "" };
+            format!(r#"<a href="{u}"{cur}>{l}</a>"#)
+        })
+        .collect();
+    format!(r#"<nav class="subnav" aria-label="{label}"><div class="subnav-in">{items}</div></nav>"#)
+}
+
+fn crumbs(cat: &str, path: &str, title: &str) -> String {
+    if cat == "home" {
+        return String::new();
+    }
+    let (label, url, _s) = section(cat);
+    let mut parts = vec![r#"<a href="/">Trang chủ</a>"#.to_string()];
+    if path != url {
+        parts.push(format!(r#"<a href="{url}">{label}</a>"#));
+        parts.push(format!(r#"<span aria-current="page">{title}</span>"#));
+    } else {
+        parts.push(format!(r#"<span aria-current="page">{label}</span>"#));
+    }
+    format!(
+        r#"<nav class="crumbs" aria-label="Đường dẫn">{}</nav>"#,
+        parts.join(r#"<span class="sep" aria-hidden="true">›</span>"#)
+    )
+}
+
+// ------------------------------------------------------------------ building blocks
+fn cards() -> &'static HashMap<String, String> {
+    static C: OnceLock<HashMap<String, String>> = OnceLock::new();
+    C.get_or_init(|| {
+        let text = read("cards.html");
+        let re = Regex::new(r#"(?s)(<section class="card[^"]*" id="([a-z-]+)".*?</section>)"#).unwrap();
+        re.captures_iter(&text).map(|m| (m[2].to_string(), m[1].to_string())).collect()
+    })
+}
+
+const COT_Q: &str = "Vị thế ròng 52 tuần của 6 mã. Thanh dưới mỗi thẻ là COT Index 26 tuần: hai đầu tô màu là vùng đã đông người. Bấm một mã để xem kịch bản.";
+const COT_Q2: &str = "Vị thế ròng 52 tuần của 2 mã. Thanh dưới mỗi thẻ là COT Index 26 tuần: hai đầu tô màu là vùng đã đông người. Bấm một mã để xem kịch bản.";
+const COT_Q1: &str = "Vị thế ròng 52 tuần. Thanh dưới thẻ là COT Index 26 tuần: hai đầu tô màu là vùng đã đông người.";
+
+#[derive(Default, Clone, Copy)]
+struct CardOpt {
+    full: bool,
+    open_cal: bool,
+    one: bool,
+    two: bool,
+}
+
+fn card_with(cid: &str, o: CardOpt) -> String {
+    let mut h = cards().get(cid).unwrap_or_else(|| panic!("no card {cid} in cards.html")).clone();
+    if o.one || o.two {
+        // a page about one / two markets: the COT card shows only those
+        assert!(h.contains(COT_Q), "COT card text changed: update COT_Q");
+        h = h.replace(COT_Q, if o.one { COT_Q1 } else { COT_Q2 });
+    }
+    if o.full {
+        h = h.replacen(r#"class="card"#, r#"class="card full"#, 1);
+    }
+    if o.open_cal {
+        h = h.replace(r#"<details class="full" id="cal-full">"#, r#"<details class="full" id="cal-full" open>"#);
+    }
+    h
+}
+
+fn card(cid: &str) -> String {
+    card_with(cid, CardOpt::default())
+}
+
+fn full(cid: &str) -> String {
+    card_with(cid, CardOpt { full: true, ..Default::default() })
+}
+
+fn grid(items: &[String]) -> String {
+    format!("<div class=\"grid\">\n{}\n</div>", items.join("\n"))
+}
+
+fn article_k(title: &str, body: &str, kicker: &str) -> String {
+    format!("<section class=\"article\"><span class=\"kicker\">{kicker}</span><h2>{title}</h2>\n{body}\n</section>")
+}
+
+fn article(title: &str, body: &str) -> String {
+    article_k(title, body, "Cách đọc chuyên sâu")
+}
+
+fn related(links: &[(&str, &str, &str)]) -> String {
+    let a: String = links
+        .iter()
+        .map(|(t, u, d)| format!(r#"<a class="rel" href="{u}"><b>{t}</b><span>{d}</span>{}</a>"#, svg("chev")))
+        .collect();
+    format!(r#"<section class="related"><h2>Xem thêm</h2><div class="rel-grid">{a}</div></section>"#)
+}
+
+/// Section directory: one tile per section with its sub-pages (home page).
+fn directory() -> String {
+    let mut tiles = String::new();
+    for &(_k, label, url, icon, subs) in NAV {
+        if subs.is_empty() {
+            continue;
+        }
+        let links: String = subs
+            .iter()
+            .filter(|(_, u, _)| *u != url)
+            .map(|(l, u, d)| format!(r#"<li><a href="{u}">{l}</a><span>{d}</span></li>"#))
+            .collect();
+        tiles += &format!(
+            r#"<div class="dir"><a class="dir-h" href="{url}">{}<b>{label}</b>{}</a><ul>{links}</ul></div>"#,
+            svg(icon),
+            svg_c("chev", "go")
+        );
+    }
+    format!(r#"<section class="directory"><h2>Khám phá theo mục</h2><div class="dir-grid">{tiles}</div></section>"#)
+}
+
+fn lessons() -> &'static Vec<String> {
+    static L: OnceLock<Vec<String>> = OnceLock::new();
+    L.get_or_init(|| {
+        let text = read("lessons.html");
+        let re = Regex::new(r#"(?s)(<details class="lesson">.*?</details>)"#).unwrap();
+        re.captures_iter(&text).map(|m| m[1].to_string()).collect()
+    })
+}
+
+/// A lesson as a full page: the <details> opened into an article -> (title, lead, body).
+fn lesson_page(i: usize) -> (String, String, String) {
+    let h = &lessons()[i];
+    let get = |re: &str| Regex::new(re).unwrap().captures(h).unwrap_or_else(|| panic!("lesson {i}: no {re}"))[1].to_string();
+    (get(r"<summary>(.*?)</summary>"), get(r#"<p class="lead">(.*?)</p>"#), get(r#"(?s)<div class="body">(.*?)</div>"#))
+}
+
+fn ul(items: &[&str]) -> String {
+    format!("<ul>{}</ul>", items.iter().map(|x| format!("<li>{x}</li>")).collect::<String>())
+}
+
+const DISCLAIMER: &str = r#"<p class="note">Nội dung mang tính giáo dục, không phải lời khuyên đầu tư hay khuyến nghị mua bán.</p>"#;
+
+// ------------------------------------------------------------------ deep-dive text per page
+fn watch(assets: &str) -> String {
+    let (title, items): (&str, &[&str]) = match assets {
+        "GC" => ("Điều cần theo dõi với Vàng", &[
+            "<b>Lợi suất thực 10 năm</b> (TIPS): vàng không trả lãi, nên lợi suất thực giảm thường hỗ trợ vàng, tăng thường gây áp lực.",
+            "<b>Đồng USD</b>: vàng định giá bằng USD; USD mạnh lên thường làm vàng đắt hơn với người mua ngoài Mỹ.",
+            "<b>Dòng tiền quỹ ETF</b> (GLD): số tấn quỹ giữ tăng nghĩa là nhà đầu tư đang rót tiền vào vàng.",
+            "<b>Vị thế quỹ lớn (COT)</b>: COT Index gần 100 nghĩa là phía mua đã đông, dễ rung lắc khi có tin xấu.",
+            "<b>Tin đỏ USD</b>: CPI, NFP, quyết định lãi suất Fed thường làm vàng biến động mạnh trong vài phút đầu.",
+        ]),
+        "ES NQ" => ("Điều cần theo dõi với S&P 500 và Nasdaq", &[
+            "<b>Lãi suất và lợi suất</b>: lợi suất dài hạn tăng nhanh thường gây áp lực lên cổ phiếu tăng trưởng, Nasdaq nhạy hơn S&P 500.",
+            "<b>Tin lạm phát và việc làm</b>: CPI, PCE, NFP làm thay đổi kỳ vọng lãi suất của Fed.",
+            "<b>Vị thế quỹ lớn (COT)</b>: COT của ES, NQ gồm cả vị thế phòng hộ của quỹ, nên đọc cùng xu hướng giá, không đọc riêng.",
+            "<b>Mùa báo cáo lợi nhuận</b> của các công ty lớn nhóm công nghệ chi phối Nasdaq 100.",
+        ]),
+        "CL" => ("Điều cần theo dõi với Dầu WTI", &[
+            "<b>Tồn kho dầu thô EIA</b> (thứ Tư, khoảng 21:30 giờ VN): giảm thường được đọc là cầu mạnh; số liệu API tối thứ Ba đi trước.",
+            "<b>Xăng và dầu chưng cất</b>: tồn kho sản phẩm cho biết nhu cầu tiêu dùng cuối cùng.",
+            "<b>Quyết định sản lượng của OPEC+</b> và tin địa chính trị ở vùng sản xuất.",
+            "<b>Quỹ đầu cơ (Managed Money)</b>: vị thế ròng đổi chiều nhanh thường đi cùng các nhịp giá mạnh.",
+        ]),
+        "BTC ETH" => ("Điều cần theo dõi với Crypto", &[
+            "<b>Chỉ số Sợ hãi &amp; Tham lam</b>: ở hai đầu (dưới 25, trên 75) tâm lý đã cực đoan.",
+            "<b>Vị thế trên CME</b>: COT của Bitcoin, Ether trên CME phản ánh quỹ và tổ chức, không phải toàn bộ thị trường crypto.",
+            "<b>Lãi suất và đồng USD</b>: crypto thường nhạy với thay đổi kỳ vọng lãi suất của Fed như cổ phiếu công nghệ.",
+            "<b>Crypto giao dịch 24/7</b>: biến động lớn hay xảy ra cuối tuần khi thanh khoản mỏng.",
+        ]),
+        _ => panic!("no WATCH text for {assets}"),
+    };
+    article_k(title, &(ul(items) + DISCLAIMER), "Bối cảnh")
+}
+
+fn art(key: &str) -> String {
+    let (title, items): (&str, &[&str]) = match key {
+        "cot" => ("Đọc báo cáo COT thế nào", &[
+            "CFTC chốt số liệu vị thế mỗi <b>thứ Ba</b>, công bố <b>thứ Sáu</b> (khoảng 02:30 sáng thứ Bảy giờ VN), nên luôn trễ 3 ngày.",
+            "<b>Non-commercial</b> (quỹ đầu cơ lớn) thường đi theo xu hướng; <b>Commercial</b> (nhà sản xuất, người phòng hộ) thường đi ngược giá.",
+            "<b>COT Index</b> = vị trí của vị thế ròng hiện tại trong biên thấp nhất–cao nhất 26 tuần (hoặc 3 năm): 0 là thấp nhất, 100 là cao nhất.",
+            "Vị thế ở vùng cực đoan không phải tín hiệu vào lệnh; nó cho biết phía nào đã đông người và dễ bị ép khi giá đi ngược.",
+        ]),
+        "flows" => ("Ba nhóm trên sàn hàng hoá", &[
+            "<b>Quỹ đầu cơ (Managed Money)</b>: CTA, quỹ phòng hộ; thường mua khi giá tăng và bán khi giá giảm.",
+            "<b>Nhà sản xuất, thương nhân (Producer/Merchant)</b>: mỏ vàng, nhà lọc dầu, nhà buôn; bán khống để khoá giá bán, nên vị thế ròng thường âm.",
+            "<b>Ngân hàng (Swap Dealer)</b>: đứng giữa để làm hợp đồng hoán đổi cho khách, rồi phòng hộ trên sàn.",
+            "Đáng chú ý nhất là khi quỹ đầu cơ đổi chiều nhanh trong vài tuần liên tiếp.",
+        ]),
+        "crowd" => ("Vì sao vùng đông người dễ đảo chiều", &[
+            "Khi gần như mọi quỹ đã mua, còn rất ít người mua mới để đẩy giá đi tiếp.",
+            "Một tin xấu có thể khiến nhiều quỹ cùng chốt lời một lúc, làm giá giảm nhanh hơn bình thường.",
+            "Chấm vàng (26 tuần) cho biết bối cảnh gần; vòng tròn (3 năm) cho biết bối cảnh dài. Cả hai cùng ở một đầu thì vùng cực đoan rõ hơn.",
+            "Vị thế có thể ở vùng cực đoan nhiều tuần liền khi xu hướng mạnh; dùng nó để quản lý rủi ro, không để đoán đỉnh đáy.",
+        ]),
+        "gld" => ("Quỹ vàng GLD nói gì", &[
+            "Mỗi cổ phiếu GLD được bảo chứng bằng vàng vật chất trong kho, nên số tấn quỹ giữ đi theo dòng tiền vào / ra.",
+            "Số tấn tăng nhiều phiên liên tiếp: nhà đầu tư phương Tây đang mua vàng qua quỹ.",
+            "Dòng tiền quỹ thường đi cùng xu hướng giá, không báo trước giá. Ngân hàng trung ương và nhu cầu châu Á không nằm trong con số này.",
+        ]),
+        "calendar" => ("Tin nào làm thị trường chạy mạnh", &[
+            "<b>Bảng lương phi nông nghiệp (NFP)</b>: thứ Sáu đầu tháng, 19:30 hoặc 20:30 giờ VN tuỳ giờ mùa hè / mùa đông ở Mỹ.",
+            "<b>CPI</b>: giữa tháng, cùng giờ NFP; lạm phát cao hơn dự báo thường đẩy lợi suất và USD lên.",
+            "<b>Quyết định lãi suất Fed (FOMC)</b>: 8 lần một năm, khoảng 01:00–02:00 sáng giờ VN, kèm họp báo 30 phút sau.",
+            "Chấm đỏ là tin ảnh hưởng cao: giá có thể giật mạnh và chênh lệch giá mua / bán giãn ra trong vài phút đầu.",
+        ]),
+        "curve" => ("Đọc đường cong lợi suất", &[
+            "Bình thường đường cong <b>dốc lên</b>: cho vay càng lâu đòi lãi càng cao.",
+            "<b>Đảo ngược</b> (kỳ hạn ngắn cao hơn kỳ hạn dài) cho thấy thị trường chờ Fed hạ lãi suất; trong lịch sử thường đi trước suy thoái.",
+            "Chênh <b>10 năm − 2 năm</b> và <b>10 năm − 3 tháng</b> là hai thước đo hay dùng nhất.",
+            "Đường cong dốc lên trở lại sau một thời gian dài đảo ngược cũng là lúc cần chú ý.",
+        ]),
+        "macro" => ("Các chỉ số vĩ mô ở đây", &[
+            "<b>Lợi suất danh nghĩa 10 năm</b>: chi phí vay dài hạn của chính phủ Mỹ.",
+            "<b>Lợi suất thực 10 năm</b> (TIPS): lợi suất sau khi trừ lạm phát kỳ vọng, chỉ số quan trọng nhất với vàng.",
+            "<b>Lạm phát kỳ vọng (breakeven)</b> = lợi suất danh nghĩa − lợi suất thực.",
+            "<b>EFFR</b>: lãi suất qua đêm thực tế giữa các ngân hàng, bám sát biên lãi suất Fed đặt ra.",
+        ]),
+        "eia" => ("Đọc báo cáo tồn kho EIA", &[
+            "EIA công bố thứ Tư (khoảng 21:30 giờ VN, lệch một giờ theo giờ mùa ở Mỹ) cho tuần kết thúc thứ Sáu trước đó.",
+            "So sánh với dự báo của thị trường quan trọng hơn con số tuyệt đối.",
+            "Tồn kho dầu thô ở Cushing (điểm giao WTI) ảnh hưởng trực tiếp tới giá hợp đồng WTI.",
+            "Tồn kho xăng giảm vào mùa lái xe (hè ở Mỹ) là chuyện thường; cần so với cùng kỳ năm trước.",
+        ]),
+        "crypto" => ("Đọc trang crypto", &[
+            "Giá là giá tham khảo tổng hợp từ nhiều sàn, cập nhật mỗi 30 phút, không dùng để đặt lệnh.",
+            "Chỉ số Sợ hãi &amp; Tham lam gộp biến động, khối lượng, mạng xã hội và tỷ trọng Bitcoin thành một con số 0–100.",
+            "Vị thế COT của Bitcoin, Ether lấy từ hợp đồng tương lai trên CME.",
+        ]),
+        _ => panic!("no ART text for {key}"),
+    };
+    article(title, &(ul(items) + DISCLAIMER))
+}
+
+// ------------------------------------------------------------------ the page list
+#[derive(Clone)]
+struct Page {
+    path: String,
+    cat: &'static str,
+    title: String,
+    h1: String,
+    desc: String,
+    body: String,
+    intro: String,
+    kicker: &'static str,
+    data: bool,
+    ticker: bool,
+    pulse: bool,
+    note: bool,
+    hero: bool,
+    fold: bool,
+    assets: &'static str,
+    news: &'static str,
+    fin: bool,
+}
+
+fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: String) -> Page {
+    Page {
+        path: path.into(),
+        cat,
+        title: title.into(),
+        h1: h1.into(),
+        desc: desc.into(),
+        body,
+        intro: String::new(),
+        kicker: "",
+        data: true,
+        ticker: false,
+        pulse: false,
+        note: false,
+        hero: false,
+        fold: false,
+        assets: "",
+        news: "",
+        fin: true,
+    }
+}
+
+impl Page {
+    fn intro(mut self, s: &str) -> Self {
+        self.intro = s.into();
+        self
+    }
+    fn kicker(mut self, s: &'static str) -> Self {
+        self.kicker = s;
+        self
+    }
+    fn no_data(mut self) -> Self {
+        self.data = false;
+        self
+    }
+    fn fold(mut self) -> Self {
+        self.fold = true;
+        self
+    }
+}
+
+/// Quote + chart at the top of a one-market page, as every large finance portal does. TradingView Symbol Overview
+/// embed (licensed, free data only: https://www.tradingview.com/widget-docs/markets/ lists OANDA / FOREX.com CFDs and
+/// Binance, not CME), so the page shows spot / CFD prices and says they are not the CME futures. Symbols: app.js
+/// QUOTE_SYMS.
+fn quote_src(assets: &str) -> &'static str {
+    match assets {
+        "GC" => "Vàng giao ngay XAU/USD (OANDA)",
+        "ES NQ" => "CFD chỉ số S&P 500 và Nasdaq 100 (FOREX.com)",
+        "CL" => "Dầu WTI (TVC:USOIL, cùng mã với dải giá trên cùng)",
+        "BTC ETH" => "Giá giao ngay BTC/USDT và ETH/USDT trên Binance",
+        _ => panic!("no QUOTE_SRC for {assets}"),
+    }
+}
+
+fn quote_card(assets: &str) -> String {
+    format!(
+        "<section class=\"card full quote\" id=\"quote\">\n  <div class=\"card-head\"><h3>Giá và biểu đồ</h3><span class=\"badge\">TradingView</span></div>\n  <div class=\"tv-quote\" id=\"tv-quote\" data-i18n-skip translate=\"no\"></div>\n  <p class=\"note\">{}, qua widget TradingView. Đây là giá tham khảo, không phải giá hợp đồng tương lai CME mà báo cáo COT bên dưới dùng; hai giá lệch nhau theo chênh lệch cơ sở (basis).</p>\n</section>",
+        quote_src(assets)
+    )
+}
+
+/// Forecast / previous for every currency: TradingView Economic Calendar (licensed embed, app.js renderEvents). Our
+/// own calendar card above it shows release times only, from the US agencies' official schedules.
+const EVENTS_CARD: &str = "<section class=\"card full\" id=\"events\">\n  <div class=\"card-head\"><h3>Dự báo và số trước</h3><span class=\"badge\">TradingView</span></div>\n  <p class=\"q\">Tin quan trọng và trung bình của Mỹ, châu Âu, Anh, Nhật, Trung Quốc, Úc, Canada, Thuỵ Sĩ.</p>\n  <div class=\"tv-events\" id=\"tv-events\" data-i18n-skip translate=\"no\"></div>\n  <p class=\"note\">Qua widget lịch kinh tế của TradingView, giờ theo múi giờ của máy bạn.</p>\n</section>";
+
+fn news_url(topics: &str) -> &'static str {
+    match topics {
+        "GC" => "/tin-tuc/vang/",
+        "ES NQ" => "/tin-tuc/chung-khoan/",
+        "CL" => "/tin-tuc/dau/",
+        "CRYPTO" => "/tin-tuc/crypto/",
+        _ => "/tin-tuc/",
+    }
+}
+
+fn asset_page(path: &str, title: &str, h1: &str, intro: &str, assets: &'static str, news: &'static str, extra: Vec<String>) -> Page {
+    let rel = [
+        ("Vị thế quỹ lớn", "/vi-the/cot/", "Cả 6 mã"),
+        ("Lịch tin tuần", "/vi-mo/lich-tin/", "Tin USD giờ VN"),
+        ("Tin tức", news_url(news), "Tin của mã này"),
+    ];
+    let mut items = vec![quote_card(assets)];
+    items.extend(extra);
+    let mut pg = p(path, "thi-truong", title, h1, intro, grid(&items) + &watch(assets) + &related(&rel))
+        .intro(intro)
+        .kicker("Thị trường");
+    pg.assets = assets;
+    pg.news = news;
+    pg
+}
+
+fn news_page(path: &str, title: &str, h1: &str, intro: &str, topics: &'static str) -> Page {
+    let mut pg = p(path, "tin-tuc", title, h1, intro, grid(&[full("news")])).intro(intro).kicker("Tin tức");
+    pg.news = topics;
+    pg
+}
+
+fn lesson(path: &str, i: usize, rel: &[(&str, &str, &str)]) -> Page {
+    let (title, lead, body) = lesson_page(i);
+    p(
+        path,
+        "hoc",
+        &title,
+        &title,
+        &lead,
+        format!("<section class=\"article lesson-body\"><p class=\"lead\">{lead}</p>\n{body}\n</section>") + &related(rel),
+    )
+    .kicker("Học")
+    .no_data()
+}
+
+fn pages() -> Vec<Page> {
+    let one = CardOpt { full: true, one: true, ..Default::default() };
+    let two = CardOpt { full: true, two: true, ..Default::default() };
+    let mut home = p(
+        "/",
+        "home",
+        "Wyckdelta · Order flow + GEX, nhịp thị trường mỗi ngày",
+        "Nhịp thị trường hôm nay",
+        "Wyckdelta Chart: footprint, heatmap sổ lệnh, iceberg và các mức GEX trên một biểu đồ cho Vàng, ES, NQ, crypto. Kèm nhịp thị trường miễn phí: COT, tồn kho dầu, vĩ mô, lịch kinh tế, tin tức.",
+        grid(&[card("cot"), full("vn-gold"), card("calendar"), card("macro"), card("crypto"), card("crowd")]) + &directory(),
+    )
+    .intro("Vàng, ES, NQ, dầu, BTC, ETH: quỹ lớn, vĩ mô, lịch tin. Tự cập nhật mỗi 30 phút. Chọn bộ lọc bên dưới hoặc mở từng chuyên mục trên thanh menu.")
+    .kicker("Miễn phí cho tất cả")
+    .fold();
+    home.ticker = true;
+    home.pulse = true;
+    home.hero = true;
+
+    let mut thi_truong = p(
+        "/thi-truong/",
+        "thi-truong",
+        "Thị trường hôm nay",
+        "Thị trường hôm nay",
+        "Sáu mã trên một màn hình: vị thế quỹ lớn, kịch bản, crypto và vùng đông người.",
+        grid(&[full("cot"), full("vn-gold"), card("crypto"), card("crowd")]),
+    )
+    .intro("Sáu mã trên một màn hình. Bấm một mã để xem kịch bản, hoặc mở trang riêng của mã ở thanh mục phía trên.")
+    .kicker("Thị trường")
+    .fold();
+    thi_truong.ticker = true;
+
+    let lesson_urls = ["/hoc/footprint/", "/hoc/delta-cvd/", "/hoc/volume-profile/", "/hoc/cot/"];
+    let tiles: String = lesson_urls
+        .iter()
+        .enumerate()
+        .map(|(i, u)| {
+            let (t, lead, _) = lesson_page(i);
+            format!(r#"<a class="lesson-tile" href="{u}"><b>{t}</b><span>{lead}</span>{}</a>"#, svg("chev"))
+        })
+        .collect();
+
+    vec![
+        home,
+        // ---- Thị trường
+        thi_truong,
+        asset_page("/thi-truong/vang/", "Vàng (GC) hôm nay", "Vàng · GC",
+            "Quỹ lớn, quỹ vàng GLD, ba nhóm trên sàn và vĩ mô tác động lên vàng, trên một trang.",
+            "GC", "GC", vec![full("vn-gold"), card_with("cot", one), full("gld"), card("flows"), card("macro")]),
+        asset_page("/thi-truong/chung-khoan-my/", "S&P 500 và Nasdaq 100 hôm nay", "S&P 500 · Nasdaq 100",
+            "Vị thế quỹ lớn trên hợp đồng ES, NQ, lợi suất Mỹ và lịch tin trong tuần.",
+            "ES NQ", "ES NQ", vec![card_with("cot", two), card("loi-suat"), card("macro"), full("calendar")]),
+        asset_page("/thi-truong/dau/", "Dầu WTI (CL) hôm nay", "Dầu WTI · CL",
+            "Quỹ lớn, ba nhóm trên sàn và tồn kho dầu Mỹ của EIA.",
+            "CL", "CL", vec![card_with("cot", one), card("flows"), card("eia")]),
+        asset_page("/thi-truong/crypto/", "Crypto hôm nay", "Crypto · BTC, ETH",
+            "Giá, chỉ số Sợ hãi & Tham lam và vị thế quỹ lớn trên hợp đồng Bitcoin, Ether của CME.",
+            "BTC ETH", "CRYPTO", vec![full("crypto"), card_with("cot", two)]),
+        // ---- Vị thế
+        p("/vi-the/", "vi-the", "Vị thế quỹ lớn", "Vị thế: ai đang nắm giữ gì",
+            "Báo cáo COT của CFTC, ba nhóm trên sàn hàng hoá và quỹ vàng GLD.",
+            grid(&[full("cot"), card("crowd"), card("flows"), full("gld")]))
+            .intro("Báo cáo COT của CFTC, ba nhóm trên sàn hàng hoá và quỹ vàng GLD.").kicker("Vị thế").fold(),
+        p("/vi-the/cot/", "vi-the", "Quỹ lớn đang nghiêng về đâu (COT)", "Vị thế quỹ lớn (COT)",
+            "Vị thế ròng 52 tuần và COT Index của Vàng, S&P 500, Nasdaq, Dầu, Bitcoin, Ether.",
+            grid(&[full("cot")]) + &art("cot") + &related(&[("Ai đang đông người", "/vi-the/dong-nguoi/", "Sáu mã trên thang 0–100"),
+                                                          ("Bài học: báo cáo COT", "/hoc/cot/", "Kiến thức nền")]))
+            .intro("Vị thế ròng 52 tuần của 6 mã, kèm COT Index và kịch bản để quan sát.").kicker("Vị thế"),
+        p("/vi-the/ai-mua-ai-ban/", "vi-the", "Ai đang mua, ai đang bán (Vàng, Dầu)", "Ba nhóm trên sàn Vàng và Dầu",
+            "Quỹ đầu cơ, nhà sản xuất và ngân hàng trên sàn Vàng và Dầu, theo báo cáo Disaggregated của CFTC.",
+            grid(&[full("flows")]) + &art("flows") + &related(&[("Quỹ lớn (COT)", "/vi-the/cot/", "Cả 6 mã"),
+                                                              ("Vàng", "/thi-truong/vang/", "Trang riêng của Vàng"),
+                                                              ("Dầu WTI", "/thi-truong/dau/", "Trang riêng của Dầu")]))
+            .intro("Vị thế ròng của từng nhóm trên sàn Vàng và Dầu, theo tuần.").kicker("Vị thế"),
+        p("/vi-the/dong-nguoi/", "vi-the", "Ai đang đông người (COT Index)", "COT Index của 6 mã",
+            "COT Index 26 tuần và 3 năm của 6 mã trên một thang 0–100.",
+            grid(&[full("crowd")]) + &art("crowd") + &related(&[("Quỹ lớn (COT)", "/vi-the/cot/", "Chi tiết từng mã")]))
+            .intro("COT Index của 6 mã trên một thang 0–100. Ở hai đầu là vùng dễ đảo chiều.").kicker("Vị thế"),
+        p("/vi-the/quy-vang-gld/", "vi-the", "Quỹ vàng SPDR (GLD) mua hay bán", "Dòng tiền quỹ vàng GLD",
+            "Số tấn vàng quỹ ETF vàng lớn nhất thế giới đang giữ, thay đổi mỗi phiên, 6 tháng.",
+            grid(&[full("gld")]) + &art("gld") + &related(&[("Vàng", "/thi-truong/vang/", "Mọi số liệu về vàng"),
+                                                          ("Chỉ số vĩ mô Mỹ", "/vi-mo/chi-so/", "Lợi suất thực")]))
+            .intro("Thước đo dòng tiền đầu tư vào vàng qua quỹ ETF.").kicker("Vị thế"),
+        // ---- Vĩ mô
+        p("/vi-mo/", "vi-mo", "Vĩ mô Mỹ hôm nay", "Vĩ mô Mỹ",
+            "Lịch tin tuần theo giờ VN, đường cong lợi suất, lợi suất thực, EFFR và tồn kho dầu.",
+            grid(&[card("calendar"), card("macro"), card("loi-suat"), card("eia")]))
+            .intro("Lịch tin tuần theo giờ VN, đường cong lợi suất, lợi suất thực, EFFR và tồn kho dầu.").kicker("Vĩ mô").fold(),
+        p("/vi-mo/lich-tin/", "vi-mo", "Lịch tin kinh tế tuần này (giờ VN)", "Lịch tin kinh tế tuần này",
+            "Lịch tin USD trong tuần theo giờ Việt Nam: NFP, CPI, Fed, theo lịch công bố chính thức; dự báo và số trước của mọi đồng tiền ở bảng bên dưới.",
+            grid(&[card_with("calendar", CardOpt { full: true, open_cal: true, ..Default::default() }), EVENTS_CARD.to_string()])
+                + &art("calendar")
+                + &related(&[("Tin Fed & vĩ mô", "/tin-tuc/fed/", "Tin mới nhất"), ("Chỉ số vĩ mô Mỹ", "/vi-mo/chi-so/", "Lợi suất, EFFR")]))
+            .intro("Tin USD trong tuần, giờ Việt Nam, theo lịch công bố chính thức; kèm bảng dự báo và số trước.").kicker("Vĩ mô"),
+        p("/vi-mo/loi-suat/", "vi-mo", "Đường cong lợi suất Mỹ", "Lợi suất trái phiếu Mỹ",
+            "Lợi suất trái phiếu chính phủ Mỹ theo kỳ hạn: hôm nay, 1 tháng trước, đầu năm.",
+            grid(&[full("loi-suat")]) + &art("curve") + &related(&[("Chỉ số vĩ mô Mỹ", "/vi-mo/chi-so/", "Lợi suất thực, EFFR")]))
+            .intro("Hôm nay so với 1 tháng trước và đầu năm.").kicker("Vĩ mô"),
+        p("/vi-mo/chi-so/", "vi-mo", "Chỉ số vĩ mô Mỹ", "Chỉ số vĩ mô Mỹ",
+            "Lợi suất danh nghĩa, lợi suất thực, lạm phát kỳ vọng và EFFR, kèm tác động thường gặp lên từng tài sản.",
+            grid(&[full("macro")]) + &art("macro") + &related(&[("Lợi suất Mỹ", "/vi-mo/loi-suat/", "Cả đường cong"),
+                                                              ("Vàng", "/thi-truong/vang/", "Lợi suất thực và vàng")]))
+            .intro("So với khoảng 1 tháng trước, kèm tác động thường gặp lên từng tài sản.").kicker("Vĩ mô"),
+        p("/vi-mo/ton-kho-dau/", "vi-mo", "Tồn kho dầu Mỹ (EIA) tuần này", "Báo cáo tồn kho dầu EIA",
+            "Dầu thô, xăng, dầu chưng cất và Cushing theo báo cáo EIA hằng tuần.",
+            grid(&[full("eia")]) + &art("eia") + &related(&[("Dầu WTI", "/thi-truong/dau/", "Mọi số liệu về dầu"),
+                                                          ("Tin dầu", "/tin-tuc/dau/", "Tin mới nhất")]))
+            .intro("Báo cáo EIA hằng tuần, thứ Tư khoảng 21:30 giờ VN.").kicker("Vĩ mô"),
+        // ---- Tin tức
+        news_page("/tin-tuc/", "Tin thị trường", "Tin tức", "Tin về Vàng, chứng khoán Mỹ, dầu, crypto, Fed. Chỉ hiện tiêu đề và link về bài gốc.", ""),
+        news_page("/tin-tuc/vang/", "Tin vàng", "Tin vàng", "Tin mới nhất về vàng từ các trang tin tài chính.", "GC"),
+        news_page("/tin-tuc/chung-khoan/", "Tin chứng khoán Mỹ", "Tin S&P 500 · Nasdaq", "Tin mới nhất về chứng khoán Mỹ.", "ES NQ"),
+        news_page("/tin-tuc/dau/", "Tin dầu", "Tin dầu", "Tin mới nhất về dầu, OPEC, tồn kho.", "CL"),
+        news_page("/tin-tuc/crypto/", "Tin crypto", "Tin crypto", "Tin mới nhất về Bitcoin, Ether và thị trường crypto.", "CRYPTO"),
+        news_page("/tin-tuc/fed/", "Tin Fed và vĩ mô", "Tin Fed & vĩ mô", "Tin về Fed, lạm phát, việc làm, tăng trưởng.", "FED MACRO"),
+        news_page("/tin-tuc/chinh-thuc/", "Tin từ nguồn chính thức", "Nguồn chính thức", "Thông cáo từ Federal Reserve, EIA, CFTC.", "official"),
+        // ---- Học
+        p("/hoc/", "hoc", "Học order flow", "Học order flow",
+            "Bốn khái niệm cơ bản để đọc dòng tiền và vị thế: footprint, delta, volume profile, COT.",
+            format!(r#"<div class="learn-grid">{tiles}</div>"#))
+            .intro("Bốn khái niệm cơ bản để đọc dòng tiền và vị thế. Mỗi bài một trang.").kicker("Kiến thức nền").no_data(),
+        lesson("/hoc/footprint/", 0, &[("Delta & CVD", "/hoc/delta-cvd/", "Bài tiếp theo"),
+                                       ("Footprint trên Wyckdelta Chart", "/wyckdelta-chart/", "Xem ảnh thật")]),
+        lesson("/hoc/delta-cvd/", 1, &[("Volume Profile", "/hoc/volume-profile/", "Bài tiếp theo"),
+                                       ("Footprint", "/hoc/footprint/", "Bài trước")]),
+        lesson("/hoc/volume-profile/", 2, &[("Báo cáo COT", "/hoc/cot/", "Bài tiếp theo"),
+                                            ("Delta & CVD", "/hoc/delta-cvd/", "Bài trước")]),
+        lesson("/hoc/cot/", 3, &[("Quỹ lớn (COT)", "/vi-the/cot/", "Số liệu tuần này"),
+                                 ("Ai đang đông người", "/vi-the/dong-nguoi/", "COT Index 6 mã")]),
+        // ---- Wyckdelta Chart
+        p("/wyckdelta-chart/", "wyckdelta-chart", "Wyckdelta Chart · Order flow + GEX trên một biểu đồ",
+            "Xem ai đang giữ giá, ngay trên chart",
+            "Footprint, heatmap sổ lệnh, iceberg và các mức GEX trên một biểu đồ cho Vàng, ES, NQ, crypto.",
+            read("features.html"))
+            .intro("wyckdelta.com là trang giới thiệu; biểu đồ chạy trong Wyckdelta Chart (bản Free và bản Thành viên VIP). Mọi ảnh dưới đây chụp với dữ liệu Vàng thật, phiên Mỹ ngày 11/11.")
+            .kicker("Tính năng").no_data(),
+    ]
+}
+
+// ------------------------------------------------------------------ page shell
+/// Right column on PC (>= 1280px, sticky): what a trader checks every day. Filled by app.js from the data files and
+/// the clock; below 1280px it follows the main column and its first two boxes are repeated at the top (#topstrip).
+fn right_rail(p: &Page) -> String {
+    let news_box = if p.cat == "tin-tuc" {
+        String::new()
+    } else {
+        format!(
+            r#"<section class="rr"><h2>Tin mới</h2><div id="rr-news"></div><a class="rr-more" href="{}">Xem tất cả tin →</a></section>"#,
+            news_url(p.news)
+        )
+    };
+    let vn_box = if p.path == "/thi-truong/vang/" {
+        ""
+    } else {
+        r#"<section class="rr"><h2>Vàng SJC và tỷ giá</h2><div id="rr-vn"></div><a class="rr-more" href="/thi-truong/vang/">Vàng trong nước so với thế giới →</a></section>"#
+    };
+    format!(
+        r#"<aside class="rrail" aria-label="Nhịp hôm nay">
+  <section class="rr"><h2>Phiên giao dịch <span class="rr-clock num" id="rr-clock"></span></h2><div id="rr-sess"></div>
+    <p class="rr-note">Giờ Việt Nam, tự đổi theo giờ mùa hè / mùa đông ở Mỹ và châu Âu. Chưa tính ngày lễ và giờ nghỉ trưa.</p></section>
+  <section class="rr"><h2>Tin đỏ USD sắp ra</h2><div id="rr-next"></div><a class="rr-more" href="/vi-mo/lich-tin/">Cả lịch tuần →</a></section>
+  <section class="rr"><h2>Fed họp lần tới</h2><div id="rr-fomc"></div></section>
+  {vn_box}
+  {news_box}
+  <section class="rr rr-cta"><h2>Wyckdelta Chart</h2><p>Footprint, heatmap sổ lệnh và các mức GEX trên một biểu đồ, cho Vàng, ES, NQ, crypto.</p>
+    <a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free</a>
+    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    <a class="btn" href="/cau-noi-mt5.html">Kết nối MT5 / Exness</a>
+    <a class="btn" href="/chart.html">Mở Wyckdelta Chart</a></section>
+</aside>"#
+    )
+}
+
+struct Ver {
+    css: String,
+    js: String,
+    i18n: String,
+}
+
+fn page(p: &Page, v: &Ver) -> String {
+    let (path, cat) = (p.path.as_str(), p.cat);
+    let url = format!("{BASE}{path}");
+    let title_tag = if p.title.contains("Wyckdelta") { p.title.clone() } else { format!("{} · Wyckdelta", p.title) };
+    let mut body_attrs = format!(r#" data-cat="{cat}""#);
+    if p.fold {
+        body_attrs += r#" data-fold="1""#;
+    }
+    if !p.assets.is_empty() {
+        body_attrs += &format!(r#" data-assets="{}""#, p.assets);
+    }
+    if !p.news.is_empty() {
+        body_attrs += &format!(r#" data-news="{}""#, p.news);
+    }
+    let tabs: String = TABBAR
+        .iter()
+        .map(|&(k, l, i)| {
+            format!(
+                r#"<a href="{}"{}>{}{l}</a>"#,
+                section(k).1,
+                if k == cat { r#" aria-current="true""# } else { "" },
+                svg(i)
+            )
+        })
+        .collect();
+    let head_title = p.h1.as_str();
+    let crumb = crumbs(cat, path, head_title);
+    let pill = if p.data { r#"<span class="pill" id="updated">Đang tải dữ liệu…</span>"# } else { "" };
+    let intro = if p.intro.is_empty() { String::new() } else { format!("<p>{}</p>", p.intro) };
+    let kicker = if p.kicker.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
+    let h = if p.hero { "h2" } else { "h1" };
+    let desc = &p.desc;
+    let (v_css, v_js, v_i18n) = (&v.css, &v.js, &v.i18n);
+    let menu = svg("menu");
+    let search = svg("search");
+    let topnav = topnav(cat);
+    let rail = rail(cat);
+    let mut parts: Vec<String> = vec![format!(
+        r##"<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title_tag}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="Wyckdelta">
+<meta property="og:title" content="{title_tag}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{BASE}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/i18n.js?v={v_i18n}"></script>
+<script>try {{ if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/img/favicon-16.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css?v={v_css}">
+</head>
+<body{body_attrs}>
+<!-- generated by tools/build-pages: edit scripts/site_src/ or tools/build-pages/src/main.rs, not this file -->
+<header class="topbar" id="top">
+  <div class="topbar-in">
+    <button class="iconbtn ghost" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false" title="Menu">
+      {menu}
+    </button>
+    <a class="logo" href="/" aria-label="Wyckdelta, trang chủ"><img src="/img/logo.png" alt="" width="30" height="30">Wyckdelta</a>
+    {topnav}
+    <div class="tools">
+      <form class="gsearch" id="gsearch" role="search" action="/tin-tuc/" method="get">
+        <input id="gq" name="q" type="search" placeholder="Tìm tin… (CPI, Fed)" autocomplete="off" aria-label="Tìm tin thị trường">
+        <button type="submit" aria-label="Tìm">{search}</button>
+      </form>
+      <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+      <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
+      </button>
+      <a class="btn sm chart-link" href="/chart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Mở Chart</span></a>
+      <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    </div>
+  </div>
+</header>
+
+<aside class="side" id="side" aria-label="Điều hướng">
+  <nav class="rail">
+    {rail}
+  </nav>
+  <div class="side-foot">
+    <div class="langsw side-lang" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    <p>Công cụ phân tích dữ liệu, không phải lời khuyên đầu tư.</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="tabbar" aria-label="Mục chính">
+  {tabs}
+  <button type="button" id="tab-more" aria-controls="side">{menu}Menu</button>
+</nav>
+
+<div class="shell">"##
+    )];
+    if p.note {
+        parts.push(
+            r#"<div class="site-note" role="note">
+  <div class="wrap">
+    <p>wyckdelta.com là trang giới thiệu và hướng dẫn. Biểu đồ nằm trong <b>Wyckdelta Chart</b>: bản Free (crypto, mở ngay trên trình duyệt) và bản đầy đủ cho Thành viên VIP (chart.wyckdelta.com, đăng nhập bằng email).</p>
+    <div class="sn-cases">
+      <div class="sn-case"><span>Chưa cài gì</span><a href="https://fchart.wyckdelta.com/">Mở bản Free</a></div>
+      <div class="sn-case"><span>Đã là Thành viên VIP</span><a class="pri" href="/chart.html">Mở Wyckdelta Chart</a></div>
+      <div class="sn-case"><span>Chưa là Thành viên VIP</span><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a></div>
+      <div class="sn-case"><span>Tài khoản hết hạn</span><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta</a></div>
+    </div>
+  </div>
+</div>"#
+                .to_string(),
+        );
+    }
+    if cat != "home" {
+        parts.push(subnav(cat, path));
+    }
+    if p.hero {
+        parts.push(read("hero.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r##"href="#thi-truong""##, r##"href="#nhip""##));
+    }
+    if p.ticker {
+        parts.push(
+            r#"<div class="wrap ticker-wrap">
+  <div class="ticker" id="ticker" data-i18n-skip translate="no"></div>
+  <a class="ticker-src" href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">Giá vàng giao ngay và chỉ số: TradingView, trễ theo quy định của sàn</a>
+</div>"#
+                .to_string(),
+        );
+    }
+    if p.pulse {
+        parts.push(r#"<div class="wrap pulse-wrap"><div class="pulse" id="pulse"></div></div>"#.to_string());
+    }
+    let home_tabs = if cat == "home" {
+        concat!(
+            r#"<div class="home-tabs" id="home-tabs" role="tablist" aria-label="Lọc nhóm dữ liệu">"#,
+            r#"<button type="button" role="tab" aria-selected="true" data-g="all">Tất cả</button>"#,
+            r#"<button type="button" role="tab" aria-selected="false" data-g="gold">Quỹ lớn &amp; Vàng</button>"#,
+            r#"<button type="button" role="tab" aria-selected="false" data-g="macro">Lịch tin &amp; Vĩ mô</button>"#,
+            r#"<button type="button" role="tab" aria-selected="false" data-g="crypto">Crypto &amp; Tâm lý</button>"#,
+            "</div>"
+        )
+    } else {
+        ""
+    };
+    let topstrip = if p.data { r#"<div class="topstrip" id="topstrip"></div>"# } else { "" };
+    let body = if p.data {
+        format!(r#"<div class="layout"><div class="main-col">{}</div>{}</div>"#, p.body, right_rail(p))
+    } else {
+        p.body.clone()
+    };
+    parts.push(format!(
+        r#"<main class="wrap" id="nhip">
+  {crumb}
+  <div class="page-head">
+    <div>
+      {kicker}
+      <{h}>{head_title}</{h}>
+      {intro}
+    </div>
+    {pill}
+  </div>
+{home_tabs}
+{topstrip}
+{body}"#
+    ));
+    if p.fin {
+        parts.push(read("final.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r#"href="huong-dan.html""#, r#"href="/huong-dan.html""#));
+    }
+    parts.push("</main>\n".to_string());
+    parts.push(read("footer.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r##"href="#top""##, r#"href="/""#));
+    parts.push(format!(
+        r#"</div>
+
+<script type="module" src="/app.js?v={v_js}"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5df5afcbbd9046bf8af0256168f49f57"}}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+"#
+    ));
+    let html = parts.into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n");
+    // features.html carries relative image paths
+    html.replace(r#"src="img/"#, r#"src="/img/"#)
+}
+
+fn out_path(path: &str) -> PathBuf {
+    if path == "/" {
+        site().join("index.html")
+    } else {
+        site().join(format!("{}/index.html", path.trim_matches('/')))
+    }
+}
+
+/// (file, content) in build order: every page, then sitemap.xml and robots.txt.
+fn build() -> Vec<(PathBuf, String)> {
+    let v = Ver { css: ver(&["app.css"]), js: ver(&["app.js", "charts.js"]), i18n: ver(&["i18n.js"]) };
+    let pg = pages();
+    let mut out: Vec<(PathBuf, String)> = pg.iter().map(|p| (out_path(&p.path), page(p, &v))).collect();
+    // robots.txt and sitemap.xml for the section pages
+    let mut urls: Vec<String> = pg.iter().map(|p| format!("{BASE}{}", p.path)).collect();
+    for x in ["/cau-noi-mt5.html", "/huong-dan.html", "/chart.html"] {
+        urls.push(format!("{BASE}{x}"));
+    }
+    let sm = format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{}</urlset>\n",
+        urls.iter().map(|u| format!("  <url><loc>{u}</loc></url>\n")).collect::<String>()
+    );
+    out.push((site().join("sitemap.xml"), sm));
+    out.push((site().join("robots.txt"), format!("User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")));
+    out
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let check = args.iter().any(|a| a == "--check");
+    let root = match args.iter().position(|a| a == "--root") {
+        Some(i) => PathBuf::from(args.get(i + 1).expect("--root needs a folder")),
+        None => Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join(".."),
+    };
+    let root = root.canonicalize().unwrap_or(root);
+    ROOT.set(root.clone()).unwrap();
+    let files = build();
+    let mut bad = Vec::new();
+    for (f, html) in &files {
+        let old = if f.exists() { Some(read_text(f)) } else { None };
+        if old.as_deref() == Some(html.as_str()) {
+            continue;
+        }
+        if check {
+            bad.push(f.strip_prefix(&root).unwrap_or(f).display().to_string());
+        } else {
+            fs::create_dir_all(f.parent().unwrap()).expect("create page folder");
+            fs::write(f, html.as_bytes()).unwrap_or_else(|e| panic!("write {}: {e}", f.display()));
+        }
+    }
+    if check && !bad.is_empty() {
+        println!("out of date (run cargo run --release --manifest-path tools/build-pages/Cargo.toml):");
+        for b in &bad {
+            println!("  {b}");
+        }
+        std::process::exit(1);
+    }
+    println!("{} pages{}", files.len(), if check { " up to date" } else { " written" });
+}

@@ -5,3 +5,5 @@ __pycache__/
 .claude/
 preview/
 .gravity/
+# Rust build output (normally D:\Projects\.cargo-target via tools/build-pages/.cargo/config.toml)
+target/

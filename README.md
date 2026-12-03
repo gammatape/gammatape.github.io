@@ -39,9 +39,9 @@ feeds.json                    Danh sách nguồn RSS (sửa ở đây để thê
 scripts/common.py             Hàm dùng chung
 scripts/fetch_news.py         Tin tức + lịch kinh tế  -> site/data/news.json, calendar.json
 scripts/fetch_market.py       COT, EIA, vĩ mô, quỹ GLD, kịch bản -> site/data/market.json
-scripts/build_pages.py        Dựng mọi trang từ một khung: danh sách mục (NAV), danh sách trang (PAGES), bài chuyên sâu
+tools/build-pages/            (Rust) Dựng mọi trang từ một khung: danh sách mục (NAV), danh sách trang (pages()), bài chuyên sâu
 scripts/site_src/             Phần HTML dùng chung: các thẻ dữ liệu (cards.html), hero, tính năng, bài học, lời kết, footer
-site/index.html, site/<mục>/  Trang SINH RA bởi build_pages.py, không sửa tay (trang chủ, thi-truong/, vi-the/, vi-mo/, tin-tuc/, hoc/, wyckdelta-chart/)
+site/index.html, site/<mục>/  Trang SINH RA bởi tools/build-pages, không sửa tay (trang chủ, thi-truong/, vi-the/, vi-mo/, tin-tuc/, hoc/, wyckdelta-chart/)
 site/app.css, site/app.js     CSS và mã chung của mọi trang (thẻ nào không có trên trang thì bỏ qua)
 site/huong-dan.html           Hướng dẫn đăng nhập cho Thành viên VIP (iPhone / Android / máy tính): https://chart.wyckdelta.com, email + mã một lần của Cloudflare Access (2026-11-29; web không còn nhắc Tailscale)
 site/img/huong-dan/           Ảnh app Windows lấy từ Tuong-Chart apps/gammatape_viewer/tests/shots (Gmail mẫu); dang-nhap*, sau-dang-nhap, tai-khoan chụp từ ui_harness (tài khoản khách thử, không phải server thật)
@@ -68,12 +68,13 @@ breadcrumb. Link cũ dạng `wyckdelta.com/#cot` tự chuyển sang trang mới 
 | Học `/hoc/` | Footprint, Delta & CVD, Volume Profile, Báo cáo COT (mỗi bài một trang) |
 | Wyckdelta Chart `/wyckdelta-chart/` | Tính năng, Cài đặt app (huong-dan.html), Mở Wyckdelta Chart (chart.html) |
 
-Sửa nội dung hay thêm trang: sửa `scripts/build_pages.py` / `scripts/site_src/`, rồi
+Sửa nội dung hay thêm trang: sửa `tools/build-pages/src/main.rs` / `scripts/site_src/`, rồi (bản Rust thay
+`scripts/build_pages.py` từ 2026-12-03, ra trang y hệt; thư mục build nằm ngoài OneDrive: `D:\Projects\.cargo-target`)
 
 ```bash
-py -B scripts/build_pages.py
+cargo run --release --manifest-path tools/build-pages/Cargo.toml
 py -B scripts/i18n_build.py --strict
-py -B scripts/build_pages.py --check
+cargo run --release --manifest-path tools/build-pages/Cargo.toml -- --check
 ```
 
 ## Chạy thử trên máy
