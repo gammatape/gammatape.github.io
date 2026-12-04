@@ -997,4 +997,80 @@ fn main() {
         std::process::exit(1);
     }
     println!("{} pages{}", files.len(), if check { " up to date" } else { " written" });
+    let mut pages = Vec::new();
+    html_files(&site(), &mut pages);
+    let pages: Vec<(String, String)> =
+        pages.iter().map(|p| (p.strip_prefix(&root).unwrap_or(p).display().to_string(), read_text(p))).collect();
+    let problems = dom_guard_problems(&read_text(&site().join("i18n.js")), &pages);
+    if !problems.is_empty() {
+        println!("DOM null guard (site/i18n.js DOM_NULL_GUARD) not in effect, pages would print \"null\":");
+        for p in &problems {
+            println!("  {p}");
+        }
+        std::process::exit(1);
+    }
+}
+
+fn html_files(dir: &Path, out: &mut Vec<PathBuf>) {
+    for e in fs::read_dir(dir).unwrap_or_else(|e| panic!("read {}: {e}", dir.display())).flatten() {
+        let p = e.path();
+        if p.is_dir() {
+            html_files(&p, out);
+        } else if p.extension().is_some_and(|x| x == "html") {
+            out.push(p);
+        }
+    }
+}
+
+/// DOM append / replaceChildren print null as the text "null". site/i18n.js drops null children for the whole page
+/// (DOM_NULL_GUARD); it works only if it is there and runs before app.js, so every page that loads /app.js must load
+/// /i18n.js earlier in the HTML.
+fn dom_guard_problems(i18n_js: &str, pages: &[(String, String)]) -> Vec<String> {
+    let mut out = Vec::new();
+    if !i18n_js.contains("DOM_NULL_GUARD") {
+        out.push("site/i18n.js: DOM_NULL_GUARD block missing".to_string());
+    }
+    for (name, html) in pages {
+        if let Some(app) = html.find("src=\"/app.js") {
+            match html.find("src=\"/i18n.js") {
+                Some(i) if i < app => {}
+                Some(_) => out.push(format!("{name}: loads /i18n.js after /app.js")),
+                None => out.push(format!("{name}: loads /app.js without /i18n.js")),
+            }
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::dom_guard_problems;
+
+    fn page(s: &str) -> Vec<(String, String)> {
+        vec![("p.html".to_string(), s.to_string())]
+    }
+
+    #[test]
+    fn guard_and_order_ok() {
+        let p = page(r#"<script src="/i18n.js?v=1"></script><script type="module" src="/app.js?v=2"></script>"#);
+        assert!(dom_guard_problems("// DOM_NULL_GUARD", &p).is_empty());
+    }
+
+    #[test]
+    fn missing_guard_fails() {
+        assert_eq!(dom_guard_problems("(() => {})()", &[]).len(), 1);
+    }
+
+    #[test]
+    fn app_before_i18n_or_without_it_fails() {
+        let late = page(r#"<script type="module" src="/app.js"></script><script src="/i18n.js"></script>"#);
+        assert_eq!(dom_guard_problems("DOM_NULL_GUARD", &late).len(), 1);
+        let none = page(r#"<script type="module" src="/app.js"></script>"#);
+        assert_eq!(dom_guard_problems("DOM_NULL_GUARD", &none).len(), 1);
+    }
+
+    #[test]
+    fn page_without_app_is_fine() {
+        assert!(dom_guard_problems("DOM_NULL_GUARD", &page("<p>static</p>")).is_empty());
+    }
 }

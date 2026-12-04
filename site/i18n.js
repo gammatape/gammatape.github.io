@@ -5,6 +5,22 @@
    translated fragment by fragment, longest first. Same design as the Tuong Chart app (js/i18n.js there).
    Language: ?lang=en / ?lang=vi in the URL wins and is remembered; otherwise localStorage "wd-lang"; default VI.
    Switching reloads the page. Elements with data-i18n-skip are never translated (news text, language names). */
+
+// DOM_NULL_GUARD: append / prepend / replaceChildren / before / after / replaceWith turn null, undefined and false into
+// the text "null" / "undefined" / "false" (`cond ? node : null` printed "null" on every phone page of wyckdelta.com).
+// Drop them, as el() in app.js already does. This file is the first script on every page; tools/build-pages fails
+// the build if this guard is missing or a page loads app.js without loading this file first.
+(() => {
+  const wrap = (proto, names) => {
+    for (const n of names) {
+      const f = proto && proto[n];
+      if (f) proto[n] = function (...kids) { return f.apply(this, kids.filter(k => k != null && k !== false)); };
+    }
+  };
+  for (const p of [Element.prototype, Document.prototype, DocumentFragment.prototype]) wrap(p, ['append', 'prepend', 'replaceChildren']);
+  for (const p of [Element.prototype, CharacterData.prototype]) wrap(p, ['before', 'after', 'replaceWith']);
+})();
+
 (() => {
 'use strict';
 const KEY = 'wd-lang';
