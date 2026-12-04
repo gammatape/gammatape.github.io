@@ -1,4 +1,7 @@
 {
+ "Chọn lối vào Wyckdelta Chart": "Choose your way into Wyckdelta Chart",
+ "Thị trường: {0}Vàng GC · ES · NQ · BTC · ETH · SOL{/0} · Chạy trên PC, Mac, iPhone, Android · {1}Nối giá MT5 / Exness →{/1}": "Markets: {0}Gold GC · ES · NQ · BTC · ETH · SOL{/0} · Runs on PC, Mac, iPhone, Android · {1}Connect MT5 / Exness prices →{/1}",
+ "{0}Mở bản Free{/0} {1}Thành viên VIP{/1}": "{0}Open Free version{/0} {1}VIP member{/1}",
  "1 tài khoản": "1 account",
  "2a · Cài Tailscale": "2a · Install Tailscale",
  "2b · Đăng nhập Tailscale bằng Gmail": "2b · Sign in to Tailscale with Gmail",

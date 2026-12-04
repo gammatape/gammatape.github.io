@@ -195,7 +195,9 @@ function renderWeek() {
   const now = Date.now(), tip = tipFor(box), nextE = evs.find(e => e.d > now);
   if (now > t0 && now < t1) {
     add(s, "line", { x1: x(now), x2: x(now), y1: T - 10, y2: H - B + 4, stroke: "#f5b301", "stroke-width": 2 });
-    add(s, "text", { x: x(now) + 4, y: T - 2, fill: "#f5b301", "font-size": 11, "font-weight": 700 }, "Bây giờ");
+    // near the right edge (late Friday) the label goes left of the line, or it is cut off by the SVG edge
+    const late = x(now) > W - R - 56;
+    add(s, "text", { x: x(now) + (late ? -4 : 4), y: T - 2, "text-anchor": late ? "end" : "start", fill: "#f5b301", "font-size": 11, "font-weight": 700 }, "Bây giờ");
   }
   evs.forEach(e => {
     const cx = x(e.d.getTime()), cy = lane[e.impact] ?? lane.Medium, isNext = e === nextE;

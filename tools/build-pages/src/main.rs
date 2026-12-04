@@ -471,7 +471,10 @@ fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: Str
         fold: false,
         assets: "",
         news: "",
-        fin: true,
+        // Closing call-to-action block only on the home and product pages: the top bar already carries "Mở Chart" and
+        // "Thành viên VIP" on every page, and the same sign-up block closing every data page is a stock template
+        // tell (Hallmark checklist). The footer keeps the risk disclaimer on every page.
+        fin: cat == "home" || cat == "wyckdelta-chart",
     }
 }
 
@@ -730,9 +733,7 @@ fn right_rail(p: &Page) -> String {
   {news_box}
   <section class="rr rr-cta"><h2>Wyckdelta Chart</h2><p>Footprint, heatmap sổ lệnh và các mức GEX trên một biểu đồ, cho Vàng, ES, NQ, crypto.</p>
     <a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free</a>
-    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
-    <a class="btn" href="/cau-noi-mt5.html">Kết nối MT5 / Exness</a>
-    <a class="btn" href="/chart.html">Mở Wyckdelta Chart</a></section>
+    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a></section>
 </aside>"#
     )
 }
@@ -772,7 +773,9 @@ fn page(p: &Page, v: &Ver) -> String {
     let crumb = crumbs(cat, path, head_title);
     let pill = if p.data { r#"<span class="pill" id="updated">Đang tải dữ liệu…</span>"# } else { "" };
     let intro = if p.intro.is_empty() { String::new() } else { format!("<p>{}</p>", p.intro) };
-    let kicker = if p.kicker.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
+    // The kicker repeats the breadcrumb's section name ("Vĩ mô" over "Trang chủ › Vĩ mô › ..."): show it only where
+    // there is no breadcrumb (home), so headings do not all carry a small label line above them.
+    let kicker = if p.kicker.is_empty() || !crumb.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
     let h = if p.hero { "h2" } else { "h1" };
     let desc = &p.desc;
     let (v_css, v_js, v_i18n) = (&v.css, &v.js, &v.i18n);
