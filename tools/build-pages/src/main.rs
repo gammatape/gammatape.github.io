@@ -917,7 +917,7 @@ fn build() -> Vec<(PathBuf, String)> {
     let mut out: Vec<(PathBuf, String)> = pg.iter().map(|p| (out_path(&p.path), page(p, &v))).collect();
     // robots.txt and sitemap.xml for the section pages
     let mut urls: Vec<String> = pg.iter().map(|p| format!("{BASE}{}", p.path)).collect();
-    for x in ["/cau-noi-mt5.html", "/huong-dan.html", "/chart.html"] {
+    for x in ["/cau-noi-mt5.html", "/huong-dan.html", "/chart.html", "/rieng-tu.html"] {
         urls.push(format!("{BASE}{x}"));
     }
     let sm = format!(
