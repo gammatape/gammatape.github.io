@@ -107,7 +107,7 @@
   <li><b>Tài khoản:</b> email bạn dùng để vào, tên hiển thị, tên tài khoản, vai trò, ngày tạo, ngày hết hạn gói, trạng thái khoá. Bạn đăng nhập bằng mã một lần Cloudflare Access gửi về email, không cần mật khẩu; tài khoản cũ còn dùng mật khẩu thì máy chủ chỉ giữ mã băm của mật khẩu.</li>
   <li><b>Phiên đăng nhập:</b> cookie phiên (chỉ HTTPS, HttpOnly), máy chủ chỉ giữ mã băm của nó cùng lúc tạo và lần dùng gần nhất; hết hạn sau 30 ngày không dùng; tối đa 3 thiết bị cùng lúc.</li>
   <li><b>Thứ bạn tự dựng:</b> bố cục, chỉ báo, hình vẽ, danh sách mã (để mở lại trên thiết bị khác); cảnh báo giá và lịch sử kích hoạt; nếu bật thông báo đẩy: địa chỉ nhận thông báo trình duyệt cấp cho thiết bị đó và tên trình duyệt.</li>
-  <li><b>Dấu bản quyền:</b> trang và mã chạy trong trình duyệt của bạn có gắn một mã rút ra từ tài khoản, để lần ra bản sao rò rỉ; máy chủ giữ bảng đối chiếu mã đó với tài khoản.</li>
+  <li><b>Chống sao chép trái phép:</b> nội dung chart có mã nhận dạng gắn với tài khoản để bảo vệ bản quyền; chỉ dùng khi có sao chép trái phép.</li>
   <li><b>Nhật ký truy cập:</b> mỗi lần mở trang, lần bị từ chối hay lỗi: thời điểm, tài khoản, IP, trình duyệt, đường dẫn, kết quả; cùng ghi chú khi một tài khoản tải dữ liệu bất thường. Dùng để bảo vệ dịch vụ và dữ liệu, chỉ chủ Wyckdelta đọc. <b>Tự xoá sau 90 ngày.</b></li>
   <li><b>Ai đang online:</b> chỉ giữ trong bộ nhớ máy chủ (mất khi máy chủ khởi động lại). <b>Không đếm, không lưu số phút bạn dùng.</b></li>
   <li><b>Không có:</b> không quảng cáo, không công cụ theo dõi của bên thứ ba trong chart; không thu tiền hay thông tin thanh toán trên web; lệnh giao dịch (nếu bạn dùng bảng Trading của app Windows) đi từ MT5 trên máy bạn, máy chủ không nhận thông tin tài khoản giao dịch.</li>
@@ -149,7 +149,7 @@
   <li><b>Account:</b> the email you sign in with, display name, account name, role, creation date, plan expiry, locked status. You sign in with a one-time code Cloudflare Access sends to your email, no password needed; an older account that still uses a password has only its hash kept.</li>
   <li><b>Sessions:</b> a session cookie (HTTPS only, HttpOnly); the server keeps only its hash with when it was made and last used; it expires after 30 days unused; at most 3 devices at once.</li>
   <li><b>What you set up:</b> layouts, indicators, drawings, watchlist (to open them on your other devices); price alerts and their history; if you turn on push notifications: the delivery address your browser issues for that device and the browser's name.</li>
-  <li><b>Copyright mark:</b> the page and scripts your browser runs carry a code derived from your account, to trace leaked copies; the server keeps the table matching codes to accounts.</li>
+  <li><b>Copy protection:</b> chart content carries an identifier linked to your account to protect copyright; it is used only in case of unauthorised copying.</li>
   <li><b>Access log:</b> each page load, refusal or error: time, account, IP, browser, path, result; plus a note when an account downloads unusually much data. Used to protect the service and its data, read only by the Wyckdelta owner. <b>Deleted automatically after 90 days.</b></li>
   <li><b>Who is online:</b> kept only in the server's memory (gone when it restarts). <b>Your minutes of use are not counted or stored.</b></li>
   <li><b>We do not:</b> show ads or run third-party trackers in the chart; take money or payment details on the web; receive your trading account: orders (if you use the Trading panel of the Windows app) go from MT5 on your own PC.</li>
