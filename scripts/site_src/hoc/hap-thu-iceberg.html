@@ -1,0 +1,51 @@
+<lesson slug="hap-thu-iceberg" group="orderflow" level="3" minutes="9">
+<title>Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)</title>
+<lead>Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).</lead>
+<part name="ly-thuyet">
+  <p>Khi đọc dòng lệnh ở cấp độ sâu hơn, người phân tích không chỉ nhìn tổng khối lượng mỗi nến mà còn theo dõi cách các lệnh lớn tương tác với <b>sổ lệnh giới hạn trung tâm (Central Limit Order Book — CLOB)</b>. Bốn hiện tượng dưới đây phản ánh trực tiếp cuộc giằng co giữa thanh khoản thụ động và lực đánh chủ động.</p>
+  <h3>1. Hấp thụ (Absorption)</h3>
+  <p><b>Hấp thụ</b> xảy ra khi một phe tung ra lượng lệnh chủ động rất lớn nhưng giá không thể vượt qua một mức cụ thể, vì ở phía đối diện có lượng lệnh giới hạn thụ động đủ lớn liên tục nhận khớp. Đây chính là biểu hiện ở cấp độ vi mô của quy luật <i>Nỗ lực và Kết quả</i> trong Wyckoff.</p>
+  <h3>2. Lệnh tảng băng (Iceberg Order)</h3>
+  <p>Để tránh làm lộ ý đồ khi cần mua hoặc bán khối lượng lớn, các tổ chức thường dùng <b>lệnh tảng băng (iceberg order)</b> — một loại lệnh có sẵn trên nhiều sàn giao dịch kỳ hạn. Lệnh này chỉ hiển thị một phần nhỏ khối lượng (phần đỉnh nổi) trên sổ lệnh công khai; mỗi khi phần nổi khớp hết, hệ thống tự động nạp thêm một lô mới từ phần khối lượng ẩn cho tới khi khớp xong hoặc bị huỷ.</p>
+  <p>Dấu hiệu gián tiếp của iceberg là khối lượng đã khớp tại đúng một mức giá vượt xa khối lượng từng hiển thị trên sổ lệnh tại mức đó, trong khi giá vẫn đứng yên chưa phá qua được.</p>
+  <h3>3. Lệnh lớn (Big Trade)</h3>
+  <p><b>Big trade</b> là một lệnh khớp chủ động (hoặc một chuỗi khớp tức thời từ cùng một lệnh lớn) có quy mô vượt trội so với trung bình thị trường ở mã đang xét. Big trade có thể xuất hiện trong hai bối cảnh trái ngược:</p>
+  <ul>
+    <li><b>Khởi phát (Initiation):</b> Xuất hiện khi giá phá vỡ khỏi vùng cân bằng và tiếp tục chạy theo hướng lệnh lớn.</li>
+    <li><b>Kiệt sức / Dừng (Exhaustion / Stopping):</b> Xuất hiện ở cuối một con sóng kéo dài, ngay sau đó giá chững lại và quay đầu vì lệnh lớn đó bị thanh khoản thụ động hấp thụ hoặc là lệnh cắt lỗ tập trung.</li>
+  </ul>
+  <h3>4. Quét sổ lệnh / Quét stop (Sweep)</h3>
+  <p><b>Sweep</b> xảy ra khi một lệnh chủ động cỡ lớn (hoặc chùm lệnh dừng lỗ — stop order — kích hoạt đồng loạt) quét xuyên qua nhiều mức giá liên tiếp trên sổ lệnh chỉ trong tích tắc. Sau cú sweep, sổ lệnh phía sau thường mỏng đi nhanh; nếu có lực đối ứng hấp thụ ngay sau cú quét, giá có thể rút chân mạnh tạo thành cú phá giả (false breakout).</p>
+  <table>
+    <tr>
+      <th>Hiện tượng</th>
+      <th>Phe kiểm soát chính</th>
+      <th>Dấu hiệu nhận biết trực quan</th>
+    </tr>
+    <tr>
+      <td><b>Hấp thụ (Absorption)</b></td>
+      <td>Lệnh giới hạn thụ động</td>
+      <td>Khối lượng khớp lớn tập trung ở biên nhưng giá không vượt qua được.</td>
+    </tr>
+    <tr>
+      <td><b>Iceberg</b></td>
+      <td>Lệnh giới hạn ẩn phần lớn khối lượng</td>
+      <td>Một mức giá liên tục tự nạp lại thanh khoản và khớp vượt xa khối lượng hiển thị.</td>
+    </tr>
+    <tr>
+      <td><b>Big Trade</b></td>
+      <td>Lệnh chủ động quy mô lớn</td>
+      <td>Cụm giao dịch đột biến tại một mức giá; cần xem giá đi tiếp hay bị chặn lại sau đó.</td>
+    </tr>
+    <tr>
+      <td><b>Sweep</b></td>
+      <td>Lệnh chủ động hoặc chùm stop kích hoạt</td>
+      <td>Giá trượt nhanh qua nhiều bước giá liền kề với tốc độ khớp dày đặc trong thời gian rất ngắn.</td>
+    </tr>
+  </table>
+</part>
+<sources>
+  <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary &amp; Aggressor Execution</a></li>
+  <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Effort vs. Result</a></li>
+</sources>
+</lesson>

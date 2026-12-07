@@ -1,0 +1,41 @@
+<lesson slug="gex" group="gex" level="2" minutes="9">
+<title>Gamma Exposure (GEX): chế độ gamma dương, âm và các mốc quyền chọn</title>
+<lead>Hiểu cách phòng hộ delta của nhà tạo lập quyền chọn tác động lên biến động giá qua gamma dương, âm, Call Wall, Put Wall và 0DTE.</lead>
+<part name="ly-thuyet">
+  <p><b>Gamma Exposure (GEX)</b> — được phổ biến rộng rãi từ nghiên cứu năm 2017 của SqueezeMetrics — ước lượng mức độ nhạy cảm phòng hộ của các <b>nhà tạo lập thị trường quyền chọn (options market makers / dealers)</b> khi giá tài sản cơ sở dịch chuyển. Mục tiêu của GEX không phải dự đoán hướng tăng hay giảm chắc chắn, mà giúp hình dung <i>môi trường biến động</i> (dễ nén hẹp hay dễ mở rộng mạnh).</p>
+  <h3>Delta, Gamma và hành vi phòng hộ của nhà tạo lập</h3>
+  <p>Trong quyền chọn, <b>Delta</b> đo mức thay đổi giá quyền chọn khi tài sản cơ sở thay đổi 1 đơn vị, còn <b>Gamma</b> đo tốc độ thay đổi của chính Delta đó. Nhà tạo lập thường muốn giữ danh mục trung hoà rủi ro hướng giá (delta-neutral), nên mỗi khi giá cơ sở chạy khiến Delta danh mục lệch đi, họ phải mua hoặc bán tài sản cơ sở (hoặc hợp đồng tương lai tương ứng) để cân bằng lại.</p>
+  <h3>Hai chế độ Gamma chính</h3>
+  <table>
+    <tr>
+      <th>Chế độ</th>
+      <th>Trạng thái vị thế nhà tạo lập</th>
+      <th>Hành vi phòng hộ khi giá chạy</th>
+      <th>Tác động thường gặp lên thị trường</th>
+    </tr>
+    <tr>
+      <td><b>Gamma dương (Positive Gamma)</b></td>
+      <td>Nhà tạo lập nắm ròng vị thế mua quyền chọn (long gamma).</td>
+      <td>Giá tăng thì bán ra bớt; giá giảm thì mua vào thêm.</td>
+      <td>Hành vi đi ngược đà giá có xu hướng <b>giảm biến động</b>, giá dễ dao động trong biên độ và hút về các mốc lớn.</td>
+    </tr>
+    <tr>
+      <td><b>Gamma âm (Negative Gamma)</b></td>
+      <td>Nhà tạo lập nắm ròng vị thế bán quyền chọn (short gamma).</td>
+      <td>Giá tăng thì phải mua đuổi thêm; giá giảm thì phải bán đuổi thêm.</td>
+      <td>Hành vi cùng chiều đà giá có thể <b>khuếch đại biến động</b>, dễ xuất hiện các nhịp chạy nhanh và mở rộng biên độ.</td>
+    </tr>
+  </table>
+  <h3>Các mốc GEX quan trọng</h3>
+  <ul>
+    <li><b>Mức đổi dấu Gamma (Gamma Flip / Zero Gamma):</b> Ranh giới ước tính giữa vùng gamma dương (thường nằm phía trên) và vùng gamma âm (thường nằm phía dưới). Khi giá cắt qua vùng này, tính chất biến động của phiên có thể thay đổi rõ rệt.</li>
+    <li><b>Call Wall (Tường Call):</b> Mức giá thực hiện (strike) tập trung lượng gamma quyền chọn mua (call) dương lớn nhất. Ở trạng thái gamma dương, vùng này thường đóng vai trò vùng cản biến động phía trên nơi đà tăng dễ chậm lại.</li>
+    <li><b>Put Wall (Tường Put):</b> Mức strike tập trung lượng gamma quyền chọn bán (put) lớn nhất ở phía dưới. Vùng này thường được theo dõi như vùng hỗ trợ biến động; nếu giá phá sâu xuống dưới trong chế độ gamma âm, biên độ giảm có thể mở rộng nhanh.</li>
+    <li><b>Quyền chọn đáo hạn trong ngày (0DTE — Zero Days to Expiration):</b> Theo tính chất toán học của quyền chọn, Gamma của hợp đồng gần giá thị trường (at-the-money) tăng vọt khi sát thời điểm đáo hạn. Vì vậy, lượng hợp đồng 0DTE lớn có thể làm các mốc gamma trong ngày phản ứng mạnh hơn nhưng cũng thay đổi nhanh hơn khi gần giờ đóng cửa.</li>
+  </ul>
+</part>
+<sources>
+  <li><a href="https://squeezemetrics.com/download/white_paper.pdf">SqueezeMetrics — White Paper: Gamma Exposure (GEX, 2017)</a></li>
+  <li><a href="https://www.optionseducation.org/advancedconcepts/gamma">The Options Industry Council (OIC) — Options Greeks: Gamma</a></li>
+</sources>
+</lesson>

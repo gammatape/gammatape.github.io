@@ -65,7 +65,7 @@ breadcrumb. Link cũ dạng `wyckdelta.com/#cot` tự chuyển sang trang mới 
 | Vị thế `/vi-the/` | Quỹ lớn (COT), Ai mua ai bán, Ai đang đông người, Quỹ vàng GLD |
 | Vĩ mô `/vi-mo/` | Lịch tin tuần, Lợi suất Mỹ, Chỉ số vĩ mô Mỹ, Tồn kho dầu |
 | Tin tức `/tin-tuc/` | Vàng, S&P · Nasdaq, Dầu, Crypto, Fed & vĩ mô, Nguồn chính thức |
-| Học `/hoc/` | Footprint, Delta & CVD, Volume Profile, Báo cáo COT (mỗi bài một trang) |
+| Học `/hoc/` | Thư viện 10 bài: Wyckoff (2), Volume / Market Profile, Footprint, Delta & CVD, hấp thụ & iceberg, GEX, COT, Kết hợp. Nguồn: `scripts/site_src/hoc/<slug>.html` (định dạng ở đầu `tools/build-pages/src/hoc.rs`). Repo công khai chỉ chứa phần lý thuyết; phần vận dụng, ví dụ chart thật và bài tập chỉ cho thành viên trong Wyckdelta Chart (repo riêng tư), build dừng nếu một bài có phần đó |
 | Wyckdelta Chart `/wyckdelta-chart/` | Tính năng, Cài đặt app (huong-dan.html), Mở Wyckdelta Chart (chart.html) |
 
 Sửa nội dung hay thêm trang: sửa `tools/build-pages/src/main.rs` / `scripts/site_src/`, rồi (bản Rust thay

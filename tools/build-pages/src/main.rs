@@ -9,7 +9,7 @@
 //!   scripts/site_src/cards.html     the data cards (one <section class="card" id=...> each), drawn by site/app.js
 //!   scripts/site_src/hero.html      home hero
 //!   scripts/site_src/features.html  Wyckdelta Chart features
-//!   scripts/site_src/lessons.html   the four lessons (<details class="lesson">)
+//!   scripts/site_src/hoc/<slug>.html  the knowledge library, one lesson per file (see hoc.rs)
 //!   scripts/site_src/final.html     closing call to action
 //!   scripts/site_src/footer.html    footer
 //!   this file                       navigation, page list, page text (articles)
@@ -18,6 +18,8 @@
 //!     cargo run --release --manifest-path tools/build-pages/Cargo.toml -- --check  # exit 1 when a page differs
 //!
 //! Then run scripts/i18n_build.py so new Vietnamese text gets its English.
+
+mod hoc;
 
 use regex::Regex;
 use std::collections::HashMap;
@@ -124,11 +126,13 @@ const NAV: &[Sec] = &[
         ("Nguồn chính thức", "/tin-tuc/chinh-thuc/", "Fed, EIA, CFTC"),
     ]),
     ("hoc", "Học", "/hoc/", "learn", &[
-        ("Tất cả bài học", "/hoc/", "Bốn khái niệm nền"),
-        ("Footprint", "/hoc/footprint/", "Bid/ask tại từng mức giá"),
-        ("Delta & CVD", "/hoc/delta-cvd/", "Lệnh chủ động mua/bán"),
+        ("Thư viện kiến thức", "/hoc/", "10 bài theo lộ trình"),
+        ("Wyckoff", "/hoc/wyckoff/", "Tích luỹ, phân phối, các pha"),
         ("Volume Profile", "/hoc/volume-profile/", "POC, Value Area"),
-        ("Báo cáo COT", "/hoc/cot/", "Đọc vị thế quỹ lớn"),
+        ("Market Profile", "/hoc/market-profile/", "TPO, Initial Balance"),
+        ("Footprint", "/hoc/footprint/", "Bid/ask tại từng mức giá"),
+        ("GEX", "/hoc/gex/", "Gamma exposure, call / put wall"),
+        ("Kết hợp", "/hoc/ket-hop/", "Ghép bốn phương pháp"),
     ]),
     ("wyckdelta-chart", "Wyckdelta Chart", "/wyckdelta-chart/", "chart", &[
         ("Tính năng", "/wyckdelta-chart/", "Order flow + GEX trên một biểu đồ"),
@@ -315,22 +319,6 @@ fn directory() -> String {
         );
     }
     format!(r#"<section class="directory"><h2>Khám phá theo mục</h2><div class="dir-grid">{tiles}</div></section>"#)
-}
-
-fn lessons() -> &'static Vec<String> {
-    static L: OnceLock<Vec<String>> = OnceLock::new();
-    L.get_or_init(|| {
-        let text = read("lessons.html");
-        let re = Regex::new(r#"(?s)(<details class="lesson">.*?</details>)"#).unwrap();
-        re.captures_iter(&text).map(|m| m[1].to_string()).collect()
-    })
-}
-
-/// A lesson as a full page: the <details> opened into an article -> (title, lead, body).
-fn lesson_page(i: usize) -> (String, String, String) {
-    let h = &lessons()[i];
-    let get = |re: &str| Regex::new(re).unwrap().captures(h).unwrap_or_else(|| panic!("lesson {i}: no {re}"))[1].to_string();
-    (get(r"<summary>(.*?)</summary>"), get(r#"<p class="lead">(.*?)</p>"#), get(r#"(?s)<div class="body">(.*?)</div>"#))
 }
 
 fn ul(items: &[&str]) -> String {
@@ -554,20 +542,6 @@ fn news_page(path: &str, title: &str, h1: &str, intro: &str, topics: &'static st
     pg
 }
 
-fn lesson(path: &str, i: usize, rel: &[(&str, &str, &str)]) -> Page {
-    let (title, lead, body) = lesson_page(i);
-    p(
-        path,
-        "hoc",
-        &title,
-        &title,
-        &lead,
-        format!("<section class=\"article lesson-body\"><p class=\"lead\">{lead}</p>\n{body}\n</section>") + &related(rel),
-    )
-    .kicker("Học")
-    .no_data()
-}
-
 fn pages() -> Vec<Page> {
     let one = CardOpt { full: true, one: true, ..Default::default() };
     let two = CardOpt { full: true, two: true, ..Default::default() };
@@ -599,17 +573,9 @@ fn pages() -> Vec<Page> {
     .fold();
     thi_truong.ticker = true;
 
-    let lesson_urls = ["/hoc/footprint/", "/hoc/delta-cvd/", "/hoc/volume-profile/", "/hoc/cot/"];
-    let tiles: String = lesson_urls
-        .iter()
-        .enumerate()
-        .map(|(i, u)| {
-            let (t, lead, _) = lesson_page(i);
-            format!(r#"<a class="lesson-tile" href="{u}"><b>{t}</b><span>{lead}</span>{}</a>"#, svg("chev"))
-        })
-        .collect();
+    let lesson_pages = hoc::pages();
 
-    vec![
+    let mut v = vec![
         home,
         // ---- Thị trường
         thi_truong,
@@ -684,18 +650,7 @@ fn pages() -> Vec<Page> {
         news_page("/tin-tuc/fed/", "Tin Fed và vĩ mô", "Tin Fed & vĩ mô", "Tin về Fed, lạm phát, việc làm, tăng trưởng.", "FED MACRO"),
         news_page("/tin-tuc/chinh-thuc/", "Tin từ nguồn chính thức", "Nguồn chính thức", "Thông cáo từ Federal Reserve, EIA, CFTC.", "official"),
         // ---- Học
-        p("/hoc/", "hoc", "Học order flow", "Học order flow",
-            "Bốn khái niệm cơ bản để đọc dòng tiền và vị thế: footprint, delta, volume profile, COT.",
-            format!(r#"<div class="learn-grid">{tiles}</div>"#))
-            .intro("Bốn khái niệm cơ bản để đọc dòng tiền và vị thế. Mỗi bài một trang.").kicker("Kiến thức nền").no_data(),
-        lesson("/hoc/footprint/", 0, &[("Delta & CVD", "/hoc/delta-cvd/", "Bài tiếp theo"),
-                                       ("Footprint trên Wyckdelta Chart", "/wyckdelta-chart/", "Xem ảnh thật")]),
-        lesson("/hoc/delta-cvd/", 1, &[("Volume Profile", "/hoc/volume-profile/", "Bài tiếp theo"),
-                                       ("Footprint", "/hoc/footprint/", "Bài trước")]),
-        lesson("/hoc/volume-profile/", 2, &[("Báo cáo COT", "/hoc/cot/", "Bài tiếp theo"),
-                                            ("Delta & CVD", "/hoc/delta-cvd/", "Bài trước")]),
-        lesson("/hoc/cot/", 3, &[("Quỹ lớn (COT)", "/vi-the/cot/", "Số liệu tuần này"),
-                                 ("Ai đang đông người", "/vi-the/dong-nguoi/", "COT Index 6 mã")]),
+        hoc::hub(),
         // ---- Wyckdelta Chart
         p("/wyckdelta-chart/", "wyckdelta-chart", "Wyckdelta Chart · Order flow + GEX trên một biểu đồ",
             "Xem ai đang giữ giá, ngay trên chart",
@@ -703,7 +658,11 @@ fn pages() -> Vec<Page> {
             read("features.html"))
             .intro("wyckdelta.com là trang giới thiệu; biểu đồ chạy trong Wyckdelta Chart (bản Free và bản Thành viên VIP). Mọi ảnh dưới đây chụp với dữ liệu Vàng thật, phiên Mỹ ngày 11/11.")
             .kicker("Tính năng").no_data(),
-    ]
+    ];
+    // lesson pages right after the /hoc/ hub (page and sitemap order)
+    let at = v.iter().position(|p| p.path == "/hoc/").unwrap() + 1;
+    v.splice(at..at, lesson_pages);
+    v
 }
 
 // ------------------------------------------------------------------ page shell
@@ -798,6 +757,7 @@ fn page(p: &Page, v: &Ver) -> String {
 <meta property="og:site_name" content="Wyckdelta">
 <meta property="og:title" content="{title_tag}">
 <meta property="og:description" content="{desc}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:image" content="{BASE}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

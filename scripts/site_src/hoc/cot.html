@@ -1,0 +1,44 @@
+<lesson slug="cot" group="cot" level="1" minutes="7">
+<title>Báo cáo COT: đọc vị thế các nhóm tổ chức theo tuần</title>
+<lead>Hiểu cách đọc báo cáo Commitments of Traders (COT) của CFTC để biết dòng tiền lớn đang nghiêng về phía nào và đã quá đông hay chưa.</lead>
+<part name="ly-thuyet">
+  <p><b>COT (Commitments of Traders)</b> là báo cáo định kỳ hàng tuần do Ủy ban Giao dịch Hàng hoá Tương lai Hoa Kỳ (<b>CFTC</b>) công bố. Báo cáo tổng hợp tổng vị thế mua (Long), vị thế bán (Short) và khối lượng hợp đồng mở (<b>Open Interest</b>) của các nhóm nhà giao dịch lớn trên thị trường hợp đồng tương lai và quyền chọn tại Mỹ.</p>
+  <h3>Lịch chốt số liệu và độ trễ</h3>
+  <p>Dữ liệu COT ghi nhận ảnh chụp vị thế vào cuối ngày <b>thứ Ba</b> hàng tuần và được CFTC công bố vào chiều <b>thứ Sáu</b> (giờ Mỹ). Như vậy, dữ liệu luôn có độ trễ 3 ngày làm việc — đây là công cụ đo <i>bối cảnh trung hạn theo tuần</i>, không phải tín hiệu giao dịch tức thời trong ngày.</p>
+  <h3>Các nhóm tham gia chính trong báo cáo</h3>
+  <p>CFTC phát hành ba dạng báo cáo chính: <b>Legacy</b> (truyền thống), <b>Disaggregated</b> (tách chi tiết cho hàng hoá vật chất như vàng, dầu, nông sản) và <b>TFF — Traders in Financial Futures</b> (cho hợp đồng tài chính như chỉ số, tiền tệ, trái phiếu). Về bản chất, người đọc thường đối chiếu hai cực đối lập chính:</p>
+  <table>
+    <tr>
+      <th>Nhóm trong báo cáo Legacy</th>
+      <th>Tương ứng ở Disaggregated / TFF</th>
+      <th>Hành vi đặc trưng</th>
+    </tr>
+    <tr>
+      <td><b>Non-Commercial (Đầu cơ lớn)</b></td>
+      <td>Managed Money (quỹ hàng hoá) / Leveraged Funds &amp; Asset Manager</td>
+      <td>Thường <b>đi theo xu hướng (trend-following)</b>: tăng mua ròng khi xu hướng tăng phát triển và bán ròng khi xu hướng giảm.</td>
+    </tr>
+    <tr>
+      <td><b>Commercial (Thương mại / Phòng hộ)</b></td>
+      <td>Producer / Merchant / Processor / User</td>
+      <td>Các doanh nghiệp sản xuất, khai thác hoặc sử dụng hàng hoá thật để phòng hộ giá; thường <b>đi ngược xu hướng giá</b> (bán phòng hộ khi giá cao, mua phòng hộ khi giá thấp).</td>
+    </tr>
+    <tr>
+      <td><b>Non-Reportable (Nhỏ lẻ)</b></td>
+      <td>Vị thế dưới ngưỡng báo cáo của CFTC</td>
+      <td>Quy mô từng tài khoản nhỏ hơn mức báo cáo bắt buộc; thường chiếm tỷ trọng nhỏ hơn hai nhóm trên.</td>
+    </tr>
+  </table>
+  <h3>Vị thế ròng (Net Position) và chỉ số COT Index</h3>
+  <ul>
+    <li><b>Vị thế ròng (Net Position):</b> Bằng tổng hợp đồng Long trừ tổng hợp đồng Short của từng nhóm.</li>
+    <li><b>COT Index:</b> Chuẩn hoá vị thế ròng hiện tại về thang 0–100 so với mức cao nhất và thấp nhất trong một chu kỳ nhìn lại (ví dụ 26 tuần, 52 tuần hoặc 3 năm).</li>
+    <li><b>COT Index gần 100:</b> Nhóm đầu cơ lớn đang mua ròng gần mức cực đại trong kỳ. Xu hướng tăng có thể đang mạnh, nhưng vị thế đã rất đông (crowded long) nên thị trường dễ nhạy cảm nếu xuất hiện tin xấu hoặc lực chốt lời.</li>
+    <li><b>COT Index gần 0:</b> Ngược lại, vị thế bán ròng của nhóm đầu cơ đã ở vùng cực đoan; nguồn lực bán mới có thể dần thu hẹp.</li>
+  </ul>
+</part>
+<sources>
+  <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm">CFTC — Commitments of Traders (COT) Reports</a></li>
+  <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm">CFTC — Commitments of Traders Explanatory Notes</a></li>
+</sources>
+</lesson>

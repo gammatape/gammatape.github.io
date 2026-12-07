@@ -1,0 +1,45 @@
+<lesson slug="footprint" group="orderflow" level="1" minutes="8">
+<title>Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến</title>
+<lead>Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.</lead>
+<part name="ly-thuyet">
+  <p>Một cây nến thông thường chỉ cho biết bốn con số: mở cửa, cao nhất, thấp nhất và đóng cửa. <b>Biểu đồ Footprint</b> (hay biểu đồ cụm — cluster chart) tách từng cây nến thành các mức giá cụ thể và hiển thị chi tiết khối lượng khớp lệnh tại mỗi mức giá đó.</p>
+  <h3>Cơ chế khớp lệnh Bid và Ask</h3>
+  <p>Trên sổ lệnh trung tâm (central limit order book), mỗi giao dịch hoàn tất luôn gồm hai phía: một bên đặt <b>lệnh giới hạn thụ động (limit order)</b> nằm chờ sẵn, và một bên gửi <b>lệnh thị trường chủ động (aggressor / market order)</b> khớp thẳng vào lệnh đang chờ. Theo chuẩn dữ liệu sàn (như trường <i>AggressorSide</i> trong CME MDP 3.0), khối lượng được phân tách thành hai cột:</p>
+  <ul>
+    <li><b>Cột bên trái (Bid — bán chủ động):</b> Khối lượng do bên bán chủ động đánh thẳng xuống các lệnh mua chờ sẵn ở giá Bid.</li>
+    <li><b>Cột bên phải (Ask — mua chủ động):</b> Khối lượng do bên mua chủ động khớp thẳng lên các lệnh bán chờ sẵn ở giá Ask.</li>
+  </ul>
+  <h3>Các khái niệm trọng yếu trên Footprint</h3>
+  <table>
+    <tr>
+      <th>Khái niệm</th>
+      <th>Cách tính / nhận diện</th>
+      <th>Ý nghĩa thực tế</th>
+    </tr>
+    <tr>
+      <td><b>Mất cân bằng (Imbalance)</b></td>
+      <td>So sánh <b>chéo</b> giữa Ask ở mức giá trên và Bid ở mức giá ngay dưới (vì hai mức đó giao dịch cùng một thời điểm trên chênh lệch giá Bid–Ask). Thường đánh dấu khi tỷ lệ đạt ngưỡng lớn như 3:1 trở lên.</td>
+      <td>Cho thấy một phe đang đẩy lệnh chủ động áp đảo phe đối lập tại mức giá đó.</td>
+    </tr>
+    <tr>
+      <td><b>Imbalance xếp chồng (Stacked Imbalance)</b></td>
+      <td>Nhiều mức mất cân bằng cùng chiều (thường từ 3 mức giá liền kề trở lên) xuất hiện liên tiếp trong một cây nến.</td>
+      <td>Thể hiện lực đẩy chủ động mạnh; vùng này thường được theo dõi như vùng hỗ trợ hoặc kháng cự ngắn hạn khi giá quay lại.</td>
+    </tr>
+    <tr>
+      <td><b>POC của nến (Bar POC)</b></td>
+      <td>Mức giá có tổng khối lượng khớp lớn nhất bên trong một cây nến.</td>
+      <td>Cho biết trọng tâm giao dịch của nến nằm ở đâu (gần đáy, giữa hay gần đỉnh).</td>
+    </tr>
+    <tr>
+      <td><b>Đấu giá chưa hoàn tất (Unfinished Auction)</b></td>
+      <td>Tại cực đỉnh nến vẫn còn khối lượng Bid khác 0, hoặc tại cực đáy vẫn còn khối lượng Ask khác 0 (thay vì về 0 như đấu giá kết thúc sạch).</td>
+      <td>Gợi ý vẫn còn lực giao dịch hai chiều ở cực trị; giá có thể quay lại kiểm tra mức đó.</td>
+    </tr>
+  </table>
+  <p>Ngoài ra, khi khối lượng bán chủ động ở đáy nến rất lớn nhưng giá không giảm thêm mà rút chân lên, đó là dấu hiệu ban đầu của <b>hấp thụ (absorption)</b> — tức có lệnh giới hạn mua lớn đang đỡ bên dưới.</p>
+</part>
+<sources>
+  <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary (AggressorSide)</a></li>
+</sources>
+</lesson>

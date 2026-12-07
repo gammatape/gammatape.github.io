@@ -1,0 +1,54 @@
+<lesson slug="ket-hop" group="tonghop" level="3" minutes="10">
+<title>Kết hợp 4 phương pháp: từ bối cảnh Wyckoff đến xác nhận Order Flow</title>
+<lead>Xây dựng trình tự đọc thị trường nhất quán bằng cách ghép Wyckoff, Volume / Market Profile, Order Flow và chế độ biến động GEX.</lead>
+<part name="ly-thuyet">
+  <p>Mỗi phương pháp phân tích chỉ trả lời tốt <b>một câu hỏi cụ thể</b> của thị trường. Dùng riêng lẻ một công cụ dễ dẫn đến góc nhìn phiến diện: chỉ xem Footprint dễ bị cuốn vào nhiễu khung nhỏ; chỉ xem Wyckoff hay Profile đôi khi thiếu bằng chứng kịp thời tại biên; chỉ xem GEX lại không thấy cấu trúc cung – cầu của hành động giá.</p>
+  <p>Khi ghép bốn lớp phân tích theo thứ tự từ rộng đến hẹp (top-down), mỗi lớp sẽ bổ trợ và lọc nhiễu cho lớp kế tiếp:</p>
+  <table>
+    <tr>
+      <th>Thứ tự</th>
+      <th>Phương pháp</th>
+      <th>Câu hỏi cốt lõi trả lời</th>
+      <th>Khung quan sát chính</th>
+    </tr>
+    <tr>
+      <td><b>1. Bối cảnh</b></td>
+      <td>Wyckoff (kèm COT theo tuần nếu cần)</td>
+      <td>Thị trường đang có xu hướng (Markup / Markdown) hay đang xây nền (Tích luỹ / Phân phối)? Đang ở pha nào?</td>
+      <td>Tuần, Ngày, H4, H1</td>
+    </tr>
+    <tr>
+      <td><b>2. Vị trí</b></td>
+      <td>Volume Profile &amp; Market Profile (TPO)</td>
+      <td>Vùng giá trị nằm ở đâu (POC, VAH, VAL)? Vùng nào dễ chững lại (HVN), vùng nào dễ đi nhanh (LVN, single print)?</td>
+      <td>Phiên, Đa phiên, H1, M30</td>
+    </tr>
+    <tr>
+      <td><b>3. Chế độ biến động</b></td>
+      <td>Gamma Exposure (GEX)</td>
+      <td>Môi trường phiên đang có xu hướng nén biên độ (gamma dương) hay dễ mở rộng mạnh (gamma âm)? Trần / sàn quyền chọn nằm quanh đâu?</td>
+      <td>Trước phiên và trong phiên</td>
+    </tr>
+    <tr>
+      <td><b>4. Xác nhận vi mô</b></td>
+      <td>Order Flow (Footprint, Delta / CVD, Hấp thụ)</td>
+      <td>Khi giá chạm đúng vùng đã đánh dấu, dòng lệnh thật đang chấp nhận hay từ chối? Có hấp thụ hay kiệt sức không?</td>
+      <td>M5, M1 hoặc khung tick</td>
+    </tr>
+  </table>
+  <h3>Nguyên tắc đồng thuận giữa các lớp</h3>
+  <p>Không phải lúc nào cả bốn lớp cũng cho tín hiệu trùng khớp tuyệt đối. Nguyên tắc thực hành là ưu tiên <b>sự đồng thuận về mặt ý nghĩa</b> thay vì đếm số lượng chỉ báo:</p>
+  <ul>
+    <li><b>Bối cảnh + Vị trí xác định "nơi đáng chú ý":</b> Ví dụ, biên dưới vùng tích luỹ Wyckoff (Pha C) trùng với vùng VAL phiên trước hoặc vùng Put Wall.</li>
+    <li><b>Chế độ GEX điều chỉnh kỳ vọng biên độ:</b> Trong chế độ gamma dương, kỳ vọng thường thiên về dao động kiểm tra biên và quay về vùng giá trị; trong chế độ gamma âm, cần thận trọng hơn trước các nhịp mở rộng biên độ mạnh.</li>
+    <li><b>Order Flow xác nhận "thời điểm và phản ứng thật":</b> Thay vì đoán trước tại vùng giá, chờ xem có xuất hiện dấu hiệu hấp thụ, phân kỳ CVD hay mất cân bằng đẩy ngược lại hay không.</li>
+  </ul>
+</part>
+<sources>
+  <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — The Wyckoff Method</a></li>
+  <li><a href="https://jimdaltontrading.com/market-profile/">Jim Dalton Trading — Market Profile Primer</a></li>
+  <li><a href="https://squeezemetrics.com/download/white_paper.pdf">SqueezeMetrics — White Paper: Gamma Exposure (2017)</a></li>
+  <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary</a></li>
+  <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm">CFTC — Commitments of Traders Explanatory Notes</a></li>
+</sources>
+</lesson>

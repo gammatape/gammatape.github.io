@@ -1,0 +1,45 @@
+<lesson slug="delta-cvd" group="orderflow" level="2" minutes="8">
+<title>Delta &amp; CVD: đo lực chủ động và đọc phân kỳ với giá</title>
+<lead>Hiểu chênh lệch khối lượng mua – bán chủ động (Delta), đường cộng dồn CVD và cách nhận diện phân kỳ cũng như hấp thụ.</lead>
+<part name="ly-thuyet">
+  <p>Trong phân tích dòng lệnh (order flow), tổng khối lượng chỉ cho biết mức độ sôi động, chứ chưa cho biết phe nào đang chủ động tấn công. <b>Delta</b> và <b>CVD</b> được dùng để đo sự chênh lệch giữa lực mua chủ động và lực bán chủ động.</p>
+  <h3>Định nghĩa Delta và CVD</h3>
+  <ul>
+    <li><b>Delta của nến (Bar Delta):</b> Bằng khối lượng mua chủ động (khớp ở giá Ask) trừ đi khối lượng bán chủ động (khớp ở giá Bid) trong cùng một cây nến. Delta dương nghĩa là bên mua chủ động chiếm ưu thế trong cây nến đó; Delta âm nghĩa là bên bán chủ động chiếm ưu thế.</li>
+    <li><b>Max Delta / Min Delta:</b> Giá trị Delta cao nhất và thấp nhất từng đạt được <i>bên trong</i> thời gian hình thành cây nến, giúp nhận biết lực đảo chiều trong lòng nến (delta flip).</li>
+    <li><b>CVD (Cumulative Volume Delta — Tổng Delta cộng dồn):</b> Là chuỗi cộng dồn liên tục của Bar Delta theo thời gian (thường đặt lại về 0 vào đầu mỗi phiên giao dịch). CVD được vẽ thành đường hoặc nến ngay dưới biểu đồ giá để so sánh trực tiếp nhịp điệu giữa lực chủ động và hướng đi của giá.</li>
+  </ul>
+  <h3>Bốn kịch bản tương tác giữa Giá và CVD</h3>
+  <table>
+    <tr>
+      <th>Giá</th>
+      <th>CVD</th>
+      <th>Ý nghĩa thường gặp</th>
+    </tr>
+    <tr>
+      <td>Tăng tạo đỉnh mới</td>
+      <td>Tăng tạo đỉnh mới</td>
+      <td><b>Đồng thuận tăng:</b> Lực mua chủ động đang hỗ trợ xu hướng tăng.</td>
+    </tr>
+    <tr>
+      <td>Tăng tạo đỉnh mới</td>
+      <td>Không tạo đỉnh mới (phân kỳ giảm)</td>
+      <td><b>Suy yếu lực mua chủ động:</b> Đà tăng ít còn lực đẩy mới hoặc bắt đầu gặp áp lực bán chủ động xen kẽ, dễ có nhịp điều chỉnh.</td>
+    </tr>
+    <tr>
+      <td>Giảm tạo đáy mới</td>
+      <td>Không tạo đáy mới hoặc tăng (phân kỳ tăng)</td>
+      <td><b>Hai khả năng:</b> Lực bán chủ động đã cạn dần, <i>hoặc</i> bên mua chủ động vẫn vào mạnh nhưng đang bị lệnh giới hạn bán lớn chặn trên đầu. Cần xem giá có vượt lại được vùng cản hay không.</td>
+    </tr>
+    <tr>
+      <td>Đi ngang / gần như không chạy</td>
+      <td>Delta dương hoặc âm rất lớn</td>
+      <td><b>Dấu hiệu hấp thụ (absorption):</b> Lực chủ động một chiều rất mạnh nhưng bị tường lệnh giới hạn đối ứng chặn đứng.</td>
+    </tr>
+  </table>
+</part>
+<sources>
+  <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary (AggressorSide)</a></li>
+  <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Law of Effort vs. Result</a></li>
+</sources>
+</lesson>
