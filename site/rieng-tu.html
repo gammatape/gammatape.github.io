@@ -94,7 +94,7 @@
   <li><b>Trong trình duyệt của bạn</b> (localStorage, không gửi về chúng tôi): giao diện sáng / tối, ngôn ngữ, mục bạn đang xem.</li>
   <li><b>Đếm lượt xem:</b> Cloudflare Web Analytics, loại không dùng cookie và không theo dấu từng người; chúng tôi chỉ xem được con số tổng (lượt xem, trang, quốc gia, loại thiết bị).</li>
   <li><b>Lưu trữ trang:</b> trang đặt trên GitHub Pages; như mọi máy chủ web, GitHub nhận địa chỉ IP của bạn để gửi trang (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">chính sách của GitHub</a>).</li>
-  <li><b>Nội dung bên thứ ba do trình duyệt của bạn tự tải:</b> phông chữ Google Fonts, các widget giá và lịch tin của TradingView, giá vàng từ gold-api.com. Các bên này nhận IP và thông tin trình duyệt theo chính sách riêng của họ; widget TradingView có thể đặt cookie của TradingView.</li>
+  <li><b>Nội dung bên thứ ba do trình duyệt của bạn tự tải:</b> phông chữ Google Fonts, các widget giá và lịch tin của TradingView, giá vàng từ gold-api.com, giá vàng SJC từ sjc.com.vn, tỷ giá từ vietcombank.com.vn. Các bên này nhận IP và thông tin trình duyệt theo chính sách riêng của họ; widget TradingView có thể đặt cookie của TradingView.</li>
   <li><b>Wyckdelta Bridge</b> (chương trình Windows để đưa giá MT5 / Exness lên bản Free): key sàn của bạn chỉ lưu trên máy bạn, mã hoá bằng Windows (DPAPI), không bao giờ gửi về Wyckdelta. Giá đi thẳng từ sàn về máy bạn.</li>
 </ul>
 
@@ -108,7 +108,7 @@
   <li><b>Phiên đăng nhập:</b> cookie phiên (chỉ HTTPS, HttpOnly), máy chủ chỉ giữ mã băm của nó cùng lúc tạo và lần dùng gần nhất; hết hạn sau 30 ngày không dùng; tối đa 3 thiết bị cùng lúc.</li>
   <li><b>Thứ bạn tự dựng:</b> bố cục, chỉ báo, hình vẽ, danh sách mã (để mở lại trên thiết bị khác); cảnh báo giá và lịch sử kích hoạt; nếu bật thông báo đẩy: địa chỉ nhận thông báo trình duyệt cấp cho thiết bị đó và tên trình duyệt.</li>
   <li><b>Chống sao chép trái phép:</b> nội dung chart có mã nhận dạng gắn với tài khoản để bảo vệ bản quyền; chỉ dùng khi có sao chép trái phép.</li>
-  <li><b>Nhật ký truy cập:</b> mỗi lần mở trang, lần bị từ chối hay lỗi: thời điểm, tài khoản, IP, trình duyệt, đường dẫn, kết quả; cùng ghi chú khi một tài khoản tải dữ liệu bất thường. Dùng để bảo vệ dịch vụ và dữ liệu, chỉ chủ Wyckdelta đọc. <b>Tự xoá sau 90 ngày.</b></li>
+  <li><b>Nhật ký truy cập:</b> mỗi lần mở trang, lần bị từ chối hay lỗi, và số lần chart gọi dữ liệu gộp theo từng phút: thời điểm, tài khoản, IP, trình duyệt, đường dẫn, kết quả; cùng ghi chú khi một tài khoản tải dữ liệu bất thường. Dùng để bảo vệ dịch vụ và dữ liệu, chỉ chủ Wyckdelta đọc. Nhật ký vận hành của máy chủ cũng có thể ghi tài khoản, IP khi có lỗi. <b>Cả hai tự xoá sau 90 ngày.</b></li>
   <li><b>Ai đang online:</b> chỉ giữ trong bộ nhớ máy chủ (mất khi máy chủ khởi động lại). <b>Không đếm, không lưu số phút bạn dùng.</b></li>
   <li><b>Không có:</b> không quảng cáo, không công cụ theo dõi của bên thứ ba trong chart; không thu tiền hay thông tin thanh toán trên web; lệnh giao dịch (nếu bạn dùng bảng Trading của app Windows) đi từ MT5 trên máy bạn, máy chủ không nhận thông tin tài khoản giao dịch.</li>
   <li><b>Bên trung gian:</b> Cloudflare (Tunnel, Access: chuyển kết nối, gửi mã đăng nhập; <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">chính sách</a>); dịch vụ thông báo đẩy của Apple / Google / Mozilla khi bạn bật thông báo.</li>
@@ -116,7 +116,7 @@
 </ul>
 
 <h2>4. Quyền của bạn</h2>
-<p>Theo Luật Bảo vệ dữ liệu cá nhân, bạn có quyền: được biết dữ liệu của mình được xử lý ra sao (trang này); đồng ý, không đồng ý hoặc rút lại sự đồng ý; xem, chỉnh sửa; yêu cầu cung cấp, xoá, hạn chế xử lý hoặc phản đối việc xử lý; khiếu nại, tố cáo, khởi kiện theo pháp luật. Bản Free tự xoá được tài khoản trong chart. Thành viên VIP gửi yêu cầu (xem, sửa, xoá) qua Telegram từ chính email của tài khoản; chúng tôi xác minh rồi trả lời trong thời hạn luật định.</p>
+<p>Theo Luật Bảo vệ dữ liệu cá nhân, bạn có quyền: được biết dữ liệu của mình được xử lý ra sao (trang này); đồng ý, không đồng ý hoặc rút lại sự đồng ý; xem, chỉnh sửa; yêu cầu cung cấp, xoá, hạn chế xử lý hoặc phản đối việc xử lý; khiếu nại, tố cáo, khởi kiện, yêu cầu bồi thường thiệt hại theo pháp luật. Luật cũng nêu nghĩa vụ của bạn: tự bảo vệ dữ liệu cá nhân của mình, tôn trọng dữ liệu cá nhân của người khác, cung cấp đúng dữ liệu của mình khi đồng ý. Bản Free tự xoá được tài khoản trong chart. Thành viên VIP gửi yêu cầu (xem, sửa, xoá) qua Telegram, ghi email của tài khoản; chúng tôi xác nhận lại qua chính email đó rồi trả lời trong thời hạn luật định.</p>
 
 <h2>5. Liên hệ</h2>
 <p>Kênh Telegram Wyckdelta Chart: <a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">t.me/wyckdeltachart</a> (nhắn @orcblade).</p>
@@ -136,7 +136,7 @@
   <li><b>In your browser</b> (localStorage, never sent to us): light / dark theme, language, the section you were viewing.</li>
   <li><b>Visit counts:</b> Cloudflare Web Analytics, the cookieless kind that does not track individuals; we only see totals (views, pages, country, device type).</li>
   <li><b>Hosting:</b> the site is on GitHub Pages; like any web server, GitHub receives your IP address to deliver the pages (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's policy</a>).</li>
-  <li><b>Third-party content your browser loads itself:</b> Google Fonts, TradingView price and calendar widgets, gold prices from gold-api.com. They receive your IP and browser details under their own policies; the TradingView widgets may set TradingView cookies.</li>
+  <li><b>Third-party content your browser loads itself:</b> Google Fonts, TradingView price and calendar widgets, gold prices from gold-api.com, SJC gold prices from sjc.com.vn, exchange rates from vietcombank.com.vn. They receive your IP and browser details under their own policies; the TradingView widgets may set TradingView cookies.</li>
   <li><b>Wyckdelta Bridge</b> (the Windows program that brings MT5 / Exness prices to the Free chart): your broker keys stay on your PC only, encrypted by Windows (DPAPI), and are never sent to Wyckdelta. Prices go straight from the broker to your PC.</li>
 </ul>
 
@@ -150,7 +150,7 @@
   <li><b>Sessions:</b> a session cookie (HTTPS only, HttpOnly); the server keeps only its hash with when it was made and last used; it expires after 30 days unused; at most 3 devices at once.</li>
   <li><b>What you set up:</b> layouts, indicators, drawings, watchlist (to open them on your other devices); price alerts and their history; if you turn on push notifications: the delivery address your browser issues for that device and the browser's name.</li>
   <li><b>Copy protection:</b> chart content carries an identifier linked to your account to protect copyright; it is used only in case of unauthorised copying.</li>
-  <li><b>Access log:</b> each page load, refusal or error: time, account, IP, browser, path, result; plus a note when an account downloads unusually much data. Used to protect the service and its data, read only by the Wyckdelta owner. <b>Deleted automatically after 90 days.</b></li>
+  <li><b>Access log:</b> each page load, refusal or error, and the chart's data requests grouped per minute: time, account, IP, browser, path, result; plus a note when an account downloads unusually much data. Used to protect the service and its data, read only by the Wyckdelta owner. The server's operation log may also record an account and IP when something goes wrong. <b>Both are deleted automatically after 90 days.</b></li>
   <li><b>Who is online:</b> kept only in the server's memory (gone when it restarts). <b>Your minutes of use are not counted or stored.</b></li>
   <li><b>We do not:</b> show ads or run third-party trackers in the chart; take money or payment details on the web; receive your trading account: orders (if you use the Trading panel of the Windows app) go from MT5 on your own PC.</li>
   <li><b>Intermediaries:</b> Cloudflare (Tunnel, Access: carries the connection, sends the sign-in code; <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">policy</a>); Apple / Google / Mozilla push services when you turn notifications on.</li>
@@ -158,7 +158,7 @@
 </ul>
 
 <h2>4. Your rights</h2>
-<p>Under the Personal Data Protection Law you have the right to: know how your data is processed (this page); consent, refuse or withdraw consent; view and correct it; ask for a copy, deletion, restriction of processing, or object to processing; complain, report or go to court under the law. Free accounts can delete themselves in the chart. VIP members send requests (view, correct, delete) through Telegram from the account's own email; we verify and answer within the legal time limit.</p>
+<p>Under the Personal Data Protection Law you have the right to: know how your data is processed (this page); consent, refuse or withdraw consent; view and correct it; ask for a copy, deletion, restriction of processing, or object to processing; complain, report, go to court or claim damages under the law. The law also sets your duties: protect your own personal data, respect other people's, and give correct data about yourself when you consent. Free accounts can delete themselves in the chart. VIP members send requests (view, correct, delete) through Telegram with the account's email; we confirm through that email and answer within the legal time limit.</p>
 
 <h2>5. Contact</h2>
 <p>Wyckdelta Chart Telegram channel: <a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">t.me/wyckdeltachart</a> (message @orcblade).</p>
