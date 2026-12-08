@@ -1411,5 +1411,7 @@
  "{0}Trung cấp{/0}{1}2 phút đọc{/1}{2}Order flow{/2}": "{0}Intermediate{/0}{1}2 min read{/1}{2}Order flow{/2}",
  "{0}Trung cấp{/0}{1}3 phút đọc{/1}{2}GEX (gamma exposure){/2}": "{0}Intermediate{/0}{1}3 min read{/1}{2}GEX (Gamma Exposure){/2}",
  "{0}Trung cấp{/0}{1}3 phút đọc{/1}{2}Volume Profile và Market Profile{/2}": "{0}Intermediate{/0}{1}3 min read{/1}{2}Volume Profile and Market Profile{/2}",
- "{0}Trung cấp{/0}{1}4 phút đọc{/1}{2}Wyckoff{/2}": "{0}Intermediate{/0}{1}4 min read{/1}{2}Wyckoff{/2}"
+ "{0}Trung cấp{/0}{1}4 phút đọc{/1}{2}Wyckoff{/2}": "{0}Intermediate{/0}{1}4 min read{/1}{2}Wyckoff{/2}",
+ "Tin ngân hàng trung ương": "Central bank news",
+ "Nguồn: Federal Reserve Board, European Central Bank. Thông tin ECB có miễn phí tại ecb.europa.eu": "Source: Federal Reserve Board, European Central Bank. ECB information is available free of charge at ecb.europa.eu"
 }

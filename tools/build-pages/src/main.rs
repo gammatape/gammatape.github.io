@@ -551,7 +551,7 @@ fn pages() -> Vec<Page> {
         "Wyckdelta · Order flow + GEX, nhịp thị trường mỗi ngày",
         "Nhịp thị trường hôm nay",
         "Wyckdelta Chart: footprint, heatmap sổ lệnh, iceberg và các mức GEX trên một biểu đồ cho Vàng, ES, NQ, crypto. Kèm nhịp thị trường miễn phí: COT, tồn kho dầu, vĩ mô, lịch kinh tế, tin tức.",
-        grid(&[card("cot"), full("vn-gold"), card("calendar"), card("macro"), card("crypto"), card("crowd")]) + &directory(),
+        grid(&[card("cot"), full("vn-gold"), card("calendar"), card("macro"), full("cbnews"), card("crypto"), card("crowd")]) + &directory(),
     )
     .intro("Vàng, ES, NQ, dầu, BTC, ETH: quỹ lớn, vĩ mô, lịch tin. Tự cập nhật mỗi 30 phút. Chọn bộ lọc bên dưới hoặc mở từng chuyên mục trên thanh menu.")
     .kicker("Miễn phí cho tất cả")
@@ -619,7 +619,7 @@ fn pages() -> Vec<Page> {
         // ---- Vĩ mô
         p("/vi-mo/", "vi-mo", "Vĩ mô Mỹ hôm nay", "Vĩ mô Mỹ",
             "Lịch tin tuần theo giờ VN, đường cong lợi suất, lợi suất thực, EFFR và tồn kho dầu.",
-            grid(&[card("calendar"), card("macro"), card("loi-suat"), card("eia")]))
+            grid(&[card("calendar"), card("macro"), full("cbnews"), card("loi-suat"), card("eia")]))
             .intro("Lịch tin tuần theo giờ VN, đường cong lợi suất, lợi suất thực, EFFR và tồn kho dầu.").kicker("Vĩ mô").fold(),
         p("/vi-mo/lich-tin/", "vi-mo", "Lịch tin kinh tế tuần này (giờ VN)", "Lịch tin kinh tế tuần này",
             "Lịch tin USD trong tuần theo giờ Việt Nam: NFP, CPI, Fed, theo lịch công bố chính thức; dự báo và số trước của mọi đồng tiền ở bảng bên dưới.",

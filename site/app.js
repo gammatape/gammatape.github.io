@@ -767,6 +767,70 @@ function renderTopstrip(g) {
 function renderRail() { renderSessions(); renderRailNext(); renderFomc(); renderRailVn(); renderRailNews(); }
 setInterval(() => { renderSessions(); if (cal) renderRailNext(); }, 30e3);
 
+// ---------- Central bank news (Fed + ECB, live from fchart.wyckdelta.com/api/cbnews) ----------
+const CB_API = "https://fchart.wyckdelta.com/api/cbnews";
+const CB_HOSTS = new Set(["www.federalreserve.gov", "www.ecb.europa.eu"]);
+const CB_SRC = { fed: "Fed", ecb: "ECB" };
+let cbNews = null;
+function safeCbUrl(u) {
+  try {
+    const x = new URL(u);
+    if ((x.protocol === "https:" || x.protocol === "http:") && CB_HOSTS.has(x.hostname.toLowerCase())) return x.href;
+  } catch {}
+  return null;
+}
+function renderCbNews() {
+  const box = $("cbnews-list"), badge = $("cbnews-badge");
+  if (!box) return;
+  const raw = Array.isArray(cbNews?.items) ? cbNews.items : [];
+  const items = raw
+    .map(it => {
+      const src = typeof it?.src === "string" ? it.src.toLowerCase() : "";
+      const href = typeof it?.link === "string" ? safeCbUrl(it.link) : null;
+      const title = typeof it?.title === "string" ? it.title.trim() : "";
+      const ts = Number(it?.ts);
+      return CB_SRC[src] && href && title && Number.isFinite(ts) ? { src, label: CB_SRC[src], href, title, ts } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, 10);
+  if (!items.length) {
+    if (badge) {
+      badge.textContent = I18N.t("Chưa tải được tin", "News unavailable");
+      badge.className = "badge";
+    }
+    box.replaceChildren(el("div", { className: "empty", textContent: I18N.t("Chưa tải được tin", "News unavailable") }));
+    return;
+  }
+  if (badge) {
+    const upd = Number(cbNews?.updated);
+    badge.textContent = Number.isFinite(upd) && upd > 0
+      ? `${I18N.t("Cập nhật ", "Updated ")}${vnTime(new Date(upd))} ${vnDate(new Date(upd), { day: "2-digit", month: "2-digit" })} (GMT+7)`
+      : `${items.length} ${I18N.t("tin mới nhất", "latest releases")}`;
+    badge.className = "badge ok";
+  }
+  box.replaceChildren(...items.map(it => {
+    const d = new Date(it.ts);
+    const dt = `${vnDate(d, { day: "2-digit", month: "2-digit" })} ${vnTime(d)}`;
+    return el("article", { className: "cb-item" },
+      el("div", { className: "cb-meta" },
+        el("span", { className: "cb-tag " + it.src, textContent: it.label, translate: false }),
+        el("time", { className: "cb-tm num", dateTime: d.toISOString(), textContent: dt, title: d.toLocaleString(LOC, { timeZone: VN }) + " (GMT+7)" })),
+      el("a", { className: "cb-t", href: it.href, target: "_blank", rel: "noopener noreferrer", textContent: it.title, translate: false }));
+  }));
+}
+async function loadCbNews() {
+  if (!$("cbnews-list")) return;
+  try {
+    const r = await fetch(CB_API, { credentials: "omit" });
+    if (!r.ok) throw new Error(String(r.status));
+    cbNews = await r.json();
+  } catch {
+    /* keep previous data if any; otherwise renderCbNews shows unavailable */
+  }
+  try { renderCbNews(); } catch (e) { console.error("renderCbNews", e); }
+}
+
 // ---------- Data loading ----------
 function renderSources() {
   const rows = [];
@@ -784,6 +848,7 @@ async function getJson(name) {
 }
 async function refresh() {
   renderSessions();   // the clock needs no data
+  loadCbNews();       // independent live fetch; errors never block local data cards
   const [n, c, m] = await Promise.allSettled([getJson("news.json"), getJson("calendar.json"), getJson("market.json")]);
   if (n.status === "fulfilled") news = n.value; else if ($("news-badge")) $("news-badge").textContent = "Lỗi tải tin";
   if (c.status === "fulfilled") cal = c.value;
@@ -940,7 +1005,7 @@ for (const a of document.querySelectorAll(".fly a, .tn-dd a")) if (a.getAttribut
 {
   const htabs = $("home-tabs");
   if (htabs) {
-    const GROUPS = { all: null, gold: ["cot", "vn-gold"], macro: ["calendar", "macro"], crypto: ["crypto", "crowd"] };
+    const GROUPS = { all: null, gold: ["cot", "vn-gold"], macro: ["calendar", "macro", "cbnews"], crypto: ["crypto", "crowd"] };
     const btns = [...htabs.querySelectorAll("button")];
     btns.forEach(btn => btn.addEventListener("click", () => {
       btns.forEach(b => b.setAttribute("aria-selected", String(b === btn)));
