@@ -701,6 +701,7 @@ struct Ver {
     css: String,
     js: String,
     i18n: String,
+    assist: String,
 }
 
 fn page(p: &Page, v: &Ver) -> String {
@@ -737,7 +738,7 @@ fn page(p: &Page, v: &Ver) -> String {
     let kicker = if p.kicker.is_empty() || !crumb.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
     let h = if p.hero { "h2" } else { "h1" };
     let desc = &p.desc;
-    let (v_css, v_js, v_i18n) = (&v.css, &v.js, &v.i18n);
+    let (v_css, v_js, v_i18n, v_assist) = (&v.css, &v.js, &v.i18n, &v.assist);
     let menu = svg("menu");
     let search = svg("search");
     let topnav = topnav(cat);
@@ -764,6 +765,7 @@ fn page(p: &Page, v: &Ver) -> String {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="/i18n.js?v={v_i18n}"></script>
+<script src="/assist.js?v={v_assist}" defer></script>
 <script>try {{ if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/img/favicon-16.svg" type="image/svg+xml">
@@ -912,7 +914,7 @@ fn out_path(path: &str) -> PathBuf {
 
 /// (file, content) in build order: every page, then sitemap.xml and robots.txt.
 fn build() -> Vec<(PathBuf, String)> {
-    let v = Ver { css: ver(&["app.css"]), js: ver(&["app.js", "charts.js"]), i18n: ver(&["i18n.js"]) };
+    let v = Ver { css: ver(&["app.css"]), js: ver(&["app.js", "charts.js"]), i18n: ver(&["i18n.js"]), assist: ver(&["assist.js"]) };
     let pg = pages();
     let mut out: Vec<(PathBuf, String)> = pg.iter().map(|p| (out_path(&p.path), page(p, &v))).collect();
     // robots.txt and sitemap.xml for the section pages
