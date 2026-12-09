@@ -327,3 +327,38 @@ const first = () => { walk(document.documentElement); if (VI_RE.test(document.ti
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', first); else first();
 }
 })();
+
+// SITE_VISITS (2026-12-09): Cloudflare Web Analytics (below every page) counts visits, pages and referrers but not
+// who comes back, how long a visit lasts, clicks to Telegram, nor the owner's own checks. This beacon sends those to
+// the free chart server (POST https://fchart.wyckdelta.com/s/hit, counted cookie-less like the chart: daily salt,
+// nothing kept per person; Privacy page section 1). localStorage keeps only the first-visit date ("wd-first") and the
+// owner flag ("wd-owner", set once with ?owner=1 on the owner's devices, ?owner=0 clears). Only on wyckdelta.com.
+(() => {
+  'use strict';
+  if (!/^(www\.)?wyckdelta\.com$/.test(location.hostname) || !navigator.sendBeacon) return;
+  const URL_HIT = 'https://fchart.wyckdelta.com/s/hit';
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
+  const q = new URLSearchParams(location.search).get('owner');
+  if (q === '1') ls('wd-owner', '1'); else if (q === '0') ls('wd-owner', null);
+  const owner = ls('wd-owner') === '1' ? 1 : 0;
+  const send = o => { try { navigator.sendBeacon(URL_HIT, new Blob([JSON.stringify(Object.assign({ o: owner }, o))], { type: 'text/plain' })); } catch (e) {} };
+  const today = new Date().toISOString().slice(0, 10);
+  const firstSeen = ls('wd-first');
+  if (!firstSeen) ls('wd-first', today);
+  let ref = '';
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.origin + '/'; } catch (e) {}
+  send({ p: location.pathname, r: ref, ret: firstSeen && firstSeen < today ? 1 : 0 });
+  // time actually looking at the page (tab visible), as on the chart (js/free/engage.js there)
+  const MILESTONES = [[15, 'stay:15s'], [60, 'stay:60s'], [300, 'stay:5m'], [900, 'stay:15m']];
+  let sec = 0, next = 0;
+  const tick = setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    sec += 5;
+    while (next < MILESTONES.length && sec >= MILESTONES[next][0]) send({ ev: MILESTONES[next++][1] });
+    if (next >= MILESTONES.length) clearInterval(tick);
+  }, 5000);
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest && e.target.closest('a[href*="t.me/"]');
+    if (a) send({ ev: /t\.me\/wyckdeltachart/i.test(a.href) ? 'community_vip' : 'community_tg' });
+  }, true);
+})();
