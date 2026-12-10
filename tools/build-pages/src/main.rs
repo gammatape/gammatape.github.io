@@ -827,7 +827,7 @@ fn page(p: &Page, v: &Ver) -> String {
       <div class="sn-case"><span>Chưa cài gì</span><a href="https://fchart.wyckdelta.com/">Mở bản Free</a></div>
       <div class="sn-case"><span>Đã là Thành viên VIP</span><a class="pri" href="/chart.html">Mở Wyckdelta Chart</a></div>
       <div class="sn-case"><span>Chưa là Thành viên VIP</span><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a></div>
-      <div class="sn-case"><span>Tài khoản hết hạn</span><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Inbox Wyckdelta</a></div>
+      <div class="sn-case"><span>Tài khoản hết hạn</span><a href="https://t.me/wyckdelta_vip_bot" target="_blank" rel="noopener">Gia hạn qua bot</a></div>
     </div>
   </div>
 </div>"#

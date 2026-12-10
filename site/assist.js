@@ -14,6 +14,7 @@ const HOST = location.hostname;
 const ON_SITE = /(^|\.)wyckdelta\.com$/.test(HOST) && !/^fchart\./.test(HOST);
 const ENDPOINT = ON_SITE ? 'https://fchart.wyckdelta.com/s/ask' : '/s/ask';
 const TELEGRAM = 'https://t.me/wyckdeltachart';
+const VIP_BOT = 'https://t.me/wyckdelta_vip_bot'; // buy / renew VIP (payment bot)
 const Q_MAX = 500;
 
 function isEn() {
@@ -77,6 +78,12 @@ function el(tag, cls, text) {
   return e;
 }
 
+function vipBotBtn() {
+  const a = el('a', 'wda-tg', I18N.t("Mua / gia hạn VIP qua bot Telegram", "Buy / renew VIP via the Telegram bot"));
+  a.href = VIP_BOT; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  return a;
+}
+
 function telegramBtn() {
   const a = el('a', 'wda-tg', I18N.t("Hỏi trên Telegram Wyckdelta Chart", "Ask on Telegram: Wyckdelta Chart"));
   a.href = TELEGRAM; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -104,7 +111,8 @@ function showAnswer(m, v) {
     }
     m.appendChild(box);
   }
-  if (v && (v.handoff === 'vip' || v.handoff === 'human' || v.off)) m.appendChild(telegramBtn());
+  if (v && v.handoff === 'vip') m.appendChild(vipBotBtn());
+  else if (v && (v.handoff === 'human' || v.off)) m.appendChild(telegramBtn());
   log.scrollTop = log.scrollHeight;
 }
 
