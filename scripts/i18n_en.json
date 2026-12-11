@@ -1203,5 +1203,6 @@
  "Wyckoff: các pha A–E và chuỗi sự kiện tích luỹ, phân phối · Wyckdelta": "Wyckoff: Phases A–E and accumulation / distribution events · Wyckdelta",
  "Xây dựng trình tự đọc thị trường nhất quán bằng cách ghép Wyckoff, Volume / Market Profile, Order Flow và chế độ biến động GEX.": "Build a consistent top-down workflow combining Wyckoff, Volume / Market Profile, Order Flow, and GEX volatility regimes.",
  "Đọc cấu trúc đấu giá theo thời gian qua TPO, Initial Balance, single print, poor high / low và phân loại các dạng ngày phiên.": "Read time-based auction structure through TPO, Initial Balance, single prints, poor highs/lows, and session day types.",
- "Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc.": "The basic theory of Wyckoff, Volume Profile, Market Profile, order flow, GEX and COT, explained plainly with the original sources."
+ "Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc.": "The basic theory of Wyckoff, Volume Profile, Market Profile, order flow, GEX and COT, explained plainly with the original sources.",
+ "Mở bản Free · crypto": "Open Free version · crypto"
 }
