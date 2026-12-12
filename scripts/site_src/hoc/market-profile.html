@@ -1,6 +1,7 @@
 <lesson slug="market-profile" group="profile" level="2" minutes="9">
 <title>Market Profile (TPO): Initial Balance, single print và các dạng ngày</title>
 <lead>Đọc cấu trúc đấu giá theo thời gian qua TPO, Initial Balance, single print, poor high / low và phân loại các dạng ngày phiên.</lead>
+<answer>Market Profile (TPO) ghi thời gian giá ở mỗi mức bằng chữ cái theo từng khoảng 30 phút. Từ đó đọc được Initial Balance (giờ đầu phiên), các single print, poor high / low và dạng ngày, để biết phiên đang cân bằng hay đang đi tìm vùng giá mới.</answer>
 <part name="ly-thuyet">
   <p><b>Market Profile</b> (hay biểu đồ <b>TPO — Time Price Opportunity</b>) do J. Peter Steidlmayer phát triển tại sàn CBOT vào thập niên 1980 và được James Dalton phổ biến rộng rãi qua tác phẩm <i>Mind Over Markets</i>. Nếu Volume Profile đo <i>khối lượng</i> tại mỗi mức giá, thì Market Profile đo <i>thời gian</i> thị trường lưu lại ở mỗi mức giá.</p>
   <h3>Cách dựng một profile TPO</h3>
@@ -48,7 +49,38 @@
   </table>
   <p><i>Lưu ý:</i> Bảng trên mô tả hình dạng phiên sau khi ngày giao dịch kết thúc; riêng IB hẹp không dự báo được Trend Day.</p>
 </part>
+<evidence>
+  <has>
+    <li>Phương pháp do J. Peter Steidlmayer phát triển cùng sàn CBOT từ thập niên 1980 dựa trên lý thuyết đấu giá; cách đọc được hệ thống hoá trong sách Mind Over Markets của James Dalton.</li>
+    <li>Ý tưởng nền (giá quay lại các mức nhiều lệnh, chạy nhanh qua vùng vắng) có điểm chung với nghiên cứu về lệnh chờ tụ ở các mức dễ thấy (Osler 2003).</li>
+  </has>
+  <lacks>
+    <li>Rất ít nghiên cứu bình duyệt kiểm định các dạng ngày hay quy tắc Initial Balance như quy tắc giao dịch.</li>
+    <li>Tần suất các dạng ngày khác nhau theo thị trường và thời kỳ; con số trong sách không áp dụng thẳng cho mọi mã.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>Dạng ngày chỉ chắc khi phiên kết thúc; đầu phiên mới chỉ là giả thuyết.</li>
+  <li>Kết quả phụ thuộc giờ bắt đầu phiên và độ dài mỗi khung TPO được chọn.</li>
+  <li>Thị trường chạy gần 24 giờ (vàng, chỉ số, crypto) phải chọn rõ phiên nào làm mốc trước khi so sánh.</li>
+</limits>
+<faq>
+  <fq>Initial Balance là gì?</fq>
+  <fa>Biên độ giá của giờ giao dịch đầu tiên trong phiên (thường là hai khung 30 phút đầu). Giá ở trong hay phá khỏi biên này gợi ý phiên đang cân bằng hay đang mở rộng.</fa>
+  <fq>Single print có luôn được lấp lại không?</fq>
+  <fa>Không. Single print cho thấy giá đi nhanh qua vùng đó; giá hay quay lại kiểm tra, nhưng không có gì bắt buộc.</fa>
+  <fq>Poor high là gì?</fq>
+  <fa>Đỉnh phiên có từ hai chữ cái trở lên cùng mức, cho thấy đấu giá chưa kết thúc gọn ở đó, nên đỉnh này dễ bị kiểm tra lại.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách ứng dụng Market Profile khi theo dõi phiên</li>
+  <li>Kiểm chứng trên dữ liệu thật</li>
+  <li>Lỗi hay gặp</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 7 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://doi.org/10.1111/1540-6261.00588">Osler (2003), Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis, Journal of Finance 58(5)</a></li>
   <li><a href="https://jimdaltontrading.com/market-profile/">Jim Dalton Trading — Market Profile Primer (J. Peter Steidlmayer &amp; James Dalton, Mind Over Markets)</a></li>
 </sources>
 </lesson>

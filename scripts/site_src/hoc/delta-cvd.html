@@ -1,6 +1,7 @@
 <lesson slug="delta-cvd" group="orderflow" level="2" minutes="8">
 <title>Delta &amp; CVD: đo lực chủ động và đọc phân kỳ với giá</title>
 <lead>Hiểu chênh lệch khối lượng mua – bán chủ động (Delta), đường cộng dồn CVD và cách nhận diện phân kỳ cũng như hấp thụ.</lead>
+<answer>Delta của một nến là khối lượng mua chủ động trừ khối lượng bán chủ động; CVD là delta cộng dồn theo thời gian. Chúng cho biết bên nào đang chủ động hơn, và khi giá với CVD đi ngược nhau (phân kỳ) thì có thể có một bên đang hấp thụ.</answer>
 <part name="ly-thuyet">
   <p>Trong phân tích dòng lệnh (order flow), tổng khối lượng chỉ cho biết mức độ sôi động, chứ chưa cho biết phe nào đang chủ động tấn công. <b>Delta</b> và <b>CVD</b> được dùng để đo sự chênh lệch giữa lực mua chủ động và lực bán chủ động.</p>
   <h3>Định nghĩa Delta và CVD</h3>
@@ -38,7 +39,37 @@
     </tr>
   </table>
 </part>
+<evidence>
+  <has>
+    <li>Trên futures CME, bên chủ động của mỗi giao dịch do sàn ghi nhận, nên delta là số đo thật (CME MDP 3.0).</li>
+    <li>Mất cân bằng dòng lệnh giải thích phần lớn biến động giá cùng lúc trong khoảng ngắn (Cont, Kukanov, Stoikov 2014).</li>
+  </has>
+  <lacks>
+    <li>Phân kỳ giữa giá và CVD báo trước đảo chiều là kinh nghiệm của trader, chưa có nghiên cứu bình duyệt xác nhận như một quy tắc giao dịch.</li>
+    <li>Một dấu hiệu delta đơn lẻ, không gắn với vị trí, thường không đủ để ra quyết định.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>CVD phụ thuộc mốc bắt đầu cộng dồn (đầu phiên, đầu ngày); đổi mốc là đổi hình dạng đường.</li>
+  <li>Lệnh lớn có thể được chia nhỏ hoặc đặt bị động (lệnh chờ), nên delta không thấy hết ý đồ của bên lớn.</li>
+  <li>CFD / forex không có bên chủ động thật; delta ở đó là ước lượng.</li>
+</limits>
+<faq>
+  <fq>Delta dương mà giá giảm nghĩa là gì?</fq>
+  <fa>Người mua chủ động nhiều nhưng giá không lên, tức là có lệnh bán chờ lớn đang hấp thụ. Đây là dấu hiệu đáng chú ý ở vùng giá có lý do, không phải tín hiệu tự thân.</fa>
+  <fq>Nên cộng dồn CVD theo phiên hay liên tục?</fq>
+  <fa>Theo phiên dễ so sánh giữa các ngày; liên tục cho bức tranh dài hơn. Chọn một cách và giữ nhất quán.</fa>
+  <fq>Delta khác volume ở đâu?</fq>
+  <fa>Volume là tổng khối lượng khớp; delta là phần chênh giữa mua chủ động và bán chủ động trong tổng đó.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách đọc Delta và CVD trên biểu đồ</li>
+  <li>Lỗi hay gặp</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 5 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary (AggressorSide)</a></li>
   <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Law of Effort vs. Result</a></li>
 </sources>

@@ -1,6 +1,7 @@
 <lesson slug="cot" group="cot" level="1" minutes="7">
 <title>Báo cáo COT: đọc vị thế các nhóm tổ chức theo tuần</title>
 <lead>Hiểu cách đọc báo cáo Commitments of Traders (COT) của CFTC để biết dòng tiền lớn đang nghiêng về phía nào và đã quá đông hay chưa.</lead>
+<answer>Báo cáo COT (Commitments of Traders) do CFTC công bố mỗi thứ Sáu, ghi vị thế của các nhóm tham gia thị trường futures chốt tới thứ Ba cùng tuần. Đọc nó để biết quỹ đầu cơ, bên phòng hộ và các nhóm khác đang nghiêng về phía nào và vị thế đã quá đông hay chưa.</answer>
 <part name="ly-thuyet">
   <p><b>COT (Commitments of Traders)</b> là báo cáo định kỳ hàng tuần do Ủy ban Giao dịch Hàng hoá Tương lai Hoa Kỳ (<b>CFTC</b>) công bố. Báo cáo tổng hợp tổng vị thế mua (Long), vị thế bán (Short) và khối lượng hợp đồng mở (<b>Open Interest</b>) của các nhóm nhà giao dịch lớn trên thị trường hợp đồng tương lai và quyền chọn tại Mỹ.</p>
   <h3>Lịch chốt số liệu và độ trễ</h3>
@@ -37,7 +38,36 @@
     <li><b>COT Index gần 0:</b> Ngược lại, vị thế bán ròng của nhóm đầu cơ đã ở vùng cực đoan; nguồn lực bán mới có thể dần thu hẹp.</li>
   </ul>
 </part>
+<evidence>
+  <has>
+    <li>Trên 15 thị trường futures Mỹ, giao dịch của nhóm đầu cơ tương quan dương với lợi suất bất thường về sau, còn của nhóm phòng hộ tương quan âm; nhưng tác giả cho rằng đây là hiệu ứng áp lực phòng hộ, không phải nhóm đầu cơ dự báo giỏi hơn (Wang 2002).</li>
+  </has>
+  <lacks>
+    <li>COT Index ở vùng cực đoan báo đỉnh / đáy là quy tắc kinh nghiệm, chưa được chứng minh nhất quán.</li>
+    <li>Kết quả trên một thị trường không tự áp dụng cho thị trường khác.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>Số liệu trễ ba ngày (chốt thứ Ba, công bố thứ Sáu) và chỉ có theo tuần; không dùng được cho quyết định trong ngày.</li>
+  <li>CFTC xếp nhóm theo mục đích tự khai báo; một tổ chức có thể vừa phòng hộ vừa đầu cơ.</li>
+  <li>Tuần có ngày lễ, lịch công bố bị dời lại.</li>
+</limits>
+<faq>
+  <fq>Nên xem báo cáo COT loại nào?</fq>
+  <fa>Hàng hoá như vàng, dầu: xem bản Disaggregated (nhóm Managed Money). Chỉ số, tiền tệ: xem bản Traders in Financial Futures (Leveraged Funds, Asset Manager). Bản Legacy gộp nhóm nên thô hơn.</fa>
+  <fq>COT Index là gì?</fq>
+  <fa>Vị trí của vị thế ròng hiện tại trong khoảng thấp nhất và cao nhất của một giai đoạn (thường 52 hoặc 156 tuần), quy về thang 0 đến 100.</fa>
+  <fq>Vị thế ròng của quỹ tăng mạnh có nghĩa là nên mua?</fq>
+  <fa>Không. Nó cho biết dòng tiền lớn đang nghiêng về đâu; vị thế đã quá đông còn có thể là rủi ro đảo chiều.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách dùng báo cáo COT làm bối cảnh</li>
+  <li>Lỗi hay gặp</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 5 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://doi.org/10.1002/fut.10056">Wang (2002), The behavior and performance of major types of futures traders, Journal of Futures Markets 23(1)</a></li>
   <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm">CFTC — Commitments of Traders (COT) Reports</a></li>
   <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm">CFTC — Commitments of Traders Explanatory Notes</a></li>
 </sources>

@@ -1,6 +1,7 @@
 <lesson slug="footprint" group="orderflow" level="1" minutes="8">
 <title>Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến</title>
 <lead>Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.</lead>
+<answer>Footprint chia mỗi cây nến theo từng mức giá và ghi khối lượng khớp của bên bán chủ động (Bid) và bên mua chủ động (Ask) ở mỗi mức. Nó cho thấy bên nào chủ động trong nến, chỗ mất cân bằng (imbalance) và mức giao dịch nhiều nhất của nến (POC nến).</answer>
 <part name="ly-thuyet">
   <p>Một cây nến thông thường chỉ cho biết bốn con số: mở cửa, cao nhất, thấp nhất và đóng cửa. <b>Biểu đồ Footprint</b> (hay biểu đồ cụm — cluster chart) tách từng cây nến thành các mức giá cụ thể và hiển thị chi tiết khối lượng khớp lệnh tại mỗi mức giá đó.</p>
   <h3>Cơ chế khớp lệnh Bid và Ask</h3>
@@ -41,7 +42,39 @@
   <h3>Nến sốc: biên độ lặp lại, hướng thì không</h3>
   <p>Thỉnh thoảng xuất hiện một cây nến có biên độ lớn gấp nhiều lần bình thường so với cùng khung giờ, thường kèm dải imbalance xếp chồng dày đặc. Thống kê tài chính gọi hiện tượng sau đó là <b>phân cụm biến động (volatility clustering)</b>: giai đoạn biến động mạnh thường nối tiếp giai đoạn biến động mạnh (mô hình ARCH của Engle 1982, GARCH của Bollerslev 1986). Điều mô hình này mô tả là <b>độ lớn</b> của biến động kéo dài, không phải <b>chiều</b> của nó: một nến sốc dù đầy imbalance mua hay bán chỉ cho biết các nến kế tiếp nhiều khả năng còn rộng, không cho biết giá sẽ đi tiếp hay quay đầu.</p>
 </part>
+<evidence>
+  <has>
+    <li>Trên futures CME, mỗi giao dịch được sàn gắn sẵn bên chủ động (AggressorSide), nên việc chia Bid / Ask là dữ liệu thật chứ không phải ước đoán (CME MDP 3.0).</li>
+    <li>Trong khoảng thời gian ngắn, biến động giá chủ yếu do mất cân bằng cung cầu ở giá tốt nhất, theo quan hệ gần tuyến tính, độ dốc tỉ lệ nghịch với độ sâu sổ lệnh (Cont, Kukanov, Stoikov 2014).</li>
+    <li>Biến động đi theo cụm: sau giai đoạn biến động mạnh thường là biến động mạnh, dù hướng thì không đoán được (Engle 1982; Bollerslev 1986).</li>
+  </has>
+  <lacks>
+    <li>Các nghiên cứu trên chủ yếu đo quan hệ cùng lúc giữa mất cân bằng và giá; khả năng báo trước giá của một mẫu footprint đơn lẻ chưa được chứng minh.</li>
+    <li>Ngưỡng imbalance (ví dụ 300 %) là thiết lập của người dùng, không phải hằng số đã được đo.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>CFD / forex không có bên chủ động thật; footprint trên đó là ước lượng theo tick lên / xuống.</li>
+  <li>Một tín hiệu footprint giữa vùng giá, không có lý do về vị trí, thường chỉ là nhiễu.</li>
+  <li>Khung quá nhỏ trên thị trường mỏng cho ra các ô số rời rạc, khó đọc.</li>
+</limits>
+<faq>
+  <fq>Bid x Ask trên footprint nghĩa là gì?</fq>
+  <fa>Số bên trái là khối lượng khớp khi người bán chủ động đánh vào giá Bid; số bên phải là khi người mua chủ động đánh vào giá Ask.</fa>
+  <fq>Stacked imbalance là gì?</fq>
+  <fa>Từ ba mức giá liền nhau trở lên cùng mất cân bằng mạnh về một bên, cho thấy bên đó chủ động liên tục qua nhiều mức.</fa>
+  <fq>Footprint có thay được nến thường không?</fq>
+  <fa>Không. Footprint là lớp chi tiết; vẫn cần nến, bối cảnh và vị trí để biết tín hiệu có đáng để ý hay không.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách đọc Footprint hiệu quả</li>
+  <li>Lỗi hay gặp</li>
+  <li>Kiểm chứng trên dữ liệu: nến sốc</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 6 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary (AggressorSide)</a></li>
   <li><a href="https://doi.org/10.2307/1912773">Engle (1982), Autoregressive Conditional Heteroscedasticity…, Econometrica 50(4)</a></li>
   <li><a href="https://doi.org/10.1016/0304-4076(86)90063-1">Bollerslev (1986), Generalized Autoregressive Conditional Heteroskedasticity, Journal of Econometrics 31(3)</a></li>

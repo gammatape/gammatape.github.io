@@ -12,10 +12,19 @@
 //! <lesson slug="wyckoff" group="wyckoff" level="1">
 //! <title>...</title>
 //! <lead>...</lead>
-//! <part name="ly-thuyet">HTML</part>
+//! <answer>the question answered in 1-3 sentences, shown first</answer>
+//! <part name="ly-thuyet">HTML (its <h3> headings become the table of contents)</part>
+//! <evidence><has><li>backed by a cited study</li></has><lacks><li>not proven yet</li></lacks></evidence>
+//! <limits><li>...</li></limits>
+//! <faq><fq>question</fq><fa>answer</fa>...</faq>
+//! <locked><li>a member-only section title</li></locked>
 //! <sources><li><a href="...">...</a></li></sources>
 //! </lesson>
 //! ```
+//!
+//! Article shape (owner 2026-12-12 "Có làm đi", after a competitor's library clip): quick answer, contents, theory,
+//! "how far the evidence goes" (studies vs. not proven), limits and risks, the members' note naming what is locked,
+//! FAQ, sources. Public evidence cites published studies only: Wyckdelta's own measurements stay in the members' part.
 
 use super::{p, read, related, svg, Page, DISCLAIMER, VIP as VIP_URL};
 use regex::Regex;
@@ -60,7 +69,13 @@ pub struct Lesson {
     pub minutes: u32,
     pub title: String,
     pub lead: String,
+    pub answer: String,
     pub theory: String,
+    pub has: String,
+    pub lacks: String,
+    pub limits: String,
+    pub faq: Vec<(String, String)>,
+    pub locked: String,
     pub sources: String,
 }
 
@@ -96,15 +111,39 @@ pub fn parse(src: &str, file: &str) -> Lesson {
         );
     }
     let lead = cap(src, file, r"(?s)<lead>(.*?)</lead>");
+    let answer = cap(src, file, r"(?s)<answer>(.*?)</answer>");
     let theory = cap(src, file, r#"(?s)<part\s+name="ly-thuyet"\s*>(.*?)</part>"#);
+    let evidence = cap(src, file, r"(?s)<evidence>(.*?)</evidence>");
+    let has = cap(&evidence, file, r"(?s)<has>(.*?)</has>");
+    let lacks = cap(&evidence, file, r"(?s)<lacks>(.*?)</lacks>");
+    let limits = cap(src, file, r"(?s)<limits>(.*?)</limits>");
+    let faq_src = cap(src, file, r"(?s)<faq>(.*?)</faq>");
+    let faq: Vec<(String, String)> = re(r"(?s)<fq>(.*?)</fq>\s*<fa>(.*?)</fa>")
+        .captures_iter(&faq_src)
+        .map(|c| (c[1].trim().to_string(), c[2].trim().to_string()))
+        .collect();
+    assert!(faq.len() >= 2, "{file}: <faq> needs at least 2 <fq>/<fa> pairs");
+    assert_eq!(faq.len(), re("<fq>").find_iter(&faq_src).count(), "{file}: every <fq> needs its <fa>");
+    for (k, v) in [("has", &has), ("lacks", &lacks), ("limits", &limits)] {
+        assert!(v.contains("<li>"), "{file}: <{k}> needs at least one <li>");
+    }
+    let locked = cap(src, file, r"(?s)<locked>(.*?)</locked>");
+    assert!(locked.contains("<li>"), "{file}: <locked> needs at least one <li>");
+    let faq_text: String = faq.iter().map(|(q, a)| format!("{q} {a} ")).collect();
     Lesson {
         slug: attr("slug"),
         group,
         level,
-        minutes: reading_minutes(&format!("{lead} {theory}")),
+        minutes: reading_minutes(&format!("{lead} {answer} {theory} {has} {lacks} {limits} {faq_text}")),
         title: cap(src, file, r"(?s)<title>(.*?)</title>"),
         lead,
+        answer,
         theory,
+        has,
+        lacks,
+        limits,
+        faq,
+        locked,
         sources: cap(src, file, r"(?s)<sources>(.*?)</sources>"),
     }
 }
@@ -146,21 +185,71 @@ fn meta(l: &Lesson) -> String {
     )
 }
 
-/// The note under the theory: the rest of the lesson is for members (RULES.md section 6 wording).
-fn vip_note() -> String {
+/// The note under the theory: the rest of the lesson is for members (RULES.md section 6 wording), naming each locked
+/// section so the reader knows what is there (no price, no button besides the members' channel).
+fn vip_note(locked: &str) -> String {
     format!(
-        r#"<aside class="lvip"><p><b>Bản đầy đủ cho thành viên trong Wyckdelta Chart</b></p><p>Gồm phần vận dụng, ví dụ trên chart thật và bài tập. <a href="{VIP_URL}" target="_blank" rel="noopener">Thành viên VIP</a></p></aside>"#
+        r#"<aside class="lvip" id="thanh-vien"><p><b>Bản đầy đủ cho thành viên trong Wyckdelta Chart</b></p><p>Phần dưới đây chỉ có trong bản thành viên:</p><ul class="llock">{locked}</ul><p><a href="{VIP_URL}" target="_blank" rel="noopener">Thành viên VIP</a></p></aside>"#
     )
 }
 
+/// Gives every theory <h3> an id (m1, m2...) and returns the headings for the table of contents.
+fn number_headings(theory: &str) -> (String, Vec<(String, String)>) {
+    let mut toc = Vec::new();
+    let out = re(r"(?s)<h3>(.*?)</h3>")
+        .replace_all(theory, |c: &regex::Captures| {
+            let id = format!("m{}", toc.len() + 1);
+            toc.push((id.clone(), strip_tags(&c[1]).split_whitespace().collect::<Vec<_>>().join(" ")));
+            format!(r#"<h3 id="{id}">{}</h3>"#, &c[1])
+        })
+        .into_owned();
+    (out, toc)
+}
+
 fn body(l: &Lesson) -> String {
+    let (theory, heads) = number_headings(&l.theory);
+    let sub: String = heads.iter().map(|(id, t)| format!(r##"<li><a href="#{id}">{t}</a></li>"##)).collect();
+    let mut toc_html = format!(r##"<li><a href="#ly-thuyet">Lý thuyết</a><ul>{sub}</ul></li>"##);
+    for (id, t) in [
+        ("bang-chung", "Bằng chứng tới đâu"),
+        ("gioi-han", "Giới hạn và rủi ro"),
+        ("thanh-vien", "Phần cho thành viên"),
+        ("hoi-dap", "Câu hỏi thường gặp"),
+        ("nguon", "Nguồn gốc"),
+    ] {
+        toc_html += &format!(r##"<li><a href="#{id}">{t}</a></li>"##);
+    }
+    let faq: String = l
+        .faq
+        .iter()
+        .map(|(q, a)| format!(r#"<details class="lfaq"><summary>{q}</summary><p>{a}</p></details>"#))
+        .collect();
     format!(
-        r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p><section class="lpart" id="ly-thuyet"><h2>Lý thuyết</h2>{theory}</section>{vip}<section class="lsrc"><h2>Nguồn gốc</h2><ul>{src}</ul></section>{DISCLAIMER}</section>"#,
+        concat!(
+            r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p>"#,
+            r#"<div class="lans"><b>Trả lời nhanh</b><p>{answer}</p></div>"#,
+            r#"<nav class="ltoc" aria-label="Mục lục"><b>Mục lục</b><ol>{toc}</ol></nav>"#,
+            r#"<section class="lpart" id="ly-thuyet"><h2>Lý thuyết</h2>{theory}</section>"#,
+            r#"<section class="lpart" id="bang-chung"><h2>Bằng chứng tới đâu</h2>"#,
+            r#"<div class="lev lev-has"><h3>Có nghiên cứu ủng hộ</h3><ul>{has}</ul></div>"#,
+            r#"<div class="lev lev-lacks"><h3>Chưa đủ bằng chứng</h3><ul>{lacks}</ul></div></section>"#,
+            r#"<section class="lpart" id="gioi-han"><h2>Giới hạn và rủi ro</h2><ul>{limits}</ul></section>"#,
+            r#"{vip}"#,
+            r#"<section class="lpart" id="hoi-dap"><h2>Câu hỏi thường gặp</h2>{faq}</section>"#,
+            r#"<section class="lsrc" id="nguon"><h2>Nguồn gốc</h2><ul>{src}</ul></section>{disc}</section>"#
+        ),
         lead = l.lead,
         meta = meta(l),
-        theory = l.theory,
-        vip = vip_note(),
-        src = l.sources
+        answer = l.answer,
+        toc = toc_html,
+        theory = theory,
+        has = l.has,
+        lacks = l.lacks,
+        limits = l.limits,
+        vip = vip_note(&l.locked),
+        faq = faq,
+        src = l.sources,
+        disc = DISCLAIMER
     )
 }
 
@@ -233,7 +322,12 @@ mod tests {
 
     const SRC: &str = r#"<lesson slug="x" group="gex" level="2">
 <title>T</title><lead>L</lead>
-<part name="ly-thuyet"><p>a b c</p></part>
+<answer>A</answer>
+<part name="ly-thuyet"><p>a b c</p><h3>H <b>one</b></h3><p>d</p><h3>Two</h3></part>
+<evidence><has><li>E1</li></has><lacks><li>N1</li></lacks></evidence>
+<limits><li>R1</li></limits>
+<faq><fq>Q1</fq><fa>A1</fa><fq>Q2</fq><fa>A2</fa></faq>
+<locked><li>K1</li></locked>
 <sources><li><a href="https://e.x/a">S</a></li></sources>
 </lesson>"#;
 
@@ -241,7 +335,44 @@ mod tests {
     fn parses_all_fields() {
         let l = parse(SRC, "t");
         assert_eq!((l.slug.as_str(), l.group.as_str(), l.level, l.minutes), ("x", "gex", 2, 1));
-        assert_eq!(l.theory, "<p>a b c</p>");
+        assert!(l.theory.starts_with("<p>a b c</p>"));
+        assert_eq!((l.answer.as_str(), l.has.as_str(), l.lacks.as_str()), ("A", "<li>E1</li>", "<li>N1</li>"));
+        assert_eq!(l.faq, vec![("Q1".into(), "A1".into()), ("Q2".into(), "A2".into())]);
+    }
+
+    #[test]
+    fn page_has_answer_toc_evidence_limits_faq_and_locked_list() {
+        let h = body(&parse(SRC, "t"));
+        for s in [
+            r#"<div class="lans"><b>Trả lời nhanh</b><p>A</p>"#,
+            r##"<li><a href="#ly-thuyet">Lý thuyết</a><ul><li><a href="#m1">H one</a></li><li><a href="#m2">Two</a></li></ul></li>"##,
+            r#"<h3 id="m1">H <b>one</b></h3>"#,
+            r#"id="bang-chung""#,
+            "<li>E1</li>",
+            "<li>N1</li>",
+            r#"id="gioi-han"><h2>Giới hạn và rủi ro</h2><ul><li>R1</li>"#,
+            r#"<ul class="llock"><li>K1</li></ul>"#,
+            r#"<summary>Q2</summary><p>A2</p>"#,
+            r#"id="nguon""#,
+        ] {
+            assert!(h.contains(s), "missing {s}");
+        }
+        // every table-of-contents link points at an id on the page
+        for id in re(r##"href="#([a-z0-9-]+)""##).captures_iter(&h).map(|c| c[1].to_string()) {
+            assert!(h.contains(&format!(r#"id="{id}""#)), "toc link #{id} has no target");
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "every <fq> needs its <fa>")]
+    fn faq_question_without_answer_fails() {
+        parse(&SRC.replace("<fq>Q2</fq><fa>A2</fa>", "<fq>Q2</fq><fq>Q3</fq><fa>A3</fa>"), "t");
+    }
+
+    #[test]
+    #[should_panic(expected = "no match")]
+    fn missing_evidence_fails() {
+        parse(&SRC.replace("<evidence><has><li>E1</li></has><lacks><li>N1</li></lacks></evidence>", ""), "t");
     }
 
     #[test]
@@ -259,7 +390,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "no match")]
     fn missing_theory_fails() {
-        parse(&SRC.replace(r#"<part name="ly-thuyet"><p>a b c</p></part>"#, ""), "t");
+        parse(&SRC.replace(r#"<part name="ly-thuyet"><p>a b c</p><h3>H <b>one</b></h3><p>d</p><h3>Two</h3></part>"#, ""), "t");
     }
 
     #[test]

@@ -1,6 +1,7 @@
 <lesson slug="ket-hop" group="tonghop" level="3" minutes="10">
 <title>Kết hợp 4 phương pháp: từ bối cảnh Wyckoff đến xác nhận Order Flow</title>
 <lead>Xây dựng trình tự đọc thị trường nhất quán bằng cách ghép Wyckoff, Volume / Market Profile, Order Flow và chế độ biến động GEX.</lead>
+<answer>Kết hợp là đọc thị trường theo một thứ tự cố định: bối cảnh (Wyckoff, COT, lịch tin), vị trí (Volume / Market Profile), chế độ biến động (GEX), rồi mới xác nhận bằng order flow. Mỗi lớp trả lời một câu hỏi khác nhau, nên một tín hiệu chỉ đáng để ý khi các lớp cùng chỉ về một phía.</answer>
 <part name="ly-thuyet">
   <p>Mỗi phương pháp phân tích chỉ trả lời tốt <b>một câu hỏi cụ thể</b> của thị trường. Dùng riêng lẻ một công cụ dễ dẫn đến góc nhìn phiến diện: chỉ xem Footprint dễ bị cuốn vào nhiễu khung nhỏ; chỉ xem Wyckoff hay Profile đôi khi thiếu bằng chứng kịp thời tại biên; chỉ xem GEX lại không thấy cấu trúc cung – cầu của hành động giá.</p>
   <p>Khi ghép bốn lớp phân tích theo thứ tự từ rộng đến hẹp (top-down), mỗi lớp sẽ bổ trợ và lọc nhiễu cho lớp kế tiếp:</p>
@@ -47,7 +48,38 @@
   <p>Các tin vĩ mô Mỹ có lịch công bố trước như chỉ số giá tiêu dùng (CPI), bảng lương phi nông nghiệp (NFP) hay quyết định lãi suất của FOMC thường kéo biên độ quanh giờ công bố rộng hơn hẳn ngày thường. Đây là thông tin về <b>biên độ</b>, không cho biết giá sẽ đi lên hay xuống. Vì vậy nên xem lịch tin trước phiên, cùng lúc với bước đọc chế độ biến động, để biết khoảng thời gian nào trong phiên dễ có nhịp mở rộng mạnh.</p>
   <p>Điều làm giá phản ứng là <b>độ lệch</b> giữa số công bố và số dự báo đồng thuận mà thị trường đã chờ sẵn, không phải bản thân con số: một con số "đẹp" nhưng đúng như dự báo thường không tạo ra hướng mới. Nghiên cứu về tin vĩ mô (Andersen, Bollerslev, Diebold và Vega, 2003) ghi nhận giá điều chỉnh theo kiểu nhảy ngay khi tin ra chứ không trôi dần, và phản ứng không đối xứng: tin xấu thường làm giá đi mạnh hơn tin tốt. Vì vậy phần lớn phản ứng nằm trong những phút đầu sau giờ công bố.</p>
 </part>
+<evidence>
+  <has>
+    <li>Tin vĩ mô làm giá phản ứng gần như ngay khi công bố, theo độ lệch so với dự báo, và phản ứng không đối xứng giữa tin tốt và tin xấu (Andersen, Bollerslev, Diebold, Vega 2003): lịch tin là lớp bối cảnh có cơ sở.</li>
+    <li>Order flow giải thích tốt biến động giá cùng lúc trong khoảng ngắn (Cont, Kukanov, Stoikov 2014), nên hợp làm lớp xác nhận hơn là lớp báo trước.</li>
+  </has>
+  <lacks>
+    <li>Chưa có nghiên cứu bình duyệt chứng minh rằng ghép nhiều phương pháp làm tăng lợi thế; thêm điều kiện cũng làm giảm số lần ra quyết định và dễ quá khớp với dữ liệu cũ.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>Càng nhiều lớp càng dễ tự tìm lý do cho điều mình đã muốn tin (thiên kiến xác nhận).</li>
+  <li>Các lớp có khung thời gian khác nhau (COT theo tuần, GEX theo ngày, order flow theo giây); lệch khung dễ đọc sai.</li>
+  <li>Quanh giờ ra tin lớn, các mức thường bị quét nhanh; nhiều trader giảm khối lượng hoặc đứng ngoài.</li>
+</limits>
+<faq>
+  <fq>Nên bắt đầu đọc từ lớp nào?</fq>
+  <fa>Từ bối cảnh lớn: xu hướng và giai đoạn Wyckoff ở khung lớn cùng lịch tin trong ngày, rồi mới tới vị trí và xác nhận.</fa>
+  <fq>Nếu các lớp mâu thuẫn nhau thì sao?</fq>
+  <fa>Mâu thuẫn cũng là thông tin: thị trường chưa rõ. Cách thận trọng là chờ thêm hoặc giảm khối lượng.</fa>
+  <fq>Có cần đủ cả bốn lớp không?</fq>
+  <fa>Không bắt buộc, nhưng lớp nào thiếu thì nên ghi rõ trong kế hoạch để biết mình đang nhận thêm rủi ro gì.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: quy trình 4 bước đọc biểu đồ trước và trong phiên</li>
+  <li>Lỗi hay gặp khi kết hợp nhiều phương pháp</li>
+  <li>Kiểm chứng: biên độ 15 phút sau tin trên vàng (GC)</li>
+  <li>Kiểm chứng: sau tin, Initial Balance có đóng khung phiên không (GC)</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 7 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
   <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — The Wyckoff Method</a></li>
   <li><a href="https://jimdaltontrading.com/market-profile/">Jim Dalton Trading — Market Profile Primer</a></li>
   <li><a href="https://squeezemetrics.com/download/white_paper.pdf">SqueezeMetrics — White Paper: Gamma Exposure (2017)</a></li>

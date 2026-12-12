@@ -1,6 +1,7 @@
 <lesson slug="volume-profile" group="profile" level="1" minutes="8">
 <title>Volume Profile: POC, Value Area và các dáng phân bố khối lượng</title>
 <lead>Hiểu cách khối lượng phân bố theo từng mức giá với POC, Value Area 70%, HVN, LVN và các dáng profile P, b, D.</lead>
+<answer>Volume Profile là biểu đồ khối lượng xếp theo mức giá thay vì theo thời gian. Nó cho biết giá được chấp nhận nhiều ở đâu (POC, vùng giá trị) và vùng nào giá đi qua nhanh (LVN), để biết mình đang đứng ở vị trí nào trong phiên hay trong tuần.</answer>
 <part name="ly-thuyet">
   <p>Khác với thanh khối lượng truyền thống nằm dưới đáy biểu đồ (thể hiện khối lượng theo <i>thời gian</i>), <b>Volume Profile</b> vẽ biểu đồ ngang dọc theo trục giá để cho biết khối lượng giao dịch đã khớp bao nhiêu tại <i>từng mức giá</i> trong một phiên hoặc một khoảng thời gian xác định.</p>
   <h3>Các thành phần cốt lõi</h3>
@@ -34,7 +35,38 @@
     </tr>
   </table>
 </part>
+<evidence>
+  <has>
+    <li>Các mức giá nơi lệnh tụ lại có ảnh hưởng tới đường đi của giá: mức hỗ trợ / kháng cự mà sáu hãng ngoại hối gửi khách hàng giúp dự báo chỗ xu hướng trong ngày bị ngắt, dù mức độ khác nhau theo cặp tiền và theo hãng (Osler 2000, Federal Reserve Bank of New York).</li>
+    <li>Khối lượng gắn chặt với biến động giá (Karpoff 1987), nên nơi khối lượng dồn lại là nơi đáng để ý.</li>
+  </has>
+  <lacks>
+    <li>Con số 70 % của vùng giá trị là quy ước (xấp xỉ một độ lệch chuẩn), không phải quy luật đã được chứng minh.</li>
+    <li>Chưa có nghiên cứu bình duyệt cho thấy POC hay LVN tự nó là hỗ trợ / kháng cự đáng tin.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>Profile thay đổi theo khoảng thời gian chọn (phiên, ngày, tuần) và cỡ ô giá; hai cách dựng có thể cho ra POC khác nhau.</li>
+  <li>Khối lượng CFD / forex là tick volume, không phải khối lượng khớp; profile dựng trên đó chỉ là ước lượng.</li>
+  <li>Các mức của profile cho biết vị trí, không cho biết hướng; vẫn cần bối cảnh và xác nhận bằng order flow.</li>
+</limits>
+<faq>
+  <fq>Volume Profile khác Market Profile thế nào?</fq>
+  <fa>Volume Profile xếp khối lượng theo giá; Market Profile (TPO) xếp thời gian giá ở mỗi mức. Hai cách thường cho vùng giá trị gần nhau nhưng không giống hệt.</fa>
+  <fq>Nên dùng profile một phiên hay nhiều ngày?</fq>
+  <fa>Profile phiên cho bối cảnh trong ngày; profile nhiều ngày hoặc theo tuần cho vùng giá trị lớn hơn. Nhiều trader xem cả hai cùng lúc.</fa>
+  <fq>Giá có luôn đi nhanh qua LVN không?</fq>
+  <fa>Thường đi nhanh hơn vì trước đó ít giao dịch ở vùng này, nhưng không phải lúc nào cũng vậy; LVN cũng có thể thành nơi giá dừng lại để xây vùng giá trị mới.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách dùng Volume Profile khi đọc biểu đồ</li>
+  <li>Lỗi hay gặp</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 5 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://www.newyorkfed.org/research/epr/00v06n2/0007osle.html">Osler (2000), Support for Resistance: Technical Analysis and Intraday Exchange Rates, FRBNY Economic Policy Review 6(2)</a></li>
+  <li><a href="https://doi.org/10.2307/2330874">Karpoff (1987), The Relation Between Price Changes and Trading Volume: A Survey, Journal of Financial and Quantitative Analysis 22(1)</a></li>
   <li><a href="https://jimdaltontrading.com/market-profile/">Jim Dalton Trading — Market Profile Primer (Auction Market Theory &amp; 70% Value Area)</a></li>
   <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Price &amp; Volume Context</a></li>
 </sources>

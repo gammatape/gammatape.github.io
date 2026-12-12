@@ -1,6 +1,7 @@
 <lesson slug="hap-thu-iceberg" group="orderflow" level="3" minutes="9">
 <title>Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)</title>
 <lead>Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).</lead>
+<answer>Hấp thụ là khi bên chủ động đánh mạnh mà giá không đi được vì có lệnh chờ lớn đỡ. Iceberg là lệnh chờ chỉ hiện một phần, phần còn lại được nạp lại sau mỗi lần khớp. Big trade là giao dịch có cỡ lớn bất thường; sweep là lệnh quét liền qua nhiều mức giá.</answer>
 <part name="ly-thuyet">
   <p>Khi đọc dòng lệnh ở cấp độ sâu hơn, người phân tích không chỉ nhìn tổng khối lượng mỗi nến mà còn theo dõi cách các lệnh lớn tương tác với <b>sổ lệnh giới hạn trung tâm (Central Limit Order Book — CLOB)</b>. Bốn hiện tượng dưới đây phản ánh trực tiếp cuộc giằng co giữa thanh khoản thụ động và lực đánh chủ động.</p>
   <h3>1. Hấp thụ (Absorption)</h3>
@@ -44,7 +45,40 @@
     </tr>
   </table>
 </part>
+<evidence>
+  <has>
+    <li>Iceberg là loại lệnh thật trên sàn: CME Globex cho đặt lệnh chỉ hiện một phần khối lượng (display quantity) và tự nạp lại phần hiện sau mỗi lần khớp.</li>
+    <li>Khi thị trường phát hiện iceberg, người tham gia thường phản ứng bằng lệnh thị trường khớp vào nó; iceberg khớp càng nhiều thì tác động lên giá càng nhỏ, giống lệnh tìm thanh khoản hơn là lệnh có thông tin (Frey, Sandås 2017).</li>
+    <li>Lệnh dừng lỗ tụ ngay ngoài các mức dễ thấy và khi bị quét có thể tạo chuỗi chạy nhanh (Osler 2003; Osler 2005), là cơ chế đằng sau các cú sweep.</li>
+  </has>
+  <lacks>
+    <li>Iceberg do phần mềm phía người dùng tự chia lệnh không để lại dấu hiệu riêng trên dữ liệu sàn; nhận ra nó chỉ là suy luận từ việc lệnh được nạp lại liên tục.</li>
+    <li>Hấp thụ báo trước đảo chiều là kinh nghiệm của trader; nghiên cứu cho thấy iceberg giống lệnh tìm thanh khoản, không nhất thiết là lệnh biết trước hướng.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>Lệnh lớn có thể là phòng hộ hoặc đóng vị thế, không nói lên hướng.</li>
+  <li>Hấp thụ có thể bị phá: bên đỡ hết lệnh hoặc rút lệnh thì giá đi tiếp.</li>
+  <li>Ngưỡng big trade khác nhau theo mã và theo giờ; một ngưỡng cố định cho mọi mã dễ đánh giá sai.</li>
+</limits>
+<faq>
+  <fq>Làm sao phân biệt hấp thụ với giá chỉ chững lại?</fq>
+  <fa>Hấp thụ có khối lượng chủ động lớn ở một mức mà giá không đi; giá chững với khối lượng nhỏ chỉ là thiếu người tham gia.</fa>
+  <fq>Iceberg có luôn là của tổ chức lớn không?</fq>
+  <fa>Không chắc. Ai cũng đặt được lệnh hiện một phần; cỡ phần ẩn đã khớp mới gợi ý quy mô.</fa>
+  <fq>Sweep có nghĩa là giá sẽ chạy tiếp?</fq>
+  <fa>Không phải lúc nào cũng vậy. Có sweep mở đầu một nhịp, có sweep chỉ quét stop rồi quay lại; cần xem phản ứng của giá sau đó.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách đánh giá các dấu hiệu thanh khoản</li>
+  <li>Lỗi hay gặp</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 5 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://www.cmegroup.com/education/display-quantity-order-overview.html">CME Group — Display Quantity Order Overview</a></li>
+  <li><a href="https://doi.org/10.1142/S2010139217500070">Frey, Sandås (2017), The Impact of Iceberg Orders in Limit Order Books, Quarterly Journal of Finance 7(3)</a></li>
+  <li><a href="https://doi.org/10.1016/j.jimonfin.2004.12.002">Osler (2005), Stop-loss orders and price cascades in currency markets, Journal of International Money and Finance 24(2)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary &amp; Aggressor Execution</a></li>
   <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Effort vs. Result</a></li>
 </sources>

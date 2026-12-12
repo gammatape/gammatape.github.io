@@ -1,6 +1,7 @@
 <lesson slug="gex" group="gex" level="2" minutes="9">
 <title>Gamma Exposure (GEX): chế độ gamma dương, âm và các mốc quyền chọn</title>
 <lead>Hiểu cách phòng hộ delta của nhà tạo lập quyền chọn tác động lên biến động giá qua gamma dương, âm, Call Wall, Put Wall và 0DTE.</lead>
+<answer>GEX (Gamma Exposure) ước lượng lượng tài sản cơ sở mà nhà tạo lập quyền chọn phải mua hoặc bán để giữ cân bằng khi giá đi. GEX dương gợi ý họ phòng hộ ngược chiều giá, biến động thường hẹp lại; GEX âm gợi ý phòng hộ cùng chiều giá, biến động dễ mở rộng. GEX nói về môi trường biến động, không nói hướng.</answer>
 <part name="ly-thuyet">
   <p><b>Gamma Exposure (GEX)</b> — được phổ biến rộng rãi từ nghiên cứu năm 2017 của SqueezeMetrics — ước lượng mức độ nhạy cảm phòng hộ của các <b>nhà tạo lập thị trường quyền chọn (options market makers / dealers)</b> khi giá tài sản cơ sở dịch chuyển. Mục tiêu của GEX không phải dự đoán hướng tăng hay giảm chắc chắn, mà giúp hình dung <i>môi trường biến động</i> (dễ nén hẹp hay dễ mở rộng mạnh).</p>
   <h3>Delta, Gamma và hành vi phòng hộ của nhà tạo lập</h3>
@@ -34,7 +35,39 @@
     <li><b>Quyền chọn đáo hạn trong ngày (0DTE — Zero Days to Expiration):</b> Theo tính chất toán học của quyền chọn, Gamma của hợp đồng gần giá thị trường (at-the-money) tăng vọt khi sát thời điểm đáo hạn. Vì vậy, lượng hợp đồng 0DTE lớn có thể làm các mốc gamma trong ngày phản ứng mạnh hơn nhưng cũng thay đổi nhanh hơn khi gần giờ đóng cửa.</li>
   </ul>
 </part>
+<evidence>
+  <has>
+    <li>Trên hơn 60 hợp đồng futures từ 1974 tới 2020, lợi suất 30 phút cuối phiên đi cùng chiều phần còn lại của ngày, và hiện tượng này gắn với nhu cầu phòng hộ gamma của nhà tạo lập quyền chọn và quỹ ETF đòn bẩy (Baltussen, Da, Lammers, Martens 2021).</li>
+    <li>Việc nhà tạo lập quyền chọn cân bằng lại phòng hộ ảnh hưởng tới biến động và xác suất cú chạy lớn của cổ phiếu cơ sở (Ni, Pearson, Poteshman, White 2021).</li>
+  </has>
+  <lacks>
+    <li>GEX một mình không giải thích hết biến động; tin vĩ mô và các dòng tiền khác vẫn chi phối.</li>
+    <li>Call Wall / Put Wall như mức cản cứng là cách hiểu phổ biến của trader, chưa có nghiên cứu bình duyệt xác nhận.</li>
+  </lacks>
+</evidence>
+<limits>
+  <li>GEX phải giả định nhà tạo lập đứng phía nào của mỗi hợp đồng; giả định sai thì dấu của GEX sai.</li>
+  <li>Vị thế mở (open interest) chỉ cập nhật một lần mỗi ngày; trong phiên, vị thế đã khác.</li>
+  <li>Quyền chọn giao dịch ngoài sàn (OTC) không có trong dữ liệu, nên GEX chỉ là một phần bức tranh.</li>
+  <li>Mỗi nhà cung cấp tính GEX một cách, nên các mức có thể khác nhau giữa các nơi.</li>
+</limits>
+<faq>
+  <fq>Gamma Flip là gì?</fq>
+  <fa>Mức giá ước tính nơi tổng gamma đổi dấu; phía trên thường là vùng gamma dương, phía dưới là vùng gamma âm.</fa>
+  <fq>GEX có cho biết giá sẽ lên hay xuống không?</fq>
+  <fa>Không. GEX nói về môi trường biến động (dễ hẹp hay dễ mở rộng), không nói hướng.</fa>
+  <fq>Vì sao quyền chọn 0DTE quan trọng?</fq>
+  <fa>Gamma của quyền chọn sát giá tăng rất mạnh khi gần đáo hạn, nên quyền chọn hết hạn trong ngày làm các mức gamma trong ngày thay đổi nhanh.</fa>
+</faq>
+<locked>
+  <li>Vận dụng: cách dùng GEX để đọc bối cảnh phiên</li>
+  <li>Lỗi hay gặp</li>
+  <li>Ví dụ trên chart thật</li>
+  <li>Bài tập 5 câu có giải thích</li>
+</locked>
 <sources>
+  <li><a href="https://doi.org/10.1016/j.jfineco.2021.04.029">Baltussen, Da, Lammers, Martens (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1)</a></li>
+  <li><a href="https://doi.org/10.1093/rfs/hhaa082">Ni, Pearson, Poteshman, White (2021), Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?, Review of Financial Studies 34(4)</a></li>
   <li><a href="https://squeezemetrics.com/download/white_paper.pdf">SqueezeMetrics — White Paper: Gamma Exposure (GEX, 2017)</a></li>
   <li><a href="https://www.optionseducation.org/advancedconcepts/gamma">The Options Industry Council (OIC) — Options Greeks: Gamma</a></li>
 </sources>
