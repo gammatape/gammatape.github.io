@@ -1,7 +1,7 @@
 <lesson slug="hap-thu-iceberg" group="orderflow" level="3" minutes="9">
 <title>Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)</title>
 <lead>Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).</lead>
-<answer>Hấp thụ là khi bên chủ động đánh mạnh mà giá không đi được vì có lệnh chờ lớn đỡ. Iceberg là lệnh chờ chỉ hiện một phần, phần còn lại được nạp lại sau mỗi lần khớp. Big trade là giao dịch có cỡ lớn bất thường; sweep là lệnh quét liền qua nhiều mức giá.</answer>
+<answer>Hấp thụ là khi bên chủ động đánh mạnh mà giá không đi được vì có lệnh chờ lớn đỡ. Iceberg là lệnh chờ chỉ hiện một phần, phần còn lại được nạp lại sau mỗi lần khớp. Big trade là giao dịch có cỡ lớn bất thường; sweep là lệnh quét liền qua nhiều mức giá. Lệnh chờ dày trên sổ chưa phải là thanh khoản thật vì có thể bị huỷ trước khi khớp (spoofing), còn lệnh chờ đặt theo sau trên sổ lệnh FIFO dễ gặp rủi ro chọn lọc bất lợi.</answer>
 <part name="ly-thuyet">
   <p>Khi đọc dòng lệnh ở cấp độ sâu hơn, người phân tích không chỉ nhìn tổng khối lượng mỗi nến mà còn theo dõi cách các lệnh lớn tương tác với <b>sổ lệnh giới hạn trung tâm (Central Limit Order Book — CLOB)</b>. Bốn hiện tượng dưới đây phản ánh trực tiếp cuộc giằng co giữa thanh khoản thụ động và lực đánh chủ động.</p>
   <h3>1. Hấp thụ (Absorption)</h3>
@@ -44,22 +44,28 @@
       <td>Giá trượt nhanh qua nhiều bước giá liền kề với tốc độ khớp dày đặc trong thời gian rất ngắn.</td>
     </tr>
   </table>
+  <h3>5. Thanh khoản ảo (Spoofing) và hàng chờ FIFO</h3>
+  <p>Không phải tường lệnh giới hạn dày nào trên sổ lệnh cũng là thanh khoản thật. Một phần lớn lệnh chờ có thể bị đặt rồi huỷ trước khi giá chạm tới; dạng cố ý đặt lệnh lớn không nhằm khớp để tạo ảo giác cung – cầu rồi huỷ gọi là <b>spoofing</b> (hoặc <b>layering</b> khi rải nhiều lớp). Tại Mỹ, hành vi này bị cấm rõ ràng theo Đạo luật Dodd-Frank năm 2010 và hướng dẫn của CFTC năm 2013 (CEA § 4c(a)(5)(C)). Nghiên cứu thực nghiệm từ dữ liệu tài khoản sàn (Lee, Eom và Park, 2013) cũng cho thấy lệnh giả trên sổ lệnh thường tập trung ở các lớp ngoài giá tốt nhất và suy giảm mạnh khi quy định công bố sổ lệnh thay đổi.</p>
+  <p>Ngoài ra, các hợp đồng tương lai thanh khoản cao trên sàn (như chuẩn khớp lệnh <b>FIFO — vào trước khớp trước</b> theo ưu tiên giá rồi thời gian) tạo ra rủi ro <b>chọn lọc bất lợi (adverse selection)</b> cho người đặt lệnh giới hạn chạy theo tường sổ lệnh: nếu đặt lệnh chờ <i>sau khi</i> thấy tường lớn, lệnh của bạn nằm ở cuối hàng chờ — khi giá bật đúng hướng thì dễ hụt khớp, còn khi khớp đủ thì thường là lúc giá đang xuyên qua mức đó. Ngay cả trên dữ liệu sổ lệnh chi tiết từng lệnh (Market-by-Order — MBO), sàn chỉ cho biết mã lệnh và vị trí hàng chờ chứ không gắn nhãn riêng "iceberg"; việc nhận diện iceberg vẫn là suy luận từ chu kỳ nạp lại khối lượng đã khớp.</p>
 </part>
 <evidence>
   <has>
     <li>Iceberg là loại lệnh thật trên sàn: CME Globex cho đặt lệnh chỉ hiện một phần khối lượng (display quantity) và tự nạp lại phần hiện sau mỗi lần khớp.</li>
     <li>Khi thị trường phát hiện iceberg, người tham gia thường phản ứng bằng lệnh thị trường khớp vào nó; iceberg khớp càng nhiều thì tác động lên giá càng nhỏ, giống lệnh tìm thanh khoản hơn là lệnh có thông tin (Frey, Sandås 2017).</li>
     <li>Lệnh dừng lỗ tụ ngay ngoài các mức dễ thấy và khi bị quét có thể tạo chuỗi chạy nhanh (Osler 2003; Osler 2005), là cơ chế đằng sau các cú sweep.</li>
+    <li>Đặt lệnh với ý định huỷ trước khi khớp (spoofing / layering) là hành vi có thật trên sổ lệnh điện tử, bị cấm tại Mỹ từ Đạo luật Dodd-Frank 2010 (hướng dẫn CFTC 2013), và đã được ghi nhận trực tiếp qua dữ liệu tài khoản cấp sàn (Lee, Eom, Park 2013).</li>
   </has>
   <lacks>
     <li>Iceberg do phần mềm phía người dùng tự chia lệnh không để lại dấu hiệu riêng trên dữ liệu sàn; nhận ra nó chỉ là suy luận từ việc lệnh được nạp lại liên tục.</li>
     <li>Hấp thụ báo trước đảo chiều là kinh nghiệm của trader; nghiên cứu cho thấy iceberg giống lệnh tìm thanh khoản, không nhất thiết là lệnh biết trước hướng.</li>
+    <li>Các nghiên cứu về spoofing và cấu trúc sổ lệnh phục vụ giám sát thị trường, không chứng minh rằng giao dịch theo tường sổ lệnh hay "đánh ngược spoofing" mang lại lợi nhuận ròng sau phí và độ trễ hàng chờ FIFO.</li>
   </lacks>
 </evidence>
 <limits>
   <li>Lệnh lớn có thể là phòng hộ hoặc đóng vị thế, không nói lên hướng.</li>
   <li>Hấp thụ có thể bị phá: bên đỡ hết lệnh hoặc rút lệnh thì giá đi tiếp.</li>
   <li>Ngưỡng big trade khác nhau theo mã và theo giờ; một ngưỡng cố định cho mọi mã dễ đánh giá sai.</li>
+  <li>Trên sổ lệnh khớp theo thứ tự thời gian (FIFO), lệnh giới hạn đặt sau khi thấy tường lớn nằm cuối hàng chờ nên dễ hụt khớp khi giá bật ngay và dễ bị khớp khi giá xuyên thủng (chọn lọc bất lợi).</li>
 </limits>
 <faq>
   <fq>Làm sao phân biệt hấp thụ với giá chỉ chững lại?</fq>
@@ -68,17 +74,22 @@
   <fa>Không chắc. Ai cũng đặt được lệnh hiện một phần; cỡ phần ẩn đã khớp mới gợi ý quy mô.</fa>
   <fq>Sweep có nghĩa là giá sẽ chạy tiếp?</fq>
   <fa>Không phải lúc nào cũng vậy. Có sweep mở đầu một nhịp, có sweep chỉ quét stop rồi quay lại; cần xem phản ứng của giá sau đó.</fa>
+  <fq>Tường lệnh chờ lớn trên sổ lệnh có chắc giữ được giá không?</fq>
+  <fa>Không. Lệnh chờ có thể bị huỷ trước khi giá chạm tới, và đặt lệnh chờ theo sau trên sổ FIFO chịu rủi ro chọn lọc bất lợi; chỉ khối lượng đã thực sự khớp mà giá không xuyên qua mới là dấu hiệu hấp thụ.</fa>
 </faq>
 <locked>
   <li>Vận dụng: cách đánh giá các dấu hiệu thanh khoản</li>
   <li>Lỗi hay gặp</li>
+  <li>Kiểm chứng trên dữ liệu: big trade, sweep, hấp thụ và tường sổ lệnh</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 5 câu có giải thích</li>
+  <li>Bài tập 6 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://www.cmegroup.com/education/display-quantity-order-overview.html">CME Group — Display Quantity Order Overview</a></li>
   <li><a href="https://doi.org/10.1142/S2010139217500070">Frey, Sandås (2017), The Impact of Iceberg Orders in Limit Order Books, Quarterly Journal of Finance 7(3)</a></li>
   <li><a href="https://doi.org/10.1016/j.jimonfin.2004.12.002">Osler (2005), Stop-loss orders and price cascades in currency markets, Journal of International Money and Finance 24(2)</a></li>
+  <li><a href="https://www.federalregister.gov/documents/2013/05/28/2013-12365/antidisruptive-practices-authority">CFTC (2013), Antidisruptive Practices Authority — 78 FR 31890 (Dodd-Frank § 747, spoofing)</a></li>
+  <li><a href="https://doi.org/10.1016/j.finmar.2012.05.004">Lee, Eom, Park (2013), Microstructure-based manipulation: Strategic behavior and performance of spoofing traders, Journal of Financial Markets 16(2)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary &amp; Aggressor Execution</a></li>
   <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Effort vs. Result</a></li>
 </sources>
