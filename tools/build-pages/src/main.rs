@@ -31,6 +31,31 @@ const BASE: &str = "https://wyckdelta.com";
 /// Paid members: price list + contact on the Telegram channel (no trial, no Tailscale on the web)
 const VIP: &str = "https://t.me/wyckdeltachart";
 
+/// Safe JSON string literal for embedding inside `<script type="application/ld+json">`.
+/// Escapes `<`, `>`, `&`, U+2028 and U+2029 so untrusted or dynamic text can never break out of `<script>`.
+pub(crate) fn json_str(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str(r#"\""#),
+            '\\' => out.push_str(r#"\\"#),
+            '\n' => out.push_str(r#"\n"#),
+            '\r' => out.push_str(r#"\r"#),
+            '\t' => out.push_str(r#"\t"#),
+            '<' => out.push_str(r#"\u003c"#),
+            '>' => out.push_str(r#"\u003e"#),
+            '&' => out.push_str(r#"\u0026"#),
+            '\u{2028}' => out.push_str(r#"\u2028"#),
+            '\u{2029}' => out.push_str(r#"\u2029"#),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
 // ------------------------------------------------------------------ paths
 static ROOT: OnceLock<PathBuf> = OnceLock::new();
 
@@ -439,6 +464,7 @@ struct Page {
     assets: &'static str,
     news: &'static str,
     fin: bool,
+    schemas: Vec<String>,
 }
 
 fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: String) -> Page {
@@ -463,6 +489,7 @@ fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: Str
         // "Thành viên VIP" on every page, and the same sign-up block closing every data page is a stock template
         // tell (Hallmark checklist). The footer keeps the risk disclaimer on every page.
         fin: cat == "home" || cat == "wyckdelta-chart",
+        schemas: Vec::new(),
     }
 }
 
@@ -702,6 +729,103 @@ struct Ver {
     js: String,
     i18n: String,
     assist: String,
+    hoc_tools: String,
+}
+
+/// JSON-LD structured data for search engines (public information only; never includes prices, internal feeds, or VIP data).
+fn json_ld(p: &Page, title_tag: &str, url: &str) -> String {
+    let mut graph: Vec<String> = Vec::new();
+    let org = format!(
+        r#"{{"@type":"Organization","@id":"{BASE}/#org","name":"Wyckdelta","url":"{BASE}/","logo":"{BASE}/img/icon-180.png","sameAs":["https://t.me/wyckdelta","https://www.facebook.com/profile.php?id=61596278051545","https://www.youtube.com/@wyckdelta","https://www.tiktok.com/@wyckdelta","https://discord.gg/BqzHXYZCG8"]}}"#
+    );
+    if p.cat == "home" {
+        graph.push(org);
+        graph.push(format!(
+            r#"{{"@type":"WebSite","@id":"{BASE}/#website","url":"{BASE}/","name":"Wyckdelta","description":{d},"inLanguage":"vi","publisher":{{"@id":"{BASE}/#org"}},"potentialAction":{{"@type":"SearchAction","target":"{BASE}/tin-tuc/?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}"#,
+            d = json_str(&hoc::strip_plain(&p.desc)),
+        ));
+    } else {
+        let (sec_label, sec_url, _) = section(p.cat);
+        let mut items = vec![format!(
+            r#"{{"@type":"ListItem","position":1,"name":"Trang chủ","item":"{BASE}/"}}"#
+        )];
+        if p.path != sec_url {
+            items.push(format!(
+                r#"{{"@type":"ListItem","position":2,"name":{n},"item":{u}}}"#,
+                n = json_str(sec_label),
+                u = json_str(&format!("{BASE}{sec_url}")),
+            ));
+            items.push(format!(
+                r#"{{"@type":"ListItem","position":3,"name":{n},"item":{u}}}"#,
+                n = json_str(&hoc::strip_plain(&p.h1)),
+                u = json_str(url),
+            ));
+        } else {
+            items.push(format!(
+                r#"{{"@type":"ListItem","position":2,"name":{n},"item":{u}}}"#,
+                n = json_str(sec_label),
+                u = json_str(url),
+            ));
+        }
+        graph.push(format!(
+            r#"{{"@type":"BreadcrumbList","itemListElement":[{}]}}"#,
+            items.join(",")
+        ));
+    }
+    if p.path == "/wyckdelta-chart/" {
+        // RULES.md section 6: wyckdelta.com does not list prices or subscription packages (no Offer/price here).
+        graph.push(format!(
+            r#"{{"@type":"SoftwareApplication","name":"Wyckdelta Chart","applicationCategory":"FinanceApplication","operatingSystem":"Web, Windows","url":"{BASE}/wyckdelta-chart/","description":{d},"inLanguage":"vi","publisher":{{"@id":"{BASE}/#org"}}}}"#,
+            d = json_str(&hoc::strip_plain(&p.desc)),
+        ));
+    } else if !p.schemas.is_empty() {
+        graph.extend(p.schemas.iter().cloned());
+    } else if p.cat != "home" {
+        graph.push(format!(
+            r#"{{"@type":"WebPage","name":{n},"description":{d},"url":{u},"inLanguage":"vi","isPartOf":{{"@id":"{BASE}/#website"}}}}"#,
+            n = json_str(&hoc::strip_plain(title_tag)),
+            d = json_str(&hoc::strip_plain(&p.desc)),
+            u = json_str(url),
+        ));
+    }
+    format!(
+        r#"<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{}]}}</script>"#,
+        graph.join(",")
+    )
+}
+
+/// Machine-readable public index (llmstxt.org). Strictly public URLs and descriptions already on wyckdelta.com.
+fn llms_txt(pg: &[Page]) -> String {
+    let mut out = String::from(
+        "# Wyckdelta\n\n\
+> Trang giới thiệu, hướng dẫn sử dụng, thư viện kiến thức nền tảng (Wyckoff, Volume Profile, Market Profile, Footprint, Delta / CVD, GEX, COT) và nhịp thị trường miễn phí cho Vàng, S&P 500, Nasdaq 100, Dầu WTI và Crypto.\n\
+> Nội dung trên wyckdelta.com chỉ mang tính giáo dục và cung cấp thông tin, không phải lời khuyên đầu tư hay tín hiệu giao dịch.\n\n\
+## Biểu đồ Wyckdelta Chart\n\
+- [Tính năng Wyckdelta Chart](https://wyckdelta.com/wyckdelta-chart/): Giới thiệu phần mềm biểu đồ order flow, Volume Profile, Market Profile và các mức GEX.\n\
+- [Wyckdelta Chart bản Free (Crypto)](https://fchart.wyckdelta.com/): Biểu đồ crypto miễn phí chạy trực tiếp trên trình duyệt.\n\
+- [Chọn bản Free hoặc Thành viên VIP](https://wyckdelta.com/chart.html): Đường dẫn mở bản Free hoặc bản đầy đủ cho Thành viên VIP.\n\
+- [Hướng dẫn đăng nhập](https://wyckdelta.com/huong-dan.html): Hướng dẫn cho Thành viên VIP đăng nhập bằng email.\n\
+- [Quyền riêng tư](https://wyckdelta.com/rieng-tu.html): Chính sách quyền riêng tư và lưu trữ dữ liệu.\n\n\
+## Thư viện kiến thức (/hoc/)\n",
+    );
+    for p in pg.iter().filter(|p| p.cat == "hoc") {
+        out.push_str(&format!(
+            "- [{}]({BASE}{}): {}\n",
+            hoc::strip_plain(&p.title),
+            p.path,
+            hoc::strip_plain(&p.desc)
+        ));
+    }
+    out.push_str("\n## Nhịp thị trường, vị thế và vĩ mô (miễn phí)\n");
+    for p in pg.iter().filter(|p| matches!(p.cat, "thi-truong" | "vi-the" | "vi-mo" | "tin-tuc")) {
+        out.push_str(&format!(
+            "- [{}]({BASE}{}): {}\n",
+            hoc::strip_plain(&p.title),
+            p.path,
+            hoc::strip_plain(&p.desc)
+        ));
+    }
+    out
 }
 
 fn page(p: &Page, v: &Ver) -> String {
@@ -738,7 +862,13 @@ fn page(p: &Page, v: &Ver) -> String {
     let kicker = if p.kicker.is_empty() || !crumb.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
     let h = if p.hero { "h2" } else { "h1" };
     let desc = &p.desc;
-    let (v_css, v_js, v_i18n, v_assist) = (&v.css, &v.js, &v.i18n, &v.assist);
+    let (v_css, v_js, v_i18n, v_assist, v_hoc_tools) = (&v.css, &v.js, &v.i18n, &v.assist, &v.hoc_tools);
+    let ld_json = json_ld(p, &title_tag, &url);
+    let hoc_tools_tag = if p.body.contains("data-hoc-tool=") {
+        format!("\n<script type=\"module\" src=\"/hoc-tools.js?v={v_hoc_tools}\"></script>")
+    } else {
+        String::new()
+    };
     let menu = svg("menu");
     let search = svg("search");
     let topnav = topnav(cat);
@@ -764,6 +894,7 @@ fn page(p: &Page, v: &Ver) -> String {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
+{ld_json}
 <script src="/i18n.js?v={v_i18n}"></script>
 <script src="/assist.js?v={v_assist}" defer></script>
 <script>try {{ if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}</script>
@@ -893,7 +1024,7 @@ fn page(p: &Page, v: &Ver) -> String {
     parts.push(format!(
         r#"</div>
 
-<script type="module" src="/app.js?v={v_js}"></script>
+<script type="module" src="/app.js?v={v_js}"></script>{hoc_tools_tag}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5df5afcbbd9046bf8af0256168f49f57"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -912,12 +1043,18 @@ fn out_path(path: &str) -> PathBuf {
     }
 }
 
-/// (file, content) in build order: every page, then sitemap.xml and robots.txt.
+/// (file, content) in build order: every page, then sitemap.xml, robots.txt and llms.txt.
 fn build() -> Vec<(PathBuf, String)> {
-    let v = Ver { css: ver(&["app.css"]), js: ver(&["app.js", "charts.js"]), i18n: ver(&["i18n.js"]), assist: ver(&["assist.js"]) };
+    let v = Ver {
+        css: ver(&["app.css"]),
+        js: ver(&["app.js", "charts.js"]),
+        i18n: ver(&["i18n.js"]),
+        assist: ver(&["assist.js"]),
+        hoc_tools: ver(&["hoc-tools.js"]),
+    };
     let pg = pages();
     let mut out: Vec<(PathBuf, String)> = pg.iter().map(|p| (out_path(&p.path), page(p, &v))).collect();
-    // robots.txt and sitemap.xml for the section pages
+    // robots.txt, sitemap.xml and llms.txt for the public pages
     let mut urls: Vec<String> = pg.iter().map(|p| format!("{BASE}{}", p.path)).collect();
     for x in ["/cau-noi-mt5.html", "/huong-dan.html", "/chart.html", "/rieng-tu.html"] {
         urls.push(format!("{BASE}{x}"));
@@ -928,6 +1065,7 @@ fn build() -> Vec<(PathBuf, String)> {
     );
     out.push((site().join("sitemap.xml"), sm));
     out.push((site().join("robots.txt"), format!("User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")));
+    out.push((site().join("llms.txt"), llms_txt(&pg)));
     out
 }
 
@@ -1009,7 +1147,7 @@ fn dom_guard_problems(i18n_js: &str, pages: &[(String, String)]) -> Vec<String> 
 
 #[cfg(test)]
 mod tests {
-    use super::dom_guard_problems;
+    use super::{dom_guard_problems, json_ld, json_str, llms_txt, p};
 
     fn page(s: &str) -> Vec<(String, String)> {
         vec![("p.html".to_string(), s.to_string())]
@@ -1037,5 +1175,39 @@ mod tests {
     #[test]
     fn page_without_app_is_fine() {
         assert!(dom_guard_problems("DOM_NULL_GUARD", &page("<p>static</p>")).is_empty());
+    }
+
+    #[test]
+    fn json_str_escapes_script_breakout() {
+        let s = json_str("a</script>&\"b\"\n");
+        assert!(!s.contains("</script>") && !s.contains('<') && !s.contains('&'));
+        assert!(s.contains(r#"\u003c/script\u003e"#) && s.contains(r#"\""#));
+    }
+
+    #[test]
+    fn json_ld_emits_expected_types_without_prices() {
+        let home = p("/", "home", "Wyckdelta", "Home", "Desc", String::new());
+        let h_ld = json_ld(&home, "Wyckdelta", "https://wyckdelta.com/");
+        assert!(h_ld.contains(r#""@type":"Organization""#) && h_ld.contains(r#""@type":"WebSite""#) && h_ld.contains(r#""@type":"SearchAction""#));
+
+        let chart = p("/wyckdelta-chart/", "wyckdelta-chart", "Wyckdelta Chart", "Chart", "Desc", String::new());
+        let c_ld = json_ld(&chart, "Wyckdelta Chart", "https://wyckdelta.com/wyckdelta-chart/");
+        assert!(c_ld.contains(r#""@type":"SoftwareApplication""#) && c_ld.contains(r#""@type":"BreadcrumbList""#));
+        assert!(!c_ld.contains(r#""Offer""#) && !c_ld.contains(r#""price""#));
+    }
+
+    #[test]
+    fn llms_txt_has_only_public_info_and_no_leaks() {
+        let sample = vec![
+            p("/hoc/wyckoff/", "hoc", "Wyckoff", "Wyckoff", "Lý thuyết Wyckoff", String::new()),
+            p("/thi-truong/vang/", "thi-truong", "Vàng", "Vàng", "Số liệu vàng", String::new()),
+        ];
+        let txt = llms_txt(&sample);
+        assert!(txt.contains("https://wyckdelta.com/hoc/wyckoff/"));
+        assert!(txt.contains("https://fchart.wyckdelta.com/"));
+        let low = txt.to_lowercase();
+        for forbidden in ["8777", "8780", "rithmic", "exness", "tailscale", "gammatape", "1.000.000", "1000k", "mt5"] {
+            assert!(!low.contains(forbidden), "llms.txt leaked forbidden term: {forbidden}");
+        }
     }
 }

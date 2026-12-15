@@ -26,7 +26,7 @@
 //! "how far the evidence goes" (studies vs. not proven), limits and risks, the members' note naming what is locked,
 //! FAQ, sources. Public evidence cites published studies only: Wyckdelta's own measurements stay in the members' part.
 
-use super::{p, read, related, svg, Page, DISCLAIMER, VIP as VIP_URL};
+use super::{json_str, p, read, related, svg, Page, BASE, DISCLAIMER, VIP as VIP_URL};
 use regex::Regex;
 use std::sync::OnceLock;
 
@@ -89,6 +89,19 @@ fn cap(src: &str, file: &str, pat: &str) -> String {
 
 fn strip_tags(s: &str) -> String {
     re(r"<[^>]*>").replace_all(s, " ").into_owned()
+}
+
+pub(crate) fn strip_plain(s: &str) -> String {
+    strip_tags(s)
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&nbsp;", " ")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 /// Minutes to read the lead + theory, at least 1.
@@ -206,10 +219,75 @@ fn number_headings(theory: &str) -> (String, Vec<(String, String)>) {
     (out, toc)
 }
 
+fn tool_html(slug: &str) -> &'static str {
+    match slug {
+        "wyckoff" => concat!(
+            r#"<section class="lpart htool" id="cong-cu" data-hoc-tool="pnf">"#,
+            r#"<div class="htool-head"><h2>Công cụ tính mục tiêu giá PnF (Wyckoff)</h2><span class="htool-tag">Chạy trên trình duyệt</span></div>"#,
+            r#"<p class="htool-lead">Thực hành quy luật Nguyên nhân và Kết quả theo công thức Point &amp; Figure chuẩn Wyckoff: biên độ = số cột × cỡ ô × số ô đảo chiều.</p>"#,
+            r#"<div class="htool-grid">"#,
+            r#"<div class="htool-field htool-wide"><label for="pnf-dir">Chiều đếm</label><select id="pnf-dir" data-f="dir"><option value="up">Tích luỹ (hướng lên)</option><option value="down">Phân phối (hướng xuống)</option></select></div>"#,
+            r#"<div class="htool-field"><label for="pnf-base">Mốc giá xuất phát</label><input id="pnf-base" data-f="base" type="number" inputmode="decimal" min="0.0001" step="any" value="2650"></div>"#,
+            r#"<div class="htool-field"><label for="pnf-cols">Số cột ngang</label><input id="pnf-cols" data-f="cols" type="number" inputmode="decimal" min="1" max="10000" step="1" value="10"></div>"#,
+            r#"<div class="htool-field"><label for="pnf-box">Cỡ mỗi ô (Box)</label><input id="pnf-box" data-f="box" type="number" inputmode="decimal" min="0.0001" step="any" value="1"></div>"#,
+            r#"<div class="htool-field"><label for="pnf-rev">Đảo chiều (Reversal)</label><input id="pnf-rev" data-f="rev" type="number" inputmode="decimal" min="1" max="100" step="1" value="3"></div>"#,
+            r#"</div>"#,
+            r#"<div class="htool-out" aria-live="polite">"#,
+            r#"<div class="htool-kpi"><span>Biên độ mục tiêu</span><b class="htool-val num" data-o="move" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi pri"><span>Mốc giá ước lượng</span><b class="htool-val num" data-o="target" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi"><span>Phép tính</span><b class="htool-val num" data-o="formula" data-i18n-skip>—</b></div>"#,
+            r#"</div>"#,
+            r#"<p class="htool-msg" data-o="note" data-i18n-skip aria-live="polite"></p>"#,
+            r#"<div class="htool-foot"><small>Công cụ minh hoạ học tập chạy ngay trên trình duyệt, không lưu dữ liệu; không phải lời khuyên đầu tư.</small>"#,
+            r#"<a class="btn green sm" href="https://fchart.wyckdelta.com/" target="_blank" rel="noopener">Mở Wyckdelta Chart Free</a></div>"#,
+            r#"</section>"#
+        ),
+        "footprint" | "volume-profile" => concat!(
+            r#"<section class="lpart htool" id="cong-cu" data-hoc-tool="possize">"#,
+            r#"<div class="htool-head"><h2>Công cụ tính khối lượng lệnh và tỷ lệ R:R</h2><span class="htool-tag">Chạy trên trình duyệt</span></div>"#,
+            r#"<p class="htool-lead">Đặt dừng lỗ ở biên vùng Volume Profile hoặc vùng mất cân bằng Footprint, rồi tính ngay khối lượng tối đa đúng mức rủi ro cho phép.</p>"#,
+            r#"<div class="htool-grid">"#,
+            r#"<div class="htool-field"><label for="ps-sym">Loại tài sản</label><select id="ps-sym" data-f="sym">"#,
+            r#"<option value="BTC">BTC/USDT (Crypto)</option>"#,
+            r#"<option value="ETH">ETH/USDT (Crypto)</option>"#,
+            r#"<option value="MGC">Vàng Micro (MGC)</option>"#,
+            r#"<option value="GC">Vàng Tiêu chuẩn (GC)</option>"#,
+            r#"<option value="MES">S&amp;P 500 Micro (MES)</option>"#,
+            r#"<option value="ES">S&amp;P 500 E-mini (ES)</option>"#,
+            r#"<option value="MNQ">Nasdaq 100 Micro (MNQ)</option>"#,
+            r#"<option value="NQ">Nasdaq 100 E-mini (NQ)</option>"#,
+            r#"</select></div>"#,
+            r#"<div class="htool-field"><label for="ps-eq">Vốn tài khoản (USD)</label><input id="ps-eq" data-f="equity" type="number" inputmode="decimal" min="1" step="any" value="10000"></div>"#,
+            r#"<div class="htool-field"><label for="ps-risk">Rủi ro tối đa (%)</label><input id="ps-risk" data-f="risk" type="number" inputmode="decimal" min="0.05" max="100" step="0.1" value="1"></div>"#,
+            r#"<div class="htool-field"><label for="ps-entry">Giá vào dự kiến</label><input id="ps-entry" data-f="entry" type="number" inputmode="decimal" min="0.0001" step="any" value="95000"></div>"#,
+            r#"<div class="htool-field"><label for="ps-sl">Mức dừng lỗ (SL)</label><input id="ps-sl" data-f="sl" type="number" inputmode="decimal" min="0.0001" step="any" value="94500"></div>"#,
+            r#"<div class="htool-field"><label for="ps-tp">Mức mục tiêu (TP)</label><input id="ps-tp" data-f="tp" type="number" inputmode="decimal" min="0.0001" step="any" value="96500"></div>"#,
+            r#"</div>"#,
+            r#"<div class="htool-out" aria-live="polite">"#,
+            r#"<div class="htool-kpi"><span>Tiền rủi ro tối đa</span><b class="htool-val num" data-o="riskUsd" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi"><span>Khoảng dừng lỗ</span><b class="htool-val num" data-o="slDist" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi pri"><span>Khối lượng tối đa</span><b class="htool-val num" data-o="qty" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi"><span>Tỷ lệ R:R</span><b class="htool-val num" data-o="rr" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi"><span>Hoà vốn (Win rate)</span><b class="htool-val num" data-o="be" data-i18n-skip>—</b></div>"#,
+            r#"<div class="htool-kpi"><span>Lãi / Lỗ dự kiến</span><b class="htool-val num" data-o="pnl" data-i18n-skip>—</b></div>"#,
+            r#"</div>"#,
+            r#"<p class="htool-msg" data-o="note" data-i18n-skip aria-live="polite"></p>"#,
+            r#"<div class="htool-foot"><small>Công cụ minh hoạ học tập chạy ngay trên trình duyệt, chưa tính phí sàn và trượt giá; không phải lời khuyên đầu tư.</small>"#,
+            r#"<a class="btn green sm" href="https://fchart.wyckdelta.com/" target="_blank" rel="noopener">Mở Wyckdelta Chart Free</a></div>"#,
+            r#"</section>"#
+        ),
+        _ => "",
+    }
+}
+
 fn body(l: &Lesson) -> String {
     let (theory, heads) = number_headings(&l.theory);
+    let tool = tool_html(&l.slug);
     let sub: String = heads.iter().map(|(id, t)| format!(r##"<li><a href="#{id}">{t}</a></li>"##)).collect();
     let mut toc_html = format!(r##"<li><a href="#ly-thuyet">Lý thuyết</a><ul>{sub}</ul></li>"##);
+    if !tool.is_empty() {
+        toc_html += r##"<li><a href="#cong-cu">Công cụ thực hành</a></li>"##;
+    }
     for (id, t) in [
         ("bang-chung", "Bằng chứng tới đâu"),
         ("gioi-han", "Giới hạn và rủi ro"),
@@ -230,6 +308,7 @@ fn body(l: &Lesson) -> String {
             r#"<div class="lans"><b>Trả lời nhanh</b><p>{answer}</p></div>"#,
             r#"<nav class="ltoc" aria-label="Mục lục"><b>Mục lục</b><ol>{toc}</ol></nav>"#,
             r#"<section class="lpart" id="ly-thuyet"><h2>Lý thuyết</h2>{theory}</section>"#,
+            r#"{tool}"#,
             r#"<section class="lpart" id="bang-chung"><h2>Bằng chứng tới đâu</h2>"#,
             r#"<div class="lev lev-has"><h3>Có nghiên cứu ủng hộ</h3><ul>{has}</ul></div>"#,
             r#"<div class="lev lev-lacks"><h3>Chưa đủ bằng chứng</h3><ul>{lacks}</ul></div></section>"#,
@@ -243,6 +322,7 @@ fn body(l: &Lesson) -> String {
         answer = l.answer,
         toc = toc_html,
         theory = theory,
+        tool = tool,
         has = l.has,
         lacks = l.lacks,
         limits = l.limits,
@@ -251,6 +331,33 @@ fn body(l: &Lesson) -> String {
         src = l.sources,
         disc = DISCLAIMER
     )
+}
+
+fn lesson_schemas(l: &Lesson) -> Vec<String> {
+    let page_url = format!("{BASE}{}", url(&l.slug));
+    let article = format!(
+        r#"{{"@type":"Article","headline":{h},"description":{d},"inLanguage":"vi","url":{u},"mainEntityOfPage":{u},"timeRequired":"PT{m}M","author":{{"@id":"{BASE}/#org"}},"publisher":{{"@id":"{BASE}/#org"}}}}"#,
+        h = json_str(&strip_plain(&l.title)),
+        d = json_str(&strip_plain(&l.lead)),
+        u = json_str(&page_url),
+        m = l.minutes,
+    );
+    let qas: Vec<String> = l
+        .faq
+        .iter()
+        .map(|(q, a)| {
+            format!(
+                r#"{{"@type":"Question","name":{q},"acceptedAnswer":{{"@type":"Answer","text":{a}}}}}"#,
+                q = json_str(&strip_plain(q)),
+                a = json_str(&strip_plain(a)),
+            )
+        })
+        .collect();
+    let faq = format!(
+        r#"{{"@type":"FAQPage","mainEntity":[{}]}}"#,
+        qas.join(",")
+    );
+    vec![article, faq]
 }
 
 fn url(slug: &str) -> String {
@@ -273,9 +380,11 @@ pub fn pages() -> Vec<Page> {
             }
             rel.push(("Tất cả bài học".into(), "/hoc/".into(), "Thư viện kiến thức".into()));
             let rel_ref: Vec<(&str, &str, &str)> = rel.iter().map(|(a, b, c)| (a.as_str(), b.as_str(), c.as_str())).collect();
-            p(&url(&l.slug), "hoc", &l.title, &l.title, &l.lead, body(l) + &related(&rel_ref))
+            let mut pg = p(&url(&l.slug), "hoc", &l.title, &l.title, &l.lead, body(l) + &related(&rel_ref))
                 .kicker("Học")
-                .no_data()
+                .no_data();
+            pg.schemas = lesson_schemas(l);
+            pg
         })
         .collect()
 }
@@ -308,12 +417,30 @@ pub fn hub() -> Page {
     let intro = format!(
         "{n} bài lý thuyết theo lộ trình: bối cảnh (Wyckoff), vị trí (profile), xác nhận (order flow), chế độ biến động (GEX). Bản đầy đủ có vận dụng, ví dụ trên chart thật và bài tập cho thành viên trong Wyckdelta Chart."
     );
-    p("/hoc/", "hoc", "Thư viện kiến thức order flow, Wyckoff, Volume Profile, GEX", "Thư viện kiến thức",
+    let parts: Vec<String> = ls
+        .iter()
+        .map(|l| {
+            format!(
+                r#"{{"@type":"Article","name":{t},"url":{u}}}"#,
+                t = json_str(&strip_plain(&l.title)),
+                u = json_str(&format!("{BASE}{}", url(&l.slug))),
+            )
+        })
+        .collect();
+    let hub_schema = format!(
+        r#"{{"@type":"CollectionPage","name":{n},"description":{d},"inLanguage":"vi","url":"{BASE}/hoc/","hasPart":[{p}]}}"#,
+        n = json_str("Thư viện kiến thức order flow, Wyckoff, Volume Profile, GEX"),
+        d = json_str("Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc."),
+        p = parts.join(","),
+    );
+    let mut pg = p("/hoc/", "hoc", "Thư viện kiến thức order flow, Wyckoff, Volume Profile, GEX", "Thư viện kiến thức",
         "Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc.",
         html)
         .intro(&intro)
         .kicker("Học")
-        .no_data()
+        .no_data();
+    pg.schemas = vec![hub_schema];
+    pg
 }
 
 #[cfg(test)]
@@ -404,6 +531,19 @@ mod tests {
     fn reading_minutes_rounds_up() {
         assert_eq!(reading_minutes(&"w ".repeat(WPM + 1)), 2);
         assert_eq!(reading_minutes("<p></p>"), 1);
+    }
+
+    #[test]
+    fn wyckoff_and_footprint_include_interactive_tool_and_faq_schema() {
+        let w = parse(&SRC.replace(r#"slug="x""#, r#"slug="wyckoff""#), "t");
+        let wh = body(&w);
+        assert!(wh.contains(r#"data-hoc-tool="pnf""#) && wh.contains(r##"href="#cong-cu""##));
+        let f = parse(&SRC.replace(r#"slug="x""#, r#"slug="footprint""#), "t");
+        assert!(body(&f).contains(r#"data-hoc-tool="possize""#));
+        let sc = lesson_schemas(&w);
+        assert_eq!(sc.len(), 2);
+        assert!(sc[0].contains(r#""@type":"Article""#));
+        assert!(sc[1].contains(r#""@type":"FAQPage""#) && sc[1].contains(r#""name":"Q1""#));
     }
 
 }

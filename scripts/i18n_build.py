@@ -104,7 +104,8 @@ def walk_page(soup, units, frags):
     def visit(el):
         if skipped(el):
             if el.name == "script" and not el.get("src") and el.string:
-                js_fragments(el.string, frags)
+                if (el.get("type") or "").lower() not in ("application/ld+json", "application/json"):
+                    js_fragments(el.string, frags)
             return
         for k, v in el.attrs.items():
             if isinstance(v, str) and VI.search(v) and (k in ATTRS or (el.name == "meta" and k == "content")):

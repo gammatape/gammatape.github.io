@@ -1368,3 +1368,38 @@ html[lang="vi"] .sec-head h2, html[lang="vi"] .bento-head h2, html[lang="vi"] .p
 .lsrc { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; }
 .lsrc h2 { font-size: 17px; margin: 0 0 6px; }
 .lsrc li { font-size: 14px; }
+
+/* Interactive practice calculators embedded inside /hoc/ lessons (2026-12-15) */
+.htool { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); }
+.htool-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 12px; }
+.htool-head h2 { margin: 0 !important; font-size: 19px; }
+.htool-tag { font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 3px 9px; border-radius: 999px; }
+.htool-lead { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.htool-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.htool-field { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.htool-wide { grid-column: span 2; }
+.htool-field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.htool-field input, .htool-field select { width: 100%; min-height: 44px; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--line2); background: var(--bg2); color: var(--text); font: 600 15px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums; }
+.htool-field select { font-family: var(--sans); font-weight: 600; font-size: 14px; }
+.htool-field input:focus, .htool-field select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.htool-out { margin-top: 14px; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.htool-kpi { padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); display: grid; gap: 3px; min-width: 0; }
+.htool-kpi.pri { border-color: var(--gold); background: var(--gold-soft); }
+.htool-kpi span { font-size: 12.5px; color: var(--muted); }
+.htool-val { font-size: 18px; font-weight: 700; color: var(--text); }
+.htool-msg { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+.htool-msg.warn { color: var(--warn); }
+.htool-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 10px 16px; }
+.htool-foot small { color: var(--faint); font-size: 12.5px; flex: 1 1 240px; }
+@media (max-width: 640px) {
+  .htool { padding: 14px; }
+  .htool-grid { grid-template-columns: 1fr 1fr; }
+  .htool-field:has(select) { grid-column: span 2; }
+  .htool-out { grid-template-columns: 1fr 1fr; }
+  .htool-out > .htool-kpi:last-child:nth-child(odd) { grid-column: span 2; }
+  .htool-val { font-size: 15.5px; }
+}
+
