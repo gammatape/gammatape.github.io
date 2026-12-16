@@ -359,6 +359,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }, 5000);
   document.addEventListener('click', e => {
     const a = e.target && e.target.closest && e.target.closest('a[href*="t.me/"]');
-    if (a) send({ ev: /t\.me\/wyckdeltachart/i.test(a.href) ? 'community_vip' : 'community_tg' });
+    if (!a) return;
+    const h = a.href || '';
+    const ev = /t\.me\/wyckdelta_vip_bot\b/i.test(h)
+      ? (/[?&]start=trial(?:&|$)/i.test(h) ? 'vip_trial' : 'vip_bot')
+      : /t\.me\/wyckdeltachart\b/i.test(h) ? 'community_vip' : 'community_tg';
+    send({ ev });
   }, true);
 })();
