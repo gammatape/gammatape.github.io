@@ -1,4 +1,4 @@
 {
- "payload": "{\"app\":\"wyckdelta-windows\",\"version\":\"1.7.3\",\"url\":\"https://wyckdelta.com/download/Wyckdelta.exe\",\"sha256\":\"eb66ffaf9a9363288d0b0af3f450aa7d2d862aa623081b39607a918e3320eb1f\",\"size\":4814336}",
- "sig": "TWytg5nqZv75d+NdRiLVCZJlyPoVGc6p97NDo+gq1GncHPFXUx/qkoBb9NlJ4dcLJbqPEOZD8NCySgESEHMgAA=="
+ "payload": "{\"app\":\"wyckdelta-windows\",\"version\":\"1.7.4\",\"url\":\"https://wyckdelta.com/download/Wyckdelta.exe\",\"sha256\":\"37648e9088cb304b049517eb387bf8f9788c7bb5ba287ceceb4b56efd506f583\",\"size\":4819968}",
+ "sig": "Zi5awEJxA1qvF4ZQgKxm+6dJv/FoKaGds2IH8l0gpoAlbMZYwKQxM9bYw+4IMhXUiHJlAb2oDxQsMD3bYg8zDw=="
 }
