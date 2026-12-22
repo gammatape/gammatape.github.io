@@ -48,6 +48,9 @@
     </tr>
   </table>
   <p><i>Lưu ý:</i> Bảng trên mô tả hình dạng phiên sau khi ngày giao dịch kết thúc; riêng IB hẹp không dự báo được Trend Day.</p>
+  <h3>Đỉnh và đáy phiên thường hình thành lúc nào?</h3>
+  <p>Đỉnh hoặc đáy của phiên hay xuất hiện ngay ở đoạn đầu, và điều này thường được giải thích là dấu vết của dòng tiền lớn. Trước khi gán ý nghĩa, cần biết <b>mốc ngẫu nhiên</b>: ngay cả một đường giá đi hoàn toàn ngẫu nhiên, không lệch về phía nào, cũng có đỉnh và đáy dồn về hai đầu khoảng thời gian chứ không rải đều. Toán học gọi đây là <b>luật arcsine</b> (Paul Lévy, 1939): với chuyển động ngẫu nhiên có độ biến động đều, khả năng đỉnh rơi vào 10% thời gian đầu là khoảng 20%, và rơi vào 10% thời gian cuối cũng khoảng 20%; đáy cũng vậy.</p>
+  <p>Thị trường thật còn có độ biến động không đều trong ngày: giờ nào giá chạy rộng thì giờ đó dễ tạo cực trị hơn. Vì vậy câu "đỉnh / đáy ngày hay hình thành ở giờ X" chỉ có giá trị khi tần suất cao hơn hẳn mốc ngẫu nhiên có cùng nhịp biến động. Ngoài ra, khi phiên còn đang chạy thì đỉnh và đáy đang thấy mới là cực trị tạm thời; chỉ khi phiên kết thúc mới biết chắc.</p>
 </part>
 <evidence>
   <has>
@@ -57,6 +60,7 @@
   <lacks>
     <li>Rất ít nghiên cứu bình duyệt kiểm định các dạng ngày hay quy tắc Initial Balance như quy tắc giao dịch.</li>
     <li>Tần suất các dạng ngày khác nhau theo thị trường và thời kỳ; con số trong sách không áp dụng thẳng cho mọi mã.</li>
+    <li>Đỉnh hoặc đáy phiên hay nằm ở đoạn đầu chưa phải bằng chứng về dòng tiền lớn: đường giá ngẫu nhiên cũng có đặc điểm này (luật arcsine, Lévy 1939).</li>
   </lacks>
 </evidence>
 <limits>
@@ -71,16 +75,19 @@
   <fa>Không. Single print cho thấy giá đi nhanh qua vùng đó; giá hay quay lại kiểm tra, nhưng không có gì bắt buộc.</fa>
   <fq>Poor high là gì?</fq>
   <fa>Đỉnh phiên có từ hai chữ cái trở lên cùng mức, cho thấy đấu giá chưa kết thúc gọn ở đó, nên đỉnh này dễ bị kiểm tra lại.</fa>
+  <fq>Đỉnh hoặc đáy ngày hay hình thành sớm, vậy có đoán được hướng không?</fq>
+  <fa>Không. Đường giá ngẫu nhiên cũng hay có đỉnh hoặc đáy nằm gần đầu hay cuối phiên, nên riêng việc cực trị hình thành sớm không cho biết hướng đi. Nó chỉ giúp hình dung phần nào của biên độ ngày có thể đã xong.</fa>
 </faq>
 <locked>
   <li>Vận dụng: cách ứng dụng Market Profile khi theo dõi phiên</li>
   <li>Kiểm chứng trên dữ liệu thật</li>
   <li>Lỗi hay gặp</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 7 câu có giải thích</li>
+  <li>Bài tập 8 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.1111/1540-6261.00588">Osler (2003), Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis, Journal of Finance 58(5)</a></li>
   <li><a href="https://jimdaltontrading.com/market-profile/">Jim Dalton Trading — Market Profile Primer (J. Peter Steidlmayer &amp; James Dalton, Mind Over Markets)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Arcsine_laws_(Wiener_process)">Wikipedia — Arcsine laws (Wiener process), Lévy 1939</a></li>
 </sources>
 </lesson>
