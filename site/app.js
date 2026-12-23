@@ -1001,6 +1001,20 @@ for (const a of document.querySelectorAll(".fly a, .tn-dd a")) if (a.getAttribut
   }
 }
 
+// Phone hero gallery: the browser does the swiping (scroll snap), this only moves the dot
+{
+  const snap = $("hero-snap"), dots = $("snap-dots");
+  if (snap && dots) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) {
+        const k = [...snap.children].indexOf(e.target);
+        [...dots.children].forEach((d, i) => d.classList.toggle("on", i === k));
+      }
+    }, { root: snap, threshold: .6 });
+    for (const f of snap.children) io.observe(f);
+  }
+}
+
 // Homepage interactive market focus tabs
 {
   const htabs = $("home-tabs");

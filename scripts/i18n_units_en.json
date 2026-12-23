@@ -1740,5 +1740,21 @@
  "{0}Công cụ minh hoạ học tập chạy ngay trên trình duyệt, không lưu dữ liệu; không phải lời khuyên đầu tư.{/0}{1}Mở Wyckdelta Chart Free{/1}": "{0}Educational calculator running locally in your browser, no data stored; not investment advice.{/0}{1}Open Wyckdelta Chart Free{/1}",
  "{0}Công cụ thực hành{/0}": "{0}Practice calculator{/0}",
  "Đảo chiều (Reversal)": "Reversal boxes",
- "Đặt dừng lỗ ở biên vùng Volume Profile hoặc vùng mất cân bằng Footprint, rồi tính ngay khối lượng tối đa đúng mức rủi ro cho phép.": "Place your stop outside a Volume Profile boundary or Footprint imbalance zone, then size the position to match your maximum risk."
+ "Đặt dừng lỗ ở biên vùng Volume Profile hoặc vùng mất cân bằng Footprint, rồi tính ngay khối lượng tối đa đúng mức rủi ro cho phép.": "Place your stop outside a Volume Profile boundary or Footprint imbalance zone, then size the position to match your maximum risk.",
+ "Call Wall, Put Wall, Gamma Flip (0DTE & GEX1–5) và profile gamma theo từng strike vẽ trực tiếp trên giá.": "Call Wall, Put Wall, Gamma Flip (0DTE & GEX1–5) and per-strike GEX profile drawn right on price.",
+ "Footprint bid × ask từng mức giá, xếp chồng mất cân bằng, vùng hấp thụ và cú quét thanh khoản.": "Per-price bid × ask footprint, stacked imbalances, absorption zones and liquidity sweeps.",
+ "Footprint, sổ lệnh và lệnh lớn, chạy ngay trên trình duyệt.": "Footprint, order book and big trades, right in your browser.",
+ "Gamma Surface 10 phiên vẽ phía sau nến giúp nhìn nhanh vùng giá dealer đang phòng hộ mạnh nhất.": "10-session Gamma Surface behind the candles showing where dealer hedging concentrates.",
+ "Khung 1 phút, ảnh chụp thật ngày 17/12/2026.": "1-minute chart, real screenshot from Dec 17, 2026.",
+ "{0}Bản Free{/0}{1}Crypto, vàng, bạc perp: footprint, heatmap, Volume Profile. Không có GEX, CME.{/1}": "{0}Free{/0}{1}Crypto, gold and silver perps: footprint, heatmap, Volume Profile. No GEX or CME.{/1}",
+ "{0}Bảng GEX & Mobile{/0}{1}bản VIP{/1}": "{0}GEX panel & mobile{/0}{1}VIP version{/1}",
+ "{0}Footprint Bid × Ask{/0}{1}bản VIP{/1}": "{0}Footprint Bid × Ask{/0}{1}VIP version{/1}",
+ "{0}Footprint vàng perp{/0}{1}bản Free{/1}": "{0}Gold perp footprint{/0}{1}Free version{/1}",
+ "{0}Gamma Surface{/0}{1}bản VIP{/1}": "{0}Gamma Surface{/0}{1}VIP version{/1}",
+ "{0}Heatmap & Iceberg{/0}{1}bản VIP{/1}": "{0}Heatmap & Iceberg{/0}{1}VIP version{/1}",
+ "{0}Nhìn xuyên dòng tiền thật và {1}tường giá dealer{/1}, ngay trên một biểu đồ{/0}{2}Thấy bên mua, bên bán đang {3}đánh nhau ở giá nào{/3}, ngay trên cây nến{/2}": "{0}See through real order flow and {1}dealer price walls{/1}, on one chart{/0}{2}See {3}the exact prices{/3} where buyers and sellers fight, inside each candle{/2}",
+ "{0}Tường giá GEX{/0}{1}bản VIP{/1}": "{0}GEX price walls{/0}{1}VIP version{/1}",
+ "{0}VIP{/0}{1}Vàng GC, ES, NQ của CME, mức GEX, iceberg.{/1}": "{0}VIP{/0}{1}CME Gold GC, ES, NQ, GEX levels, iceberg.{/1}",
+ "{0}{1}{/1}{2}{/2}{3}{/3}{4}{/4}{5}{/5}{6}{/6}{/0} {7}Xem chi tiết tính năng →{/7}": "{0}{1}{/1}{2}{/2}{3}{/3}{4}{/4}{5}{/5}{6}{/6}{/0} {7}See all features →{/7}",
+ "Đủ Bảng GEX, biên độ kỳ vọng 1 ngày, footprint và heatmap mượt mà ngay trên điện thoại.": "Full GEX panel, expected 1-day range, footprint and heatmap smoothly on your phone."
 }

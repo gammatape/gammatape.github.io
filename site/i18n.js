@@ -24,7 +24,7 @@
 (() => {
 'use strict';
 const KEY = 'wd-lang';
-const DICT_V = 'ed603713d2';  // i18n_en.js version, written by scripts/i18n_build.py
+const DICT_V = 'b0b3caba9e';  // i18n_en.js version, written by scripts/i18n_build.py
 function readLang() {
   try {
     const q = new URLSearchParams(location.search).get('lang');

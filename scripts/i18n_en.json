@@ -1204,5 +1204,7 @@
  "Xây dựng trình tự đọc thị trường nhất quán bằng cách ghép Wyckoff, Volume / Market Profile, Order Flow và chế độ biến động GEX.": "Build a consistent top-down workflow combining Wyckoff, Volume / Market Profile, Order Flow, and GEX volatility regimes.",
  "Đọc cấu trúc đấu giá theo thời gian qua TPO, Initial Balance, single print, poor high / low và phân loại các dạng ngày phiên.": "Read time-based auction structure through TPO, Initial Balance, single prints, poor highs/lows, and session day types.",
  "Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc.": "The basic theory of Wyckoff, Volume Profile, Market Profile, order flow, GEX and COT, explained plainly with the original sources.",
- "Mở bản Free · crypto": "Open Free version · crypto"
+ "Mở bản Free · crypto": "Open Free version · crypto",
+ "Footprint vàng perp 1 phút trên Wyckdelta Chart bản Free: số bán và số mua ở từng mức giá": "1-minute gold perp footprint on Wyckdelta Chart Free: sell and buy volume at every price",
+ "Ảnh Wyckdelta Chart, vuốt ngang để xem thêm": "Wyckdelta Chart screenshots, swipe sideways for more"
 }
