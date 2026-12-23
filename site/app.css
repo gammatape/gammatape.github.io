@@ -1487,6 +1487,6 @@ main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body, .related) { ma
 }
 /* PC footer: disclaimer and data sources side by side */
 @media (min-width: 1024px) {
-  footer.wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 36em)); column-gap: 64px; align-items: start; }
+  footer.wrap { display: grid; grid-template-columns: minmax(0, 36em) minmax(0, 1fr); column-gap: 64px; align-items: start; }
   footer.wrap > :is(.row, details, [data-i18n-skip]) { grid-column: 1 / -1; }
 }
