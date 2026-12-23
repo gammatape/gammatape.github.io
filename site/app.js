@@ -17,7 +17,7 @@ const state = load("mtt-state", { topic: "rel", lang: "all", impacts: ["High", "
 // a filter saved by the old Forex Factory calendar can hold "Low" only, which no longer exists: fall back to both
 state.impacts = (Array.isArray(state.impacts) ? state.impacts : []).filter(k => k in IMPACTS);
 if (!state.impacts.length) state.impacts = ["High", "Medium"];
-let news = null, cal = null, market = null, shown = PAGE;
+let news = null, cal = null, market = null, shown = PAGE, newsSaid = "";
 const HOME_ASSET = state.asset, HOME_FLOW = state.flow;
 if (PAGE_ASSETS) { state.asset = PAGE_ASSETS[0]; state.flow = PAGE_ASSETS[0]; }
 
@@ -415,7 +415,9 @@ function renderNews() {
      state.topic === "all" || (state.topic === "rel" ? it.topics.length > 0 || it.official : state.topic === "official" ? it.official : it.topics.includes(state.topic))) &&
     (state.lang === "all" || it.lang === state.lang) &&
     (!q || (it.title + " " + it.summary + " " + it.source).toLowerCase().includes(q)));
-  $("news-badge").textContent = `${items.length} tin · 3 ngày gần nhất`; $("news-badge").className = "badge ok";
+  const count = `${items.length} tin · 3 ngày gần nhất`;   // role="status": read out when a filter or the search changes it, not on every refresh
+  if (newsSaid !== count) $("news-badge").textContent = newsSaid = count;
+  $("news-badge").className = "badge ok";
   const box = $("news-list");
   if (!items.length) { box.replaceChildren(el("div", { className: "empty", textContent: "Không có tin phù hợp. Thử bỏ bớt bộ lọc." })); return; }
   const groups = new Map();
@@ -850,7 +852,7 @@ async function refresh() {
   renderSessions();   // the clock needs no data
   loadCbNews();       // independent live fetch; errors never block local data cards
   const [n, c, m] = await Promise.allSettled([getJson("news.json"), getJson("calendar.json"), getJson("market.json")]);
-  if (n.status === "fulfilled") news = n.value; else if ($("news-badge")) $("news-badge").textContent = "Lỗi tải tin";
+  if (n.status === "fulfilled") news = n.value; else if ($("news-badge")) { $("news-badge").textContent = "Lỗi tải tin"; newsSaid = ""; }
   if (c.status === "fulfilled") cal = c.value;
   if (m.status === "fulfilled") market = m.value;
   const upd = [news?.updated, market?.updated].filter(Boolean).sort().at(-1);
