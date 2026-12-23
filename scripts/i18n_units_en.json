@@ -1752,7 +1752,7 @@
  "{0}Footprint vàng perp{/0}{1}bản Free{/1}": "{0}Gold perp footprint{/0}{1}Free version{/1}",
  "{0}Gamma Surface{/0}{1}bản VIP{/1}": "{0}Gamma Surface{/0}{1}VIP version{/1}",
  "{0}Heatmap & Iceberg{/0}{1}bản VIP{/1}": "{0}Heatmap & Iceberg{/0}{1}VIP version{/1}",
- "{0}Nhìn xuyên dòng tiền thật và {1}tường giá dealer{/1}, ngay trên một biểu đồ{/0}{2}Thấy bên mua, bên bán đang {3}đánh nhau ở giá nào{/3}, ngay trên cây nến{/2}": "{0}See through real order flow and {1}dealer price walls{/1}, on one chart{/0}{2}See {3}the exact prices{/3} where buyers and sellers fight, inside each candle{/2}",
+ "{0}Nhìn xuyên dòng tiền thật và {1}tường giá dealer{/1}, ngay trên một biểu đồ{/0} {2}Thấy bên mua, bên bán đang {3}đánh nhau ở giá nào{/3}, ngay trên cây nến{/2}": "{0}See through real order flow and {1}dealer price walls{/1}, on one chart{/0} {2}See {3}the exact prices{/3} where buyers and sellers fight, inside each candle{/2}",
  "{0}Tường giá GEX{/0}{1}bản VIP{/1}": "{0}GEX price walls{/0}{1}VIP version{/1}",
  "{0}VIP{/0}{1}Vàng GC, ES, NQ của CME, mức GEX, iceberg.{/1}": "{0}VIP{/0}{1}CME Gold GC, ES, NQ, GEX levels, iceberg.{/1}",
  "{0}{1}{/1}{2}{/2}{3}{/3}{4}{/4}{5}{/5}{6}{/6}{/0} {7}Xem chi tiết tính năng →{/7}": "{0}{1}{/1}{2}{/2}{3}{/3}{4}{/4}{5}{/5}{6}{/6}{/0} {7}See all features →{/7}",

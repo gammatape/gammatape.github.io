@@ -1191,7 +1191,8 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
   .tools .btn.sm { min-height: 34px; padding: 0 8px; font-size: 12px; }
 }
 /* Phone hero (2026-12-23): short copy + a swipe gallery, so a whole chart picture shows above the tab bar at 375x812 */
-@media (min-width: 641px) { .on-ph { display: none !important; } }
+/* "not all and" and not min-width: 641px, so a fractional width (640.5) never shows both versions */
+@media not all and (max-width: 640px) { .on-ph { display: none !important; } }
 @media (max-width: 640px) {
   .on-pc { display: none !important; }
   .hero-stage { padding: 14px 0 20px; }
