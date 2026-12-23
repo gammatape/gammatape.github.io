@@ -1511,4 +1511,6 @@ main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body, .related) { ma
   .tn-a[aria-current], .links a[aria-current], .links a.on, .subnav a[aria-current], .ltoc a[aria-current], .tn-dd a[aria-current],
   .tabbar a[aria-current], .tabbar .on { text-decoration: underline 2px; text-underline-offset: 5px; }
   .dot, .dot2, .live-pill i { forced-color-adjust: none; }
+  /* text inside SVG keeps the site colours unless told otherwise: the axis labels of the small charts stayed grey */
+  svg text, .axis text, .lbl { fill: CanvasText; }
 }
