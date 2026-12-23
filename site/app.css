@@ -67,6 +67,11 @@ img { max-width: 100%; }
 .num { font-variant-numeric: tabular-nums; }
 .up { color: var(--green); } .down { color: var(--red); } .muted { color: var(--muted); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+/* First Tab stop: past the menus, straight to the content (WCAG 2.4.1, technique G1) */
+.skip { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line2); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+#nhip:focus, #dau-trang:focus { outline: 0; }
 
 /* Buttons: one style with two variants */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px;
@@ -980,10 +985,15 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
   width: 158px; flex: none; height: 38px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--panel); transition: width 220ms cubic-bezier(.22,1,.36,1), border-color 160ms ease, box-shadow 160ms ease;
 }
-.gsearch input { font-size: 14px; padding: 0 10px 0 12px; }
+.gsearch input { font-size: 14px; padding: 0 10px 0 12px; text-overflow: ellipsis; }
 .gsearch button { width: 36px; background: transparent; border: 0; color: var(--muted); }
-.gsearch:focus-within { width: 230px; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
-@media (max-width: 1320px) { .gsearch { display: none; } }
+.gsearch:focus-within { width: 230px; border-color: var(--gold); }
+.gsearch:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* The bar is 1398 px wide in English (1381 in Vietnamese) and the search box grows 72 px while typing: tighter under
+   1500 px, or a 1366 px laptop scrolls sideways */
+@media (max-width: 1499px) { .gsearch:focus-within { width: 158px; } }
+@media (max-width: 1439px) { .gsearch, .gsearch:focus-within { width: 140px; } .tn-a { padding: 0 7px; } }
+@media (max-width: 1350px) { .gsearch { display: none; } }
 
 /* Buttons: luminous gradients, tactile lift */
 .btn {
@@ -1489,4 +1499,16 @@ main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body, .related) { ma
 @media (min-width: 1024px) {
   footer.wrap { display: grid; grid-template-columns: minmax(0, 36em) minmax(0, 1fr); column-gap: 64px; align-items: start; }
   footer.wrap > :is(.row, details, [data-i18n-skip]) { grid-column: 1 / -1; }
+}
+
+/* Windows contrast themes: the browser paints every background and border in the user's colours and drops shadows, so
+   what was marked by a tint alone needs a mark of its own. Selected = the user's own selection colours. */
+@media (forced-colors: active) {
+  button[aria-pressed="true"], [role="tab"][aria-selected="true"], .asset[aria-selected="true"], .chip[aria-pressed="true"],
+  .langsw button[aria-pressed="true"] { forced-color-adjust: none;
+    background: Highlight !important; color: HighlightText !important; border-color: Highlight !important; }
+  button[aria-pressed="true"] *, [aria-selected="true"] * { color: HighlightText !important; }
+  .tn-a[aria-current], .links a[aria-current], .links a.on, .subnav a[aria-current], .ltoc a[aria-current], .tn-dd a[aria-current],
+  .tabbar a[aria-current], .tabbar .on { text-decoration: underline 2px; text-underline-offset: 5px; }
+  .dot, .dot2, .live-pill i { forced-color-adjust: none; }
 }
