@@ -169,7 +169,7 @@ img { max-width: 100%; }
 details.src { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 details.src > summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--faint); min-height: 32px; display: inline-flex; align-items: center; gap: 6px; }
 details.src > summary::-webkit-details-marker { display: none; }
-details.src > summary::before { content: "i"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor; font-size: 12px; font-weight: 800; font-style: italic; }
+details.src > summary::before { content: "i"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor; font-size: 12px; line-height: 1; font-weight: 800; font-style: italic; }
 details.src .note { margin-top: 4px; }
 
 /* Hero */
@@ -896,7 +896,7 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
 .vn-tbl table { font-size: 14px; }
 .vn-tbl td.r, .vn-tbl th.r { text-align: right; font-variant-numeric: tabular-nums; }
 .vn-tbl tr.hl td { font-weight: 700; }
-.stat .v.big { font-size: 24px; }
+.stat .v.big { font-size: 28px; }
 
 /* ---- Full Redesign (2026-12-02 v2): Horizontal Glass Navbar, Interactive Hero Stage, Live Desk, Obsidian Bento ---- */
 :root { --top: 66px; }
@@ -1091,7 +1091,7 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
 }
 /* One brand-gold phrase in the H1 only (ATAS colours its H1 phrase too); solid colour, no gradient text */
 .hero-top h1 em { font-style: normal; color: var(--gold); }
-.hero-sub { margin: 14px auto 0; max-width: 780px; font-size: clamp(15.5px, 1.45vw, 18px); color: var(--muted); line-height: 1.62; }
+.hero-sub { margin: 14px auto 0; max-width: 780px; font-size: clamp(16px, 1.45vw, 18px); color: var(--muted); line-height: 1.62; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .hero-meta { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 .hero-meta b { color: var(--text); font-weight: 700; }
@@ -1258,6 +1258,8 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
   .snap-dots i.on { background: var(--gold); opacity: 1; }
   .snap-box .hero-meta { margin-top: 6px; }
 }
+/* both labels stay on one row inside the page margins: no icon on narrow phones */
+@media (max-width: 400px) { .hero-actions { grid-template-columns: auto auto; justify-content: stretch; } .hero-actions .btn.lg svg { display: none; } }
 @media (max-width: 340px) { .hero-actions { grid-template-columns: 1fr; } }
 @media (max-width: 340px) { .logo { font-size: 0; gap: 0; } }
 
@@ -1475,10 +1477,16 @@ html[lang="vi"] .sec-head h2, html[lang="vi"] .bento-head h2, html[lang="vi"] .p
 /* Reading measure: running text stays near 75-80 characters a line. */
 footer p, .page-head p, .bento-card > p { max-width: 36em; }
 /* one centred reading column on lesson pages: breadcrumb, title and lesson share it, no empty half screen on PC */
-main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body) { max-width: 720px; margin-inline: auto; }
+main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body, .related) { max-width: 720px; margin-inline: auto; }
 @media (min-width: 1024px) {
   .article.lesson-body { font-size: 18px; }
-  .article.lesson-body table { font-size: 15px; }
-  .article.lesson-body h2 { font-size: 24px; margin: 40px 0 16px; }
+  .article.lesson-body .lead { font-size: 20px; }
+  .article.lesson-body .lans p { font-size: 18px; }
+  .article.lesson-body h2:not(.lsrc h2, .htool-head h2) { font-size: 24px; margin: 40px 0 16px; }
   .article.lesson-body h3 { font-size: 20px; margin: 32px 0 12px; }
+}
+/* PC footer: disclaimer and data sources side by side */
+@media (min-width: 1024px) {
+  footer.wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 36em)); column-gap: 64px; align-items: start; }
+  footer.wrap > :is(.row, details, [data-i18n-skip]) { grid-column: 1 / -1; }
 }
