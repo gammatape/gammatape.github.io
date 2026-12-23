@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến · Wyckdelta</title>
+<title>Footprint chart là gì? Cách đọc Bid / Ask trong nến · Wyckdelta</title>
 <meta name="description" content="Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.">
 <meta name="theme-color" content="#0b0f17">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wyckdelta.com/hoc/footprint/">
 <link rel="canonical" href="https://wyckdelta.com/hoc/footprint/">
 <meta property="og:site_name" content="Wyckdelta">
-<meta property="og:title" content="Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến · Wyckdelta">
+<meta property="og:title" content="Footprint chart là gì? Cách đọc Bid / Ask trong nến · Wyckdelta">
 <meta property="og:description" content="Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:image" content="https://wyckdelta.com/img/og.jpg">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://wyckdelta.com/"},{"@type":"ListItem","position":2,"name":"Học","item":"https://wyckdelta.com/hoc/"},{"@type":"ListItem","position":3,"name":"Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến","item":"https://wyckdelta.com/hoc/footprint/"}]},{"@type":"Article","headline":"Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến","description":"Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.","inLanguage":"vi","url":"https://wyckdelta.com/hoc/footprint/","mainEntityOfPage":"https://wyckdelta.com/hoc/footprint/","timeRequired":"PT5M","author":{"@id":"https://wyckdelta.com/#org"},"publisher":{"@id":"https://wyckdelta.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bid x Ask trên footprint nghĩa là gì?","acceptedAnswer":{"@type":"Answer","text":"Số bên trái là khối lượng khớp khi người bán chủ động đánh vào giá Bid; số bên phải là khi người mua chủ động đánh vào giá Ask."}},{"@type":"Question","name":"Stacked imbalance là gì?","acceptedAnswer":{"@type":"Answer","text":"Từ ba mức giá liền nhau trở lên cùng mất cân bằng mạnh về một bên, cho thấy bên đó chủ động liên tục qua nhiều mức."}},{"@type":"Question","name":"Footprint có thay được nến thường không?","acceptedAnswer":{"@type":"Answer","text":"Không. Footprint là lớp chi tiết; vẫn cần nến, bối cảnh và vị trí để biết tín hiệu có đáng để ý hay không."}}]}]}</script>
-<script src="/i18n.js?v=318ea2be"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://wyckdelta.com/"},{"@type":"ListItem","position":2,"name":"Học","item":"https://wyckdelta.com/hoc/"},{"@type":"ListItem","position":3,"name":"Footprint chart là gì? Cách đọc Bid / Ask trong nến","item":"https://wyckdelta.com/hoc/footprint/"}]},{"@type":"Article","headline":"Footprint chart là gì? Cách đọc Bid / Ask trong nến","description":"Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.","inLanguage":"vi","url":"https://wyckdelta.com/hoc/footprint/","mainEntityOfPage":"https://wyckdelta.com/hoc/footprint/","timeRequired":"PT5M","author":{"@id":"https://wyckdelta.com/#org"},"publisher":{"@id":"https://wyckdelta.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bid x Ask trên footprint nghĩa là gì?","acceptedAnswer":{"@type":"Answer","text":"Số bên trái là khối lượng khớp khi người bán chủ động đánh vào giá Bid; số bên phải là khi người mua chủ động đánh vào giá Ask."}},{"@type":"Question","name":"Stacked imbalance là gì?","acceptedAnswer":{"@type":"Answer","text":"Từ ba mức giá liền nhau trở lên cùng mất cân bằng mạnh về một bên, cho thấy bên đó chủ động liên tục qua nhiều mức."}},{"@type":"Question","name":"Footprint có thay được nến thường không?","acceptedAnswer":{"@type":"Answer","text":"Không. Footprint là lớp chi tiết; vẫn cần nến, bối cảnh và vị trí để biết tín hiệu có đáng để ý hay không."}}]}]}</script>
+<script src="/i18n.js?v=7c7defba"></script>
 <script src="/assist.js?v=a66dad96" defer></script>
 <script>try { if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -80,11 +80,11 @@
 <div class="shell">
 <nav class="subnav" aria-label="Học"><div class="subnav-in"><a href="/hoc/">Thư viện kiến thức</a><a href="/hoc/wyckoff/">Wyckoff</a><a href="/hoc/volume-profile/">Volume Profile</a><a href="/hoc/market-profile/">Market Profile</a><a href="/hoc/footprint/" aria-current="page">Footprint</a><a href="/hoc/gex/">GEX</a><a href="/hoc/ket-hop/">Kết hợp</a></div></nav>
 <main class="wrap" id="nhip">
-  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span class="sep" aria-hidden="true">›</span><a href="/hoc/">Học</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến</span></nav>
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span class="sep" aria-hidden="true">›</span><a href="/hoc/">Học</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Footprint chart là gì? Cách đọc Bid / Ask trong nến</span></nav>
   <div class="page-head">
     <div>
       
-      <h1>Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến</h1>
+      <h1>Footprint chart là gì? Cách đọc Bid / Ask trong nến</h1>
       
     </div>
     
@@ -140,7 +140,7 @@
   <li>Bài tập 6 câu có giải thích</li></ul><p><a href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a></p></aside><section class="lpart" id="hoi-dap"><h2>Câu hỏi thường gặp</h2><details class="lfaq"><summary>Bid x Ask trên footprint nghĩa là gì?</summary><p>Số bên trái là khối lượng khớp khi người bán chủ động đánh vào giá Bid; số bên phải là khi người mua chủ động đánh vào giá Ask.</p></details><details class="lfaq"><summary>Stacked imbalance là gì?</summary><p>Từ ba mức giá liền nhau trở lên cùng mất cân bằng mạnh về một bên, cho thấy bên đó chủ động liên tục qua nhiều mức.</p></details><details class="lfaq"><summary>Footprint có thay được nến thường không?</summary><p>Không. Footprint là lớp chi tiết; vẫn cần nến, bối cảnh và vị trí để biết tín hiệu có đáng để ý hay không.</p></details></section><section class="lsrc" id="nguon"><h2>Nguồn gốc</h2><ul><li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary (AggressorSide)</a></li>
   <li><a href="https://doi.org/10.2307/1912773">Engle (1982), Autoregressive Conditional Heteroscedasticity…, Econometrica 50(4)</a></li>
-  <li><a href="https://doi.org/10.1016/0304-4076(86)90063-1">Bollerslev (1986), Generalized Autoregressive Conditional Heteroskedasticity, Journal of Econometrics 31(3)</a></li></ul></section><p class="note">Nội dung mang tính giáo dục, không phải lời khuyên đầu tư hay khuyến nghị mua bán.</p></section><section class="related"><h2>Xem thêm</h2><div class="rel-grid"><a class="rel" href="/hoc/delta-cvd/"><b>Delta &amp; CVD: đo lực chủ động và đọc phân kỳ với giá</b><span>Bài tiếp theo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/market-profile/"><b>Market Profile (TPO): Initial Balance, single print và các dạng ngày</b><span>Bài trước</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/"><b>Tất cả bài học</b><span>Thư viện kiến thức</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+  <li><a href="https://doi.org/10.1016/0304-4076(86)90063-1">Bollerslev (1986), Generalized Autoregressive Conditional Heteroskedasticity, Journal of Econometrics 31(3)</a></li></ul></section><p class="note">Nội dung mang tính giáo dục, không phải lời khuyên đầu tư hay khuyến nghị mua bán.</p></section><section class="related"><h2>Xem thêm</h2><div class="rel-grid"><a class="rel" href="/hoc/delta-cvd/"><b>Delta và CVD là gì? Cách đọc phân kỳ với giá</b><span>Bài tiếp theo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/market-profile/"><b>Market Profile (TPO) là gì? Cách đọc Initial Balance</b><span>Bài trước</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/"><b>Tất cả bài học</b><span>Thư viện kiến thức</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
 
 <footer class="wrap">

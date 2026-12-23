@@ -12,15 +12,15 @@
 
 ## Thư viện kiến thức (/hoc/)
 - [Thư viện kiến thức order flow, Wyckoff, Volume Profile, GEX](https://wyckdelta.com/hoc/): Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc.
-- [Wyckoff: ba quy luật và chu kỳ thị trường](https://wyckdelta.com/hoc/wyckoff/): Nắm vững ba quy luật cốt lõi của phương pháp Wyckoff và bốn giai đoạn chu kỳ giá để đọc bối cảnh thị trường trước khi xem chi tiết.
-- [Wyckoff: các pha A–E và chuỗi sự kiện tích luỹ, phân phối](https://wyckdelta.com/hoc/wyckoff-su-kien/): Nhận diện năm pha A đến E cùng các sự kiện trọng yếu như SC, AR, Spring, SOS ở vùng tích luỹ và BC, UTAD, SOW ở vùng phân phối.
-- [Volume Profile: POC, Value Area và các dáng phân bố khối lượng](https://wyckdelta.com/hoc/volume-profile/): Hiểu cách khối lượng phân bố theo từng mức giá với POC, Value Area 70%, HVN, LVN và các dáng profile P, b, D.
-- [Market Profile (TPO): Initial Balance, single print và các dạng ngày](https://wyckdelta.com/hoc/market-profile/): Đọc cấu trúc đấu giá theo thời gian qua TPO, Initial Balance, single print, poor high / low và phân loại các dạng ngày phiên.
-- [Footprint: đọc khối lượng Bid / Ask bên trong từng cây nến](https://wyckdelta.com/hoc/footprint/): Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.
-- [Delta & CVD: đo lực chủ động và đọc phân kỳ với giá](https://wyckdelta.com/hoc/delta-cvd/): Hiểu chênh lệch khối lượng mua – bán chủ động (Delta), đường cộng dồn CVD và cách nhận diện phân kỳ cũng như hấp thụ.
-- [Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)](https://wyckdelta.com/hoc/hap-thu-iceberg/): Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).
-- [Gamma Exposure (GEX): chế độ gamma dương, âm và các mốc quyền chọn](https://wyckdelta.com/hoc/gex/): Hiểu cách phòng hộ delta của nhà tạo lập quyền chọn tác động lên biến động giá qua gamma dương, âm, Call Wall, Put Wall và 0DTE.
-- [Báo cáo COT: đọc vị thế các nhóm tổ chức theo tuần](https://wyckdelta.com/hoc/cot/): Hiểu cách đọc báo cáo Commitments of Traders (COT) của CFTC để biết dòng tiền lớn đang nghiêng về phía nào và đã quá đông hay chưa.
+- [Wyckoff là gì? Ba quy luật và chu kỳ thị trường](https://wyckdelta.com/hoc/wyckoff/): Nắm vững ba quy luật cốt lõi của phương pháp Wyckoff và bốn giai đoạn chu kỳ giá để đọc bối cảnh thị trường trước khi xem chi tiết.
+- [Spring, Upthrust, SC, AR là gì? Năm pha Wyckoff A–E](https://wyckdelta.com/hoc/wyckoff-su-kien/): Nhận diện năm pha A đến E cùng các sự kiện trọng yếu như SC, AR, Spring, SOS ở vùng tích luỹ và BC, UTAD, SOW ở vùng phân phối.
+- [Volume Profile là gì? Cách đọc POC và Value Area](https://wyckdelta.com/hoc/volume-profile/): Hiểu cách khối lượng phân bố theo từng mức giá với POC, Value Area 70%, HVN, LVN và các dáng profile P, b, D.
+- [Market Profile (TPO) là gì? Cách đọc Initial Balance](https://wyckdelta.com/hoc/market-profile/): Đọc cấu trúc đấu giá theo thời gian qua TPO, Initial Balance, single print, poor high / low và phân loại các dạng ngày phiên.
+- [Footprint chart là gì? Cách đọc Bid / Ask trong nến](https://wyckdelta.com/hoc/footprint/): Nhìn xuyên vào bên trong cây nến với biểu đồ Footprint để đọc khối lượng chủ động mua – bán, mất cân bằng (imbalance) và POC của nến.
+- [Delta và CVD là gì? Cách đọc phân kỳ với giá](https://wyckdelta.com/hoc/delta-cvd/): Hiểu chênh lệch khối lượng mua – bán chủ động (Delta), đường cộng dồn CVD và cách nhận diện phân kỳ cũng như hấp thụ.
+- [Hấp thụ, Iceberg, Sweep và Big Trade là gì?](https://wyckdelta.com/hoc/hap-thu-iceberg/): Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).
+- [Gamma Exposure (GEX) là gì? Call Wall và Put Wall](https://wyckdelta.com/hoc/gex/): Hiểu cách phòng hộ delta của nhà tạo lập quyền chọn tác động lên biến động giá qua gamma dương, âm, Call Wall, Put Wall và 0DTE.
+- [Báo cáo COT là gì? Cách đọc vị thế quỹ lớn](https://wyckdelta.com/hoc/cot/): Hiểu cách đọc báo cáo Commitments of Traders (COT) của CFTC để biết dòng tiền lớn đang nghiêng về phía nào và đã quá đông hay chưa.
 - [Kết hợp 4 phương pháp: từ bối cảnh Wyckoff đến xác nhận Order Flow](https://wyckdelta.com/hoc/ket-hop/): Xây dựng trình tự đọc thị trường nhất quán bằng cách ghép Wyckoff, Volume / Market Profile, Order Flow và chế độ biến động GEX.
 
 ## Nhịp thị trường, vị thế và vĩ mô (miễn phí)

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep) · Wyckdelta</title>
+<title>Hấp thụ, Iceberg, Sweep và Big Trade là gì? · Wyckdelta</title>
 <meta name="description" content="Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).">
 <meta name="theme-color" content="#0b0f17">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wyckdelta.com/hoc/hap-thu-iceberg/">
 <link rel="canonical" href="https://wyckdelta.com/hoc/hap-thu-iceberg/">
 <meta property="og:site_name" content="Wyckdelta">
-<meta property="og:title" content="Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep) · Wyckdelta">
+<meta property="og:title" content="Hấp thụ, Iceberg, Sweep và Big Trade là gì? · Wyckdelta">
 <meta property="og:description" content="Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:image" content="https://wyckdelta.com/img/og.jpg">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://wyckdelta.com/"},{"@type":"ListItem","position":2,"name":"Học","item":"https://wyckdelta.com/hoc/"},{"@type":"ListItem","position":3,"name":"Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)","item":"https://wyckdelta.com/hoc/hap-thu-iceberg/"}]},{"@type":"Article","headline":"Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)","description":"Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).","inLanguage":"vi","url":"https://wyckdelta.com/hoc/hap-thu-iceberg/","mainEntityOfPage":"https://wyckdelta.com/hoc/hap-thu-iceberg/","timeRequired":"PT7M","author":{"@id":"https://wyckdelta.com/#org"},"publisher":{"@id":"https://wyckdelta.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm sao phân biệt hấp thụ với giá chỉ chững lại?","acceptedAnswer":{"@type":"Answer","text":"Hấp thụ có khối lượng chủ động lớn ở một mức mà giá không đi; giá chững với khối lượng nhỏ chỉ là thiếu người tham gia."}},{"@type":"Question","name":"Iceberg có luôn là của tổ chức lớn không?","acceptedAnswer":{"@type":"Answer","text":"Không chắc. Ai cũng đặt được lệnh hiện một phần; cỡ phần ẩn đã khớp mới gợi ý quy mô."}},{"@type":"Question","name":"Sweep có nghĩa là giá sẽ chạy tiếp?","acceptedAnswer":{"@type":"Answer","text":"Không phải lúc nào cũng vậy. Có sweep mở đầu một nhịp, có sweep chỉ quét stop rồi quay lại; cần xem phản ứng của giá sau đó."}},{"@type":"Question","name":"Tường lệnh chờ lớn trên sổ lệnh có chắc giữ được giá không?","acceptedAnswer":{"@type":"Answer","text":"Không. Lệnh chờ có thể bị huỷ trước khi giá chạm tới, và đặt lệnh chờ theo sau trên sổ FIFO chịu rủi ro chọn lọc bất lợi; chỉ khối lượng đã thực sự khớp mà giá không xuyên qua mới là dấu hiệu hấp thụ."}}]}]}</script>
-<script src="/i18n.js?v=318ea2be"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://wyckdelta.com/"},{"@type":"ListItem","position":2,"name":"Học","item":"https://wyckdelta.com/hoc/"},{"@type":"ListItem","position":3,"name":"Hấp thụ, Iceberg, Sweep và Big Trade là gì?","item":"https://wyckdelta.com/hoc/hap-thu-iceberg/"}]},{"@type":"Article","headline":"Hấp thụ, Iceberg, Sweep và Big Trade là gì?","description":"Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).","inLanguage":"vi","url":"https://wyckdelta.com/hoc/hap-thu-iceberg/","mainEntityOfPage":"https://wyckdelta.com/hoc/hap-thu-iceberg/","timeRequired":"PT7M","author":{"@id":"https://wyckdelta.com/#org"},"publisher":{"@id":"https://wyckdelta.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm sao phân biệt hấp thụ với giá chỉ chững lại?","acceptedAnswer":{"@type":"Answer","text":"Hấp thụ có khối lượng chủ động lớn ở một mức mà giá không đi; giá chững với khối lượng nhỏ chỉ là thiếu người tham gia."}},{"@type":"Question","name":"Iceberg có luôn là của tổ chức lớn không?","acceptedAnswer":{"@type":"Answer","text":"Không chắc. Ai cũng đặt được lệnh hiện một phần; cỡ phần ẩn đã khớp mới gợi ý quy mô."}},{"@type":"Question","name":"Sweep có nghĩa là giá sẽ chạy tiếp?","acceptedAnswer":{"@type":"Answer","text":"Không phải lúc nào cũng vậy. Có sweep mở đầu một nhịp, có sweep chỉ quét stop rồi quay lại; cần xem phản ứng của giá sau đó."}},{"@type":"Question","name":"Tường lệnh chờ lớn trên sổ lệnh có chắc giữ được giá không?","acceptedAnswer":{"@type":"Answer","text":"Không. Lệnh chờ có thể bị huỷ trước khi giá chạm tới, và đặt lệnh chờ theo sau trên sổ FIFO chịu rủi ro chọn lọc bất lợi; chỉ khối lượng đã thực sự khớp mà giá không xuyên qua mới là dấu hiệu hấp thụ."}}]}]}</script>
+<script src="/i18n.js?v=7c7defba"></script>
 <script src="/assist.js?v=a66dad96" defer></script>
 <script>try { if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -80,11 +80,11 @@
 <div class="shell">
 <nav class="subnav" aria-label="Học"><div class="subnav-in"><a href="/hoc/">Thư viện kiến thức</a><a href="/hoc/wyckoff/">Wyckoff</a><a href="/hoc/volume-profile/">Volume Profile</a><a href="/hoc/market-profile/">Market Profile</a><a href="/hoc/footprint/">Footprint</a><a href="/hoc/gex/">GEX</a><a href="/hoc/ket-hop/">Kết hợp</a></div></nav>
 <main class="wrap" id="nhip">
-  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span class="sep" aria-hidden="true">›</span><a href="/hoc/">Học</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)</span></nav>
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span class="sep" aria-hidden="true">›</span><a href="/hoc/">Học</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Hấp thụ, Iceberg, Sweep và Big Trade là gì?</span></nav>
   <div class="page-head">
     <div>
       
-      <h1>Hấp thụ, Iceberg, Big Trade và quét thanh khoản (Sweep)</h1>
+      <h1>Hấp thụ, Iceberg, Sweep và Big Trade là gì?</h1>
       
     </div>
     
@@ -152,7 +152,7 @@
   <li><a href="https://www.federalregister.gov/documents/2013/05/28/2013-12365/antidisruptive-practices-authority">CFTC (2013), Antidisruptive Practices Authority — 78 FR 31890 (Dodd-Frank § 747, spoofing)</a></li>
   <li><a href="https://doi.org/10.1016/j.finmar.2012.05.004">Lee, Eom, Park (2013), Microstructure-based manipulation: Strategic behavior and performance of spoofing traders, Journal of Financial Markets 16(2)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary &amp; Aggressor Execution</a></li>
-  <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Effort vs. Result</a></li></ul></section><p class="note">Nội dung mang tính giáo dục, không phải lời khuyên đầu tư hay khuyến nghị mua bán.</p></section><section class="related"><h2>Xem thêm</h2><div class="rel-grid"><a class="rel" href="/hoc/gex/"><b>Gamma Exposure (GEX): chế độ gamma dương, âm và các mốc quyền chọn</b><span>Bài tiếp theo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/delta-cvd/"><b>Delta &amp; CVD: đo lực chủ động và đọc phân kỳ với giá</b><span>Bài trước</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/"><b>Tất cả bài học</b><span>Thư viện kiến thức</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+  <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Effort vs. Result</a></li></ul></section><p class="note">Nội dung mang tính giáo dục, không phải lời khuyên đầu tư hay khuyến nghị mua bán.</p></section><section class="related"><h2>Xem thêm</h2><div class="rel-grid"><a class="rel" href="/hoc/gex/"><b>Gamma Exposure (GEX) là gì? Call Wall và Put Wall</b><span>Bài tiếp theo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/delta-cvd/"><b>Delta và CVD là gì? Cách đọc phân kỳ với giá</b><span>Bài trước</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="rel" href="/hoc/"><b>Tất cả bài học</b><span>Thư viện kiến thức</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
 
 <footer class="wrap">
