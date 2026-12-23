@@ -71,7 +71,7 @@ img { max-width: 100%; }
 .skip { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none;
   background: var(--panel2); color: var(--text); border: 1px solid var(--line2); transform: translateY(-200%); }
 .skip:focus { transform: none; }
-#nhip:focus, #dau-trang:focus { outline: 0; }
+#nhip:focus, #dau-trang:focus, #noi-dung:focus { outline: 0; }
 
 /* Buttons: one style with two variants */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px;
@@ -989,9 +989,10 @@ body[data-cat="home"] .page-head { margin-top: 32px; }
 .gsearch button { width: 36px; background: transparent; border: 0; color: var(--muted); }
 .gsearch:focus-within { width: 230px; border-color: var(--gold); }
 .gsearch:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.gsearch button:focus-visible { outline-offset: -3px; } /* .gsearch clips what is drawn outside it */
 /* The bar is 1398 px wide in English (1381 in Vietnamese) and the search box grows 72 px while typing: tighter under
    1500 px, or a 1366 px laptop scrolls sideways */
-@media (max-width: 1499px) { .gsearch:focus-within { width: 158px; } }
+@media (max-width: 1599px) { .gsearch:focus-within { width: 158px; } }
 @media (max-width: 1439px) { .gsearch, .gsearch:focus-within { width: 140px; } .tn-a { padding: 0 7px; } }
 @media (max-width: 1350px) { .gsearch { display: none; } }
 
@@ -1508,9 +1509,11 @@ main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body, .related) { ma
   .langsw button[aria-pressed="true"] { forced-color-adjust: none;
     background: Highlight !important; color: HighlightText !important; border-color: Highlight !important; }
   button[aria-pressed="true"] *, [aria-selected="true"] * { color: HighlightText !important; }
-  .tn-a[aria-current], .links a[aria-current], .links a.on, .subnav a[aria-current], .ltoc a[aria-current], .tn-dd a[aria-current],
+  .tn-a[aria-current], .rl[aria-current], .fly a[aria-current], .subnav a[aria-current], .ltoc a[aria-current], .tn-dd a[aria-current],
   .tabbar a[aria-current], .tabbar .on { text-decoration: underline 2px; text-underline-offset: 5px; }
   .dot, .dot2, .live-pill i { forced-color-adjust: none; }
   /* text inside SVG keeps the site colours unless told otherwise: the axis labels of the small charts stayed grey */
   svg text, .axis text, .lbl { fill: CanvasText; }
+  /* needles, grid and zero lines of the small charts take these colours through var() */
+  svg { --text: CanvasText; --muted: CanvasText; --faint: CanvasText; --grid: GrayText; --zero: CanvasText; --line2: GrayText; --panel: Canvas; --panel2: Canvas; }
 }

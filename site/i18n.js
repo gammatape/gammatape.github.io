@@ -75,7 +75,8 @@ const LANG_CSS = `
 .wd-lang-menu{position:fixed;inset:auto;margin:0;padding:5px;min-width:164px;background:var(--panel,#161b26);color:var(--text,#e8edf5);border:1px solid var(--line2,#2a3346);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:2147483500;font:600 13.5px/1.3 inherit}
 .wd-lang-menu:not(.open):not(:popover-open){display:none}
 .wd-lang-item{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
-.wd-lang-item:hover,.wd-lang-item:focus-visible{background:var(--panel2,#21293a);outline:none}
+.wd-lang-item:hover,.wd-lang-item:focus-visible{background:var(--panel2,#21293a)}
+.wd-lang-item:focus-visible{outline:2px solid var(--gold,#f5c451);outline-offset:-2px}
 .wd-lang-item.on{color:var(--gold,#f5c451)}
 .wd-lang-chk{margin-left:auto;font-size:14px}
 @media (max-width:899px){
@@ -130,6 +131,18 @@ function toggleMenu(anchor) {
       }, true);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && isMenuOpen()) closeMenu(); });
     }
+    // keyboard: the arrows move between the two languages, Escape / Tab close and go back to the button (WAI-ARIA menu)
+    menuEl.addEventListener('keydown', e => {
+      const its = [...menuEl.children], i = its.indexOf(document.activeElement), n = its.length;
+      const to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); its[to].focus(); }
+      else if (e.key === 'Escape' || e.key === 'Tab') {
+        if (e.key === 'Escape') e.preventDefault();
+        const b = menuAnchor && menuAnchor.querySelector('[aria-pressed="true"]');
+        closeMenu();
+        if (b) b.focus();
+      }
+    });
     document.body.appendChild(menuEl);
   }
   menuAnchor = anchor;
@@ -139,6 +152,8 @@ function toggleMenu(anchor) {
   const r = anchor.getBoundingClientRect(), w = menuEl.offsetWidth || 164;
   menuEl.style.top = Math.round(r.bottom + 6) + 'px';
   menuEl.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))) + 'px';
+  const on = menuEl.querySelector('.on');
+  if (on) on.focus({ preventScroll: true });
 }
 
 // every element with [data-lang-switch] gets national flags + VI | EN toggle (compact dropdown on phone topbar)

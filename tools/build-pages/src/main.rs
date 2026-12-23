@@ -77,12 +77,15 @@ fn read(name: &str) -> String {
     read_text(&root().join("scripts").join("site_src").join(name))
 }
 
-/// First 8 hex digits of the SHA-1 of the files' bytes (cache-busting ?v=).
+/// First 8 hex digits of the SHA-1 of the files' bytes (cache-busting ?v=). Line endings do not count: a Windows
+/// checkout with CRLF must give the same version as one with LF.
 fn ver(files: &[&str]) -> String {
     let mut h = sha1_smol::Sha1::new();
     for f in files {
         let p = site().join(f);
-        h.update(&fs::read(&p).unwrap_or_else(|e| panic!("read {}: {e}", p.display())));
+        let mut b = fs::read(&p).unwrap_or_else(|e| panic!("read {}: {e}", p.display()));
+        b.retain(|&c| c != b'\r');
+        h.update(&b);
     }
     h.digest().to_string()[..8].to_string()
 }
