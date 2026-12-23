@@ -188,16 +188,34 @@ for (const [k, v] of Object.entries(window.WD_I18N_EN || {})) {
   const up = k.toUpperCase();
   if (up !== k && !DICT.has(up)) DICT.set(up, v.toUpperCase());
 }
-const keys = [...DICT.keys()].map(k => k.trim()).filter((k, i, a) => k && VI_RE.test(k) && a.indexOf(k) === i)
-  .sort((a, b) => b.length - a.length);
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// a fragment never starts or ends inside a word; fragments that start / end with punctuation (": chi tiết") may touch one
+// Fragments are looked up by their first two characters, longest first. One regex with every fragment as an alternative
+// gave the same text but tried the whole dictionary at every character: 6 s of script on a slow phone (2026-12-23).
 const LN = /[\p{L}\p{N}]/u;
-const fragRe = behind => new RegExp(keys.map(k => (behind && LN.test(k[0]) ? '(?<![\\p{L}\\p{N}])' : '') + esc(k) +
-  (LN.test(k[k.length - 1]) ? '(?![\\p{L}\\p{N}])' : '')).join('|'), 'gu');
-let FRAG = null;
-// Safari before 16.4 has no lookbehind: fall back to the end-of-word check only
-if (keys.length) { try { FRAG = fragRe(true); } catch (e) { FRAG = fragRe(false); } }
+const FRAG = new Map();   // first two characters -> [fragment, starts with a letter / digit, ends with one], longest first
+for (const k of [...new Set([...DICT.keys()].map(k => k.trim()))].filter(k => k && VI_RE.test(k)).sort((a, b) => b.length - a.length)) {
+  const h = k.slice(0, 2), e = [k, LN.test(k[0]), LN.test(k[k.length - 1])];
+  if (FRAG.has(h)) FRAG.get(h).push(e); else FRAG.set(h, [e]);
+}
+// a fragment never starts or ends inside a word; fragments that start / end with punctuation (": chi tiết") may touch one
+function frags(s) {
+  let out = '', from = 0, i = 0;
+  while (i < s.length) {
+    // a one-character fragment sits under its own key, after the longer ones
+    const two = FRAG.get(s.slice(i, i + 2)), one = i + 1 < s.length ? FRAG.get(s[i]) : undefined;
+    let hit = null;
+    if (two || one) {
+      const inWord = i > 0 && LN.test(s[i - 1]);
+      for (const list of [two, one]) {
+        if (list && !hit) hit = list.find(([k, a, z]) => !(a && inWord) && s.startsWith(k, i) && !(z && i + k.length < s.length && LN.test(s[i + k.length])));
+      }
+    }
+    if (!hit) { i++; continue; }
+    const v = DICT.get(hit[0]);
+    out += s.slice(from, i) + (v !== undefined ? v : hit[0]);
+    i += hit[0].length; from = i;
+  }
+  return from ? out + s.slice(from) : s;
+}
 const cache = new Map();
 function tr(s) {
   if (typeof s !== 'string' || !s || !VI_RE.test(s)) return s;
@@ -209,7 +227,7 @@ function tr(s) {
     const t = s.replace(/\s+/g, ' ').trim(), d = DICT.get(t);
     if (d !== undefined) r = (/^\s/.test(s) ? ' ' : '') + d + (/\s$/.test(s) ? ' ' : '');
   }
-  if (r === undefined && FRAG) r = s.replace(/\s+/g, ' ').replace(FRAG, m => { const v = DICT.get(m); return v !== undefined ? v : m; });
+  if (r === undefined && FRAG.size) r = frags(s.replace(/\s+/g, ' '));
   if (r === undefined) r = s;
   if (VI_RE.test(r)) API.missing.add(s.length > 200 ? s.slice(0, 200) : s);
   if (cache.size > 20000) cache.clear();
