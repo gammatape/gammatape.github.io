@@ -1474,7 +1474,8 @@ html[lang="vi"] .sec-head h2, html[lang="vi"] .bento-head h2, html[lang="vi"] .p
 
 /* Reading measure: running text stays near 75-80 characters a line. */
 footer p, .page-head p, .bento-card > p { max-width: 36em; }
-.article.lesson-body { max-width: 720px; }
+/* one centred reading column on lesson pages: breadcrumb, title and lesson share it, no empty half screen on PC */
+main:has(> .lesson-body) > :is(.crumbs, .page-head, .lesson-body) { max-width: 720px; margin-inline: auto; }
 @media (min-width: 1024px) {
   .article.lesson-body { font-size: 18px; }
   .article.lesson-body table { font-size: 15px; }
