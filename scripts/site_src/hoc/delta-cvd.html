@@ -1,7 +1,7 @@
 <lesson slug="delta-cvd" group="orderflow" level="2" minutes="8">
 <title>Delta và CVD là gì? Cách đọc phân kỳ với giá</title>
 <lead>Hiểu chênh lệch khối lượng mua – bán chủ động (Delta), đường cộng dồn CVD và cách nhận diện phân kỳ cũng như hấp thụ.</lead>
-<answer>Delta của một nến là khối lượng mua chủ động trừ khối lượng bán chủ động; CVD là delta cộng dồn theo thời gian. Chúng cho biết bên nào đang chủ động hơn, và khi giá với CVD đi ngược nhau (phân kỳ) thì có thể có một bên đang hấp thụ.</answer>
+<answer>Delta của một nến là khối lượng mua chủ động trừ khối lượng bán chủ động; CVD là delta cộng dồn theo thời gian. Chúng cho biết bên nào đang chủ động hơn, và khi giá với CVD đi ngược nhau (phân kỳ) thì có thể có một bên đang hấp thụ. Cả hai mô tả lực đang có, không tự báo trước giá sẽ đi đâu.</answer>
 <part name="ly-thuyet">
   <p>Trong phân tích dòng lệnh (order flow), tổng khối lượng chỉ cho biết mức độ sôi động, chứ chưa cho biết phe nào đang chủ động tấn công. <b>Delta</b> và <b>CVD</b> được dùng để đo sự chênh lệch giữa lực mua chủ động và lực bán chủ động.</p>
   <h3>Định nghĩa Delta và CVD</h3>
@@ -25,7 +25,7 @@
     <tr>
       <td>Tăng tạo đỉnh mới</td>
       <td>Không tạo đỉnh mới (phân kỳ giảm)</td>
-      <td><b>Suy yếu lực mua chủ động:</b> Đà tăng ít còn lực đẩy mới hoặc bắt đầu gặp áp lực bán chủ động xen kẽ, dễ có nhịp điều chỉnh.</td>
+      <td><b>Lực mua chủ động yếu hơn nhịp trước:</b> Đỉnh mới không còn được lệnh mua chủ động ủng hộ như trước. Thường được cho là dấu hiệu sắp điều chỉnh, nhưng riêng phân kỳ chưa đủ để kết luận giá sẽ đảo chiều.</td>
     </tr>
     <tr>
       <td>Giảm tạo đáy mới</td>
@@ -38,13 +38,17 @@
       <td><b>Dấu hiệu hấp thụ (absorption):</b> Lực chủ động một chiều rất mạnh nhưng bị tường lệnh giới hạn đối ứng chặn đứng.</td>
     </tr>
   </table>
+  <h3>Delta cho biết lúc này, không báo trước lúc sau</h3>
+  <p>Khi bên mua chủ động áp đảo, giá thường tăng <i>trong chính khoảng thời gian đó</i>, vì lệnh chủ động lấy đi các lệnh đang chờ. Đây là quan hệ <b>cùng lúc</b>: delta giúp hiểu cây nến vừa chạy bằng lực nào. Nó khác với quan hệ <b>báo trước</b>, tức là nhìn delta của nến này để đoán nến sau. Một con số mô tả rất khớp hiện tại vẫn có thể không nói gì về tương lai, nên hai câu hỏi này phải được kiểm chứng riêng.</p>
+  <p>Delta cũng chỉ thấy một phần của dòng lệnh. Giá dịch chuyển khi cân bằng cung cầu ở mức mua và bán tốt nhất thay đổi, mà cân bằng đó đổi cả khi lệnh chờ được đặt thêm hay rút đi, không chỉ khi có lệnh chủ động khớp. Vì vậy có lúc delta âm mà giá vẫn tăng: bên bán chủ động nhiều hơn, nhưng lệnh mua chờ được bổ sung liên tục hoặc lệnh bán chờ phía trên bị rút bớt. Lúc đó delta không sai, chỉ là nó không đo phần lệnh chờ.</p>
 </part>
 <evidence>
   <has>
     <li>Trên futures CME, bên chủ động của mỗi giao dịch do sàn ghi nhận, nên delta là số đo thật (CME MDP 3.0).</li>
-    <li>Mất cân bằng dòng lệnh giải thích phần lớn biến động giá cùng lúc trong khoảng ngắn (Cont, Kukanov, Stoikov 2014).</li>
+    <li>Trong khoảng ngắn, biến động giá chủ yếu do mất cân bằng cung cầu ở giá mua và bán tốt nhất, tính cả lệnh đặt, huỷ và khớp (Cont, Kukanov, Stoikov 2014). Đây là quan hệ cùng lúc, và thước đo này rộng hơn delta.</li>
   </has>
   <lacks>
+    <li>Nghiên cứu trên đo quan hệ cùng lúc; nó không chứng minh delta của nến này cho biết chiều của nến sau.</li>
     <li>Phân kỳ giữa giá và CVD báo trước đảo chiều là kinh nghiệm của trader, chưa có nghiên cứu bình duyệt xác nhận như một quy tắc giao dịch.</li>
     <li>Một dấu hiệu delta đơn lẻ, không gắn với vị trí, thường không đủ để ra quyết định.</li>
   </lacks>
@@ -56,7 +60,9 @@
 </limits>
 <faq>
   <fq>Delta dương mà giá giảm nghĩa là gì?</fq>
-  <fa>Người mua chủ động nhiều nhưng giá không lên, tức là có lệnh bán chờ lớn đang hấp thụ. Đây là dấu hiệu đáng chú ý ở vùng giá có lý do, không phải tín hiệu tự thân.</fa>
+  <fa>Người mua chủ động nhiều nhưng giá không lên: có thể lệnh bán chờ lớn đang hấp thụ, hoặc lệnh mua chờ bên dưới bị rút bớt. Đây là dấu hiệu đáng chú ý ở vùng giá có lý do, không phải tín hiệu tự thân.</fa>
+  <fq>Delta có báo trước được giá không?</fq>
+  <fa>Không nên coi là vậy. Delta mô tả bên nào chủ động hơn trong khoảng thời gian vừa qua, và giá thường đã phản ánh phần đó. Dùng delta để hiểu phản ứng ở một vùng giá, không dùng riêng nó để đoán chiều kế tiếp.</fa>
   <fq>Nên cộng dồn CVD theo phiên hay liên tục?</fq>
   <fa>Theo phiên dễ so sánh giữa các ngày; liên tục cho bức tranh dài hơn. Chọn một cách và giữ nhất quán.</fa>
   <fq>Delta khác volume ở đâu?</fq>
@@ -64,9 +70,10 @@
 </faq>
 <locked>
   <li>Vận dụng: cách đọc Delta và CVD trên biểu đồ</li>
+  <li>Kiểm chứng trên dữ liệu thật</li>
   <li>Lỗi hay gặp</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 5 câu có giải thích</li>
+  <li>Bài tập 6 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
