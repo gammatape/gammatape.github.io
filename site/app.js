@@ -852,7 +852,7 @@ async function refresh() {
   renderSessions();   // the clock needs no data
   loadCbNews();       // independent live fetch; errors never block local data cards
   const [n, c, m] = await Promise.allSettled([getJson("news.json"), getJson("calendar.json"), getJson("market.json")]);
-  if (n.status === "fulfilled") news = n.value; else if (!news && $("news-badge")) $("news-badge").textContent = "Lỗi tải tin";   // a later refresh that fails keeps the list and its count
+  if (n.status === "fulfilled") news = n.value; else if (!news && !newsSaid && $("news-badge")) $("news-badge").textContent = newsSaid = "Lỗi tải tin";   // said once; a later refresh that fails keeps the list and its count
   if (c.status === "fulfilled") cal = c.value;
   if (m.status === "fulfilled") market = m.value;
   const upd = [news?.updated, market?.updated].filter(Boolean).sort().at(-1);
