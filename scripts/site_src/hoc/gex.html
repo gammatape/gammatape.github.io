@@ -34,6 +34,14 @@
     <li><b>Put Wall (Tường Put):</b> Mức strike tập trung lượng gamma quyền chọn bán (put) lớn nhất ở phía dưới. Vùng này thường được theo dõi như vùng hỗ trợ biến động; nếu giá phá sâu xuống dưới trong chế độ gamma âm, biên độ giảm có thể mở rộng nhanh.</li>
     <li><b>Quyền chọn đáo hạn trong ngày (0DTE — Zero Days to Expiration):</b> Theo tính chất toán học của quyền chọn, Gamma của hợp đồng gần giá thị trường (at-the-money) tăng vọt khi sát thời điểm đáo hạn. Vì vậy, lượng hợp đồng 0DTE lớn có thể làm các mốc gamma trong ngày phản ứng mạnh hơn nhưng cũng thay đổi nhanh hơn khi gần giờ đóng cửa.</li>
   </ul>
+  <h3>Biến động ngụ ý và tầm dự kiến trong ngày (expected move)</h3>
+  <p>Giá quyền chọn còn cho biết thị trường đang chờ giá đi <b>xa</b> bao nhiêu. Con số rút ra từ giá quyền chọn này gọi là <b>biến động ngụ ý (implied volatility, IV)</b>, thường ghi theo phần trăm một năm. Chỉ số VIX là một ví dụ: nó đo mức biến động mà quyền chọn S&amp;P 500 đang chờ trong 30 ngày tới.</p>
+  <p>Một năm có khoảng 252 ngày giao dịch, nên muốn đổi IV năm sang một ngày thì chia cho căn bậc hai của 252, tức khoảng 15,87, thường làm tròn thành 16. Ví dụ IV 16 % một năm tương ứng <b>tầm dự kiến</b> khoảng 1 % một ngày, tính về cả hai phía. Nếu lợi suất ngày theo phân phối chuẩn, khoảng 68 % số ngày giá đóng cửa nằm trong tầm này.</p>
+  <p>Có hai điều dễ nhầm:</p>
+  <ul>
+    <li><b>Chạm khác với đóng cửa bên ngoài:</b> Trong mô hình giá đi ngẫu nhiên, xác suất giá chạm một mức trong ngày gấp đôi xác suất giá đóng cửa bên ngoài mức đó. Nói cách khác, khi đã chạm thì khoảng một nửa số lần giá vẫn đóng cửa bên ngoài. Mép của tầm dự kiến vì vậy không phải mức đảo chiều.</li>
+    <li><b>IV khác với GEX:</b> IV cho biết thị trường đang chờ giá đi xa bao nhiêu; GEX ước lượng việc phòng hộ của nhà tạo lập có thể làm dịu hay khuếch đại đường đi đó. Cả hai đều không cho biết giá sẽ lên hay xuống.</li>
+  </ul>
 </part>
 <evidence>
   <has>
@@ -43,6 +51,7 @@
   <lacks>
     <li>GEX một mình không giải thích hết biến động; tin vĩ mô và các dòng tiền khác vẫn chi phối.</li>
     <li>Call Wall / Put Wall như mức cản cứng là cách hiểu phổ biến của trader, chưa có nghiên cứu bình duyệt xác nhận.</li>
+    <li>Tầm dự kiến tính từ IV chỉ nói về khoảng cách; chạm mép của tầm này không cho biết giá sẽ quay lại hay đi tiếp.</li>
   </lacks>
 </evidence>
 <limits>
@@ -50,6 +59,7 @@
   <li>Vị thế mở (open interest) chỉ cập nhật một lần mỗi ngày; trong phiên, vị thế đã khác.</li>
   <li>Quyền chọn giao dịch ngoài sàn (OTC) không có trong dữ liệu, nên GEX chỉ là một phần bức tranh.</li>
   <li>Mỗi nhà cung cấp tính GEX một cách, nên các mức có thể khác nhau giữa các nơi.</li>
+  <li>Con số 68 % của tầm dự kiến dựa trên giả định phân phối chuẩn; tỉ lệ thật khác nhau theo từng mã, từng giai đoạn và loại IV được dùng.</li>
 </limits>
 <faq>
   <fq>Gamma Flip là gì?</fq>
@@ -58,17 +68,23 @@
   <fa>Không. GEX nói về môi trường biến động (dễ hẹp hay dễ mở rộng), không nói hướng.</fa>
   <fq>Vì sao quyền chọn 0DTE quan trọng?</fq>
   <fa>Gamma của quyền chọn sát giá tăng rất mạnh khi gần đáo hạn, nên quyền chọn hết hạn trong ngày làm các mức gamma trong ngày thay đổi nhanh.</fa>
+  <fq>Vì sao lấy VIX chia cho 16?</fq>
+  <fa>VIX ghi theo phần trăm một năm. Một năm có khoảng 252 ngày giao dịch và căn bậc hai của 252 là khoảng 15,87, nên chia cho 16 ra gần đúng tầm dự kiến của S&amp;P 500 trong một ngày. Con số này nói về khoảng cách, không nói hướng.</fa>
 </faq>
 <locked>
   <li>Vận dụng: cách dùng GEX để đọc bối cảnh phiên</li>
+  <li>Kiểm chứng trên dữ liệu thật</li>
   <li>Lỗi hay gặp</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 5 câu có giải thích</li>
+  <li>Bài tập 6 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.1016/j.jfineco.2021.04.029">Baltussen, Da, Lammers, Martens (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1)</a></li>
   <li><a href="https://doi.org/10.1093/rfs/hhaa082">Ni, Pearson, Poteshman, White (2021), Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?, Review of Financial Studies 34(4)</a></li>
   <li><a href="https://squeezemetrics.com/download/white_paper.pdf">SqueezeMetrics — White Paper: Gamma Exposure (GEX, 2017)</a></li>
   <li><a href="https://www.optionseducation.org/advancedconcepts/gamma">The Options Industry Council (OIC) — Options Greeks: Gamma</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/VIX">Wikipedia — VIX</a></li>
+  <li><a href="https://www.vixfaq.com/volatility/volatility-rule-of-16/">VIX FAQ — Volatility Rule of 16</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Reflection_principle_(Wiener_process)">Wikipedia — Reflection principle (Wiener process)</a></li>
 </sources>
 </lesson>
