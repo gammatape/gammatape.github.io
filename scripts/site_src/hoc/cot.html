@@ -34,8 +34,17 @@
   <ul>
     <li><b>Vị thế ròng (Net Position):</b> Bằng tổng hợp đồng Long trừ tổng hợp đồng Short của từng nhóm.</li>
     <li><b>COT Index:</b> Chuẩn hoá vị thế ròng hiện tại về thang 0–100 so với mức cao nhất và thấp nhất trong một chu kỳ nhìn lại (ví dụ 26 tuần, 52 tuần hoặc 3 năm).</li>
-    <li><b>COT Index gần 100:</b> Nhóm đầu cơ lớn đang mua ròng gần mức cực đại trong kỳ. Xu hướng tăng có thể đang mạnh, nhưng vị thế đã rất đông (crowded long) nên thị trường dễ nhạy cảm nếu xuất hiện tin xấu hoặc lực chốt lời.</li>
-    <li><b>COT Index gần 0:</b> Ngược lại, vị thế bán ròng của nhóm đầu cơ đã ở vùng cực đoan; nguồn lực bán mới có thể dần thu hẹp.</li>
+    <li><b>COT Index gần 100:</b> Nhóm đầu cơ lớn đang mua ròng gần mức cực đại trong kỳ. Xu hướng tăng có thể đang mạnh, và vị thế đã rất đông (crowded long). Trạng thái này thường được cho là dễ đảo chiều khi có tin xấu, nhưng điều đó chưa được chứng minh nhất quán.</li>
+    <li><b>COT Index gần 0:</b> Ngược lại, vị thế ròng của nhóm đầu cơ đang gần mức thấp nhất trong kỳ, tức phía bán đông hơn thường lệ. Đây cũng là mô tả hiện trạng, không phải dấu hiệu giá sắp tăng.</li>
+  </ul>
+  <h3>Số liệu COT không cho biết điều gì?</h3>
+  <p>Nhiều nhầm lẫn khi đọc COT đến từ cách CFTC đếm và xếp nhóm. Có năm điểm nên nhớ:</p>
+  <ul>
+    <li><b>Tổng vị thế ròng của mọi nhóm luôn bằng 0:</b> Mỗi hợp đồng có một bên mua và một bên bán. Khi quỹ mua ròng nhiều thì các nhóm còn lại, thường là bên phòng hộ, phải bán ròng tương ứng. Vì vậy riêng việc nhóm Commercial bán ròng không phải là lời dự báo giá giảm.</li>
+    <li><b>Xếp nhóm theo người, không theo từng lệnh:</b> CFTC xếp nhóm từng nhà giao dịch chứ không xếp từng giao dịch, và nói rõ rằng không thể biết chắc mọi hoạt động của một doanh nghiệp phòng hộ đều là phòng hộ.</li>
+    <li><b>Swap Dealers không phải "ngân hàng đang nghĩ gì":</b> Đối tác đứng sau vị thế của nhóm này có thể là quỹ đầu cơ, cũng có thể là doanh nghiệp cần phòng hộ hàng hoá thật.</li>
+    <li><b>Số liệu càng cũ càng kém chính xác:</b> Trong bản Disaggregated, CFTC không lưu lịch sử xếp nhóm mà áp cách xếp gần đây cho các năm trước. So sánh với mức cực đoan của nhiều năm trước vì vậy chỉ nên coi là gần đúng.</li>
+    <li><b>Bản gộp quyền chọn có thể đổi dù không ai mua bán thêm:</b> Bản Futures-and-Options-Combined quy quyền chọn ra số hợp đồng tương lai theo delta. Ví dụ 500 quyền chọn bán đang mua, delta 0,50, được tính như 250 hợp đồng bán. Giá chạy làm delta đổi thì con số này cũng đổi theo.</li>
   </ul>
 </part>
 <evidence>
@@ -51,6 +60,7 @@
   <li>Số liệu trễ ba ngày (chốt thứ Ba, công bố thứ Sáu) và chỉ có theo tuần; không dùng được cho quyết định trong ngày.</li>
   <li>CFTC xếp nhóm theo mục đích tự khai báo; một tổ chức có thể vừa phòng hộ vừa đầu cơ.</li>
   <li>Tuần có ngày lễ, lịch công bố bị dời lại.</li>
+  <li>Các vị thế đủ lớn để phải báo cáo thường chiếm 70 đến 90 % tổng hợp đồng mở; phần còn lại CFTC không xếp vào nhóm nào.</li>
 </limits>
 <faq>
   <fq>Nên xem báo cáo COT loại nào?</fq>
@@ -58,17 +68,21 @@
   <fq>COT Index là gì?</fq>
   <fa>Vị trí của vị thế ròng hiện tại trong khoảng thấp nhất và cao nhất của một giai đoạn (thường 52 hoặc 156 tuần), quy về thang 0 đến 100.</fa>
   <fq>Vị thế ròng của quỹ tăng mạnh có nghĩa là nên mua?</fq>
-  <fa>Không. Nó cho biết dòng tiền lớn đang nghiêng về đâu; vị thế đã quá đông còn có thể là rủi ro đảo chiều.</fa>
+  <fa>Không. Nó cho biết dòng tiền lớn đang nghiêng về đâu, không cho biết giá sẽ đi tiếp hay đảo chiều.</fa>
+  <fq>Nhóm Commercial bán ròng có phải là dấu hiệu giá sắp giảm?</fq>
+  <fa>Không. Mỗi hợp đồng có một bên mua và một bên bán, nên khi quỹ mua ròng thì các nhóm khác phải bán ròng. Doanh nghiệp bán hợp đồng tương lai thường là để phòng hộ hàng hoá họ đang có, không phải để đoán giá.</fa>
 </faq>
 <locked>
   <li>Vận dụng: cách dùng báo cáo COT làm bối cảnh</li>
+  <li>Kiểm chứng trên dữ liệu thật</li>
   <li>Lỗi hay gặp</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 5 câu có giải thích</li>
+  <li>Bài tập 6 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.1002/fut.10056">Wang (2002), The behavior and performance of major types of futures traders, Journal of Futures Markets 23(1)</a></li>
   <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm">CFTC — Commitments of Traders (COT) Reports</a></li>
   <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm">CFTC — Commitments of Traders Explanatory Notes</a></li>
+  <li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm">CFTC — Disaggregated Commitments of Traders Explanatory Notes</a></li>
 </sources>
 </lesson>
