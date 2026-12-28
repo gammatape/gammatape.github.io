@@ -25,7 +25,7 @@
     <tr>
       <td><b>Imbalance xếp chồng (Stacked Imbalance)</b></td>
       <td>Nhiều mức mất cân bằng cùng chiều (thường từ 3 mức giá liền kề trở lên) xuất hiện liên tiếp trong một cây nến.</td>
-      <td>Thể hiện lực đẩy chủ động mạnh; vùng này thường được theo dõi như vùng hỗ trợ hoặc kháng cự ngắn hạn khi giá quay lại.</td>
+      <td>Thể hiện lực đẩy chủ động mạnh; nhiều người theo dõi vùng này như hỗ trợ hoặc kháng cự ngắn hạn, nhưng bản thân dải ô không bảo đảm giá sẽ giữ (xem mục bên dưới).</td>
     </tr>
     <tr>
       <td><b>POC của nến (Bar POC)</b></td>
@@ -39,6 +39,9 @@
     </tr>
   </table>
   <p>Ngoài ra, khi khối lượng bán chủ động ở đáy nến rất lớn nhưng giá không giảm thêm mà rút chân lên, đó là dấu hiệu ban đầu của <b>hấp thụ (absorption)</b> — tức có lệnh giới hạn mua lớn đang đỡ bên dưới.</p>
+  <h3>Imbalance xếp chồng là dấu vết, không phải bức tường</h3>
+  <p>Dải imbalance xếp chồng ghi lại việc <b>đã xảy ra</b>: trong cây nến đó, một bên đánh chủ động áp đảo qua nhiều mức giá liền nhau. Nó không ghi lại <b>lệnh đang chờ</b>, nên không cho biết khi giá quay lại thì còn ai đỡ hay chặn ở đó hay không.</p>
+  <p>Nghiên cứu về dòng lệnh cũng nhắc sự thận trọng này. Trên sàn London, chiều của các lệnh có <b>trí nhớ dài (long memory)</b>: lệnh mua hay nối tiếp lệnh mua, lệnh bán hay nối tiếp lệnh bán (Lillo và Farmer 2003). Nghe qua thì tưởng giá phải dễ đoán, nhưng Farmer và cộng sự (2006) lập luận rằng thanh khoản cũng thay đổi theo và bù lại phần đoán được đó, nên giá vẫn khó đoán. Vì vậy, thấy một bên vừa đánh mạnh chưa đủ để kết luận giá sẽ đi tiếp hay sẽ bật lại tại đúng dải ô ấy.</p>
   <h3>Nến sốc: biên độ lặp lại, hướng thì không</h3>
   <p>Thỉnh thoảng xuất hiện một cây nến có biên độ lớn gấp nhiều lần bình thường so với cùng khung giờ, thường kèm dải imbalance xếp chồng dày đặc. Thống kê tài chính gọi hiện tượng sau đó là <b>phân cụm biến động (volatility clustering)</b>: giai đoạn biến động mạnh thường nối tiếp giai đoạn biến động mạnh (mô hình ARCH của Engle 1982, GARCH của Bollerslev 1986). Điều mô hình này mô tả là <b>độ lớn</b> của biến động kéo dài, không phải <b>chiều</b> của nó: một nến sốc dù đầy imbalance mua hay bán chỉ cho biết các nến kế tiếp nhiều khả năng còn rộng, không cho biết giá sẽ đi tiếp hay quay đầu.</p>
 </part>
@@ -47,8 +50,10 @@
     <li>Trên futures CME, mỗi giao dịch được sàn gắn sẵn bên chủ động (AggressorSide), nên việc chia Bid / Ask là dữ liệu thật chứ không phải ước đoán (CME MDP 3.0).</li>
     <li>Trong khoảng thời gian ngắn, biến động giá chủ yếu do mất cân bằng cung cầu ở giá tốt nhất, theo quan hệ gần tuyến tính, độ dốc tỉ lệ nghịch với độ sâu sổ lệnh (Cont, Kukanov, Stoikov 2014).</li>
     <li>Biến động đi theo cụm: sau giai đoạn biến động mạnh thường là biến động mạnh, dù hướng thì không đoán được (Engle 1982; Bollerslev 1986).</li>
+    <li>Chiều của các lệnh có trí nhớ dài: lệnh cùng chiều hay nối tiếp nhau (Lillo, Farmer 2003, dữ liệu sàn London).</li>
   </has>
   <lacks>
+    <li>Dải imbalance xếp chồng trở thành hỗ trợ / kháng cự khi giá quay lại là quy ước của người dùng; các nghiên cứu trên không kiểm tra điều này.</li>
     <li>Các nghiên cứu trên chủ yếu đo quan hệ cùng lúc giữa mất cân bằng và giá; khả năng báo trước giá của một mẫu footprint đơn lẻ chưa được chứng minh.</li>
     <li>Ngưỡng imbalance (ví dụ 300 %) là thiết lập của người dùng, không phải hằng số đã được đo.</li>
   </lacks>
@@ -63,6 +68,8 @@
   <fa>Số bên trái là khối lượng khớp khi người bán chủ động đánh vào giá Bid; số bên phải là khi người mua chủ động đánh vào giá Ask.</fa>
   <fq>Stacked imbalance là gì?</fq>
   <fa>Từ ba mức giá liền nhau trở lên cùng mất cân bằng mạnh về một bên, cho thấy bên đó chủ động liên tục qua nhiều mức.</fa>
+  <fq>Stacked imbalance có phải là hỗ trợ / kháng cự không?</fq>
+  <fa>Không nên mặc định như vậy. Dải ô cho biết bên nào vừa đánh mạnh ở đó, không cho biết còn lệnh chờ hay không; khi giá quay lại, cần đọc phản ứng mới tại vùng.</fa>
   <fq>Footprint có thay được nến thường không?</fq>
   <fa>Không. Footprint là lớp chi tiết; vẫn cần nến, bối cảnh và vị trí để biết tín hiệu có đáng để ý hay không.</fa>
 </faq>
@@ -70,13 +77,16 @@
   <li>Vận dụng: cách đọc Footprint hiệu quả</li>
   <li>Lỗi hay gặp</li>
   <li>Kiểm chứng trên dữ liệu: nến sốc</li>
+  <li>Kiểm chứng trên dữ liệu: imbalance xếp chồng khi giá quay lại</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 6 câu có giải thích</li>
+  <li>Bài tập 7 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary (AggressorSide)</a></li>
   <li><a href="https://doi.org/10.2307/1912773">Engle (1982), Autoregressive Conditional Heteroscedasticity…, Econometrica 50(4)</a></li>
   <li><a href="https://doi.org/10.1016/0304-4076(86)90063-1">Bollerslev (1986), Generalized Autoregressive Conditional Heteroskedasticity, Journal of Econometrics 31(3)</a></li>
+  <li><a href="https://arxiv.org/abs/cond-mat/0311053">Lillo, Farmer (2003), The long memory of the efficient market, arXiv cond-mat/0311053</a></li>
+  <li><a href="https://arxiv.org/abs/physics/0602015">Farmer, Gerig, Lillo, Mike (2006), Market efficiency and the long-memory of supply and demand, arXiv physics/0602015</a></li>
 </sources>
 </lesson>
