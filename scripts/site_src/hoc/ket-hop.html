@@ -47,6 +47,20 @@
   <h3>Lịch tin kinh tế: lớp bối cảnh biến động</h3>
   <p>Các tin vĩ mô Mỹ có lịch công bố trước như chỉ số giá tiêu dùng (CPI), bảng lương phi nông nghiệp (NFP) hay quyết định lãi suất của FOMC thường kéo biên độ quanh giờ công bố rộng hơn hẳn ngày thường. Đây là thông tin về <b>biên độ</b>, không cho biết giá sẽ đi lên hay xuống. Vì vậy nên xem lịch tin trước phiên, cùng lúc với bước đọc chế độ biến động, để biết khoảng thời gian nào trong phiên dễ có nhịp mở rộng mạnh.</p>
   <p>Điều làm giá phản ứng là <b>độ lệch</b> giữa số công bố và số dự báo đồng thuận mà thị trường đã chờ sẵn, không phải bản thân con số: một con số "đẹp" nhưng đúng như dự báo thường không tạo ra hướng mới. Nghiên cứu về tin vĩ mô (Andersen, Bollerslev, Diebold và Vega, 2003) ghi nhận giá điều chỉnh theo kiểu nhảy ngay khi tin ra chứ không trôi dần, và phản ứng không đối xứng: tin xấu thường làm giá đi mạnh hơn tin tốt. Vì vậy phần lớn phản ứng nằm trong những phút đầu sau giờ công bố.</p>
+  <h3>Giờ mùa: mỗi thị trường theo đồng hồ của mình</h3>
+  <p>Giờ tin và giờ mở cửa được ấn định theo <b>giờ địa phương</b>: CPI ra lúc 08:30 giờ New York, cổ phiếu Mỹ mở lúc 09:30 giờ New York, London mở lúc 08:00 giờ London. Việt Nam không đổi giờ, nên các mốc này dời một tiếng trên đồng hồ của bạn khi Mỹ hoặc châu Âu đổi giờ mùa. Hai nơi lại không đổi cùng ngày: Mỹ vào giờ hè từ Chủ nhật thứ hai của tháng 3 và hết giờ hè vào Chủ nhật đầu tiên của tháng 11; Anh đổi vào Chủ nhật cuối tháng 3 và Chủ nhật cuối tháng 10. Vì vậy mỗi năm có khoảng ba đến bốn tuần Mỹ đã theo giờ hè mà London vẫn theo giờ đông.</p>
+  <table>
+    <tr>
+      <th>Mốc (giờ Việt Nam)</th>
+      <th>Mùa đông</th>
+      <th>Mùa hè</th>
+      <th>Tuần lệch giờ</th>
+    </tr>
+    <tr><td>London mở cửa</td><td>15:00</td><td>14:00</td><td>15:00</td></tr>
+    <tr><td>Tin Mỹ 08:30 New York</td><td>20:30</td><td>19:30</td><td>19:30</td></tr>
+    <tr><td>Cổ phiếu Mỹ mở cửa</td><td>21:30</td><td>20:30</td><td>20:30</td></tr>
+  </table>
+  <p>Năm 2027, các tuần lệch là từ 15/3 đến 26/3 và từ 1/11 đến 5/11. Trong những tuần này, hãy đổi từng mốc theo đúng thành phố của nó thay vì dời cả lịch một tiếng. Đây là thông tin về <b>thời điểm</b>, không cho biết giá sẽ đi lên hay xuống.</p>
 </part>
 <evidence>
   <has>
@@ -55,6 +69,7 @@
   </has>
   <lacks>
     <li>Chưa có nghiên cứu bình duyệt chứng minh rằng ghép nhiều phương pháp làm tăng lợi thế; thêm điều kiện cũng làm giảm số lần ra quyết định và dễ quá khớp với dữ liệu cũ.</li>
+    <li>Quy tắc đổi giờ mùa là lịch chính thức, nhưng bài này không dẫn nghiên cứu đã công bố nào đo riêng những tuần Mỹ và Anh lệch giờ.</li>
   </lacks>
 </evidence>
 <limits>
@@ -67,6 +82,8 @@
   <fa>Từ bối cảnh lớn: xu hướng và giai đoạn Wyckoff ở khung lớn cùng lịch tin trong ngày, rồi mới tới vị trí và xác nhận.</fa>
   <fq>Nếu các lớp mâu thuẫn nhau thì sao?</fq>
   <fa>Mâu thuẫn cũng là thông tin: thị trường chưa rõ. Cách thận trọng là chờ thêm hoặc giảm khối lượng.</fa>
+  <fq>Vì sao có tuần tin Mỹ ra sớm hơn một tiếng mà giờ London mở cửa không đổi?</fq>
+  <fa>Vì Mỹ và Anh đổi giờ mùa khác ngày. Trong những tuần lệch vào tháng 3 và quanh đầu tháng 11, tin 08:30 New York ra lúc 19:30 giờ Việt Nam, còn London vẫn mở lúc 15:00 như mùa đông.</fa>
   <fq>Có cần đủ cả bốn lớp không?</fq>
   <fa>Không bắt buộc, nhưng lớp nào thiếu thì nên ghi rõ trong kế hoạch để biết mình đang nhận thêm rủi ro gì.</fa>
 </faq>
@@ -75,8 +92,9 @@
   <li>Lỗi hay gặp khi kết hợp nhiều phương pháp</li>
   <li>Kiểm chứng: biên độ 15 phút sau tin trên vàng (GC)</li>
   <li>Kiểm chứng: sau tin, Initial Balance có đóng khung phiên không (GC)</li>
+  <li>Kiểm chứng: tuần Mỹ và Âu lệch giờ mùa, nhịp biến động theo đồng hồ nào (GC, NQ)</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 7 câu có giải thích</li>
+  <li>Bài tập 8 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.1093/jjfinec/nbt003">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
@@ -88,5 +106,7 @@
   <li><a href="https://www.bls.gov/schedule/news_release/">U.S. Bureau of Labor Statistics — Release Calendar</a></li>
   <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve — FOMC Meeting Calendars</a></li>
   <li><a href="https://www.aeaweb.org/articles?id=10.1257/000282803321455151">Andersen, Bollerslev, Diebold &amp; Vega (2003), Micro Effects of Macro Announcements, American Economic Review 93(1)</a></li>
+  <li><a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst">NIST — Daylight Saving Time (DST)</a></li>
+  <li><a href="https://www.gov.uk/when-do-the-clocks-change">GOV.UK — When do the clocks change?</a></li>
 </sources>
 </lesson>

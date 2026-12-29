@@ -1804,5 +1804,21 @@
  "Stacked imbalance có phải là hỗ trợ / kháng cự không?": "Is a stacked imbalance support / resistance?",
  "Thể hiện lực đẩy chủ động mạnh; nhiều người theo dõi vùng này như hỗ trợ hoặc kháng cự ngắn hạn, nhưng bản thân dải ô không bảo đảm giá sẽ giữ (xem mục bên dưới).": "Signals strong aggressive initiative; many traders watch this zone as short-term support or resistance, but the band itself does not guarantee that price will hold (see the section below).",
  "{0}Cơ bản{/0}{1}6 phút đọc{/1}{2}Order flow{/2}": "{0}Basics{/0}{1}6 min read{/1}{2}Order flow{/2}",
- "{0}Imbalance xếp chồng là dấu vết, không phải bức tường{/0}": "{0}A stacked imbalance is a footprint, not a wall{/0}"
+ "{0}Imbalance xếp chồng là dấu vết, không phải bức tường{/0}": "{0}A stacked imbalance is a footprint, not a wall{/0}",
+ "Giờ mùa: mỗi thị trường theo đồng hồ của mình": "Daylight saving: each market follows its own clock",
+ "{0}Giờ mùa: mỗi thị trường theo đồng hồ của mình{/0}":"{0}Daylight saving: each market follows its own clock{/0}",
+ "Giờ tin và giờ mở cửa được ấn định theo {0}giờ địa phương{/0}: CPI ra lúc 08:30 giờ New York, cổ phiếu Mỹ mở lúc 09:30 giờ New York, London mở lúc 08:00 giờ London. Việt Nam không đổi giờ, nên các mốc này dời một tiếng trên đồng hồ của bạn khi Mỹ hoặc châu Âu đổi giờ mùa. Hai nơi lại không đổi cùng ngày: Mỹ vào giờ hè từ Chủ nhật thứ hai của tháng 3 và hết giờ hè vào Chủ nhật đầu tiên của tháng 11; Anh đổi vào Chủ nhật cuối tháng 3 và Chủ nhật cuối tháng 10. Vì vậy mỗi năm có khoảng ba đến bốn tuần Mỹ đã theo giờ hè mà London vẫn theo giờ đông.": "Release and opening times are set in {0}local time{/0}: CPI comes out at 08:30 New York time, US stocks open at 09:30 New York time, London opens at 08:00 London time. Vietnam does not change its clocks, so these times move by one hour on your clock when the US or Europe switches. The two do not switch on the same day: the US starts daylight saving on the second Sunday of March and ends it on the first Sunday of November; the UK switches on the last Sunday of March and the last Sunday of October. So for about three to four weeks each year the US is on summer time while London is still on winter time.",
+ "{0}Nâng cao{/0}{1}6 phút đọc{/1}{2}Kết hợp{/2}": "{0}Advanced{/0}{1}6 min read{/1}{2}Integration{/2}",
+ "Mốc (giờ Việt Nam)": "Event (Vietnam time)",
+ "Mùa đông": "Winter",
+ "Mùa hè": "Summer",
+ "Tuần lệch giờ": "Mismatch weeks",
+ "London mở cửa": "London open",
+ "Tin Mỹ 08:30 New York": "US releases, 08:30 New York",
+ "Cổ phiếu Mỹ mở cửa": "US stock market open",
+ "Năm 2027, các tuần lệch là từ 15/3 đến 26/3 và từ 1/11 đến 5/11. Trong những tuần này, hãy đổi từng mốc theo đúng thành phố của nó thay vì dời cả lịch một tiếng. Đây là thông tin về {0}thời điểm{/0}, không cho biết giá sẽ đi lên hay xuống.": "In 2027 the mismatch weeks run from 15 to 26 March and from 1 to 5 November. In those weeks, convert each time using its own city instead of moving the whole schedule by one hour. This is information about {0}timing{/0}; it does not tell you whether price will go up or down.",
+ "Quy tắc đổi giờ mùa là lịch chính thức, nhưng bài này không dẫn nghiên cứu đã công bố nào đo riêng những tuần Mỹ và Anh lệch giờ.": "The clock-change rules are official, but this lesson does not cite any published study that measures the weeks when US and UK clocks are out of step.",
+ "Vì sao có tuần tin Mỹ ra sớm hơn một tiếng mà giờ London mở cửa không đổi?": "Why do US releases come one hour earlier in some weeks while the London open stays the same?",
+ "Vì Mỹ và Anh đổi giờ mùa khác ngày. Trong những tuần lệch vào tháng 3 và quanh đầu tháng 11, tin 08:30 New York ra lúc 19:30 giờ Việt Nam, còn London vẫn mở lúc 15:00 như mùa đông.": "Because the US and the UK change their clocks on different days. In the mismatch weeks in March and around early November, the 08:30 New York release comes out at 19:30 Vietnam time, while London still opens at 15:00 as in winter.",
+ "Kiểm chứng: tuần Mỹ và Âu lệch giờ mùa, nhịp biến động theo đồng hồ nào (GC, NQ)": "Checked: when US and European clocks are out of step, which clock does volatility follow? (GC, NQ)"
 }
