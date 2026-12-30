@@ -1,7 +1,7 @@
 <lesson slug="hap-thu-iceberg" group="orderflow" level="3" minutes="9">
 <title>Hấp thụ, Iceberg, Sweep và Big Trade là gì?</title>
 <lead>Nhận diện các hành vi thanh khoản nâng cao trên sổ lệnh: hấp thụ (absorption), lệnh tảng băng (iceberg), lệnh lớn và quét stop (sweep).</lead>
-<answer>Hấp thụ là khi bên chủ động đánh mạnh mà giá không đi được vì có lệnh chờ lớn đỡ. Iceberg là lệnh chờ chỉ hiện một phần, phần còn lại được nạp lại sau mỗi lần khớp. Big trade là giao dịch có cỡ lớn bất thường; sweep là lệnh quét liền qua nhiều mức giá. Lệnh chờ dày trên sổ chưa phải là thanh khoản thật vì có thể bị huỷ trước khi khớp (spoofing), còn lệnh chờ đặt theo sau trên sổ lệnh FIFO dễ gặp rủi ro chọn lọc bất lợi.</answer>
+<answer>Hấp thụ là khi bên chủ động đánh mạnh mà giá không đi được vì có lệnh chờ lớn đỡ. Iceberg là lệnh chờ chỉ hiện một phần, phần còn lại được nạp lại sau mỗi lần khớp. Big trade là giao dịch có cỡ lớn bất thường; sweep là lệnh quét liền qua nhiều mức giá. Lệnh chờ dày trên sổ chưa phải là thanh khoản thật vì có thể bị huỷ trước khi khớp (spoofing), còn lệnh chờ đặt theo sau trên sổ lệnh FIFO dễ gặp rủi ro chọn lọc bất lợi. Delta dồn ở mép vùng đi ngang cũng chưa chắc là hấp thụ, vì giá thường tới được mép nhờ chính lực chủ động đó.</answer>
 <part name="ly-thuyet">
   <p>Khi đọc dòng lệnh ở cấp độ sâu hơn, người phân tích không chỉ nhìn tổng khối lượng mỗi nến mà còn theo dõi cách các lệnh lớn tương tác với <b>sổ lệnh giới hạn trung tâm (Central Limit Order Book — CLOB)</b>. Bốn hiện tượng dưới đây phản ánh trực tiếp cuộc giằng co giữa thanh khoản thụ động và lực đánh chủ động.</p>
   <h3>1. Hấp thụ (Absorption)</h3>
@@ -47,6 +47,9 @@
   <h3>5. Thanh khoản ảo (Spoofing) và hàng chờ FIFO</h3>
   <p>Không phải tường lệnh giới hạn dày nào trên sổ lệnh cũng là thanh khoản thật. Một phần lớn lệnh chờ có thể bị đặt rồi huỷ trước khi giá chạm tới; dạng cố ý đặt lệnh lớn không nhằm khớp để tạo ảo giác cung – cầu rồi huỷ gọi là <b>spoofing</b> (hoặc <b>layering</b> khi rải nhiều lớp). Tại Mỹ, hành vi này bị cấm rõ ràng theo Đạo luật Dodd-Frank năm 2010 và hướng dẫn của CFTC năm 2013 (CEA § 4c(a)(5)(C)). Nghiên cứu thực nghiệm từ dữ liệu tài khoản sàn (Lee, Eom và Park, 2013) cũng cho thấy lệnh giả trên sổ lệnh thường tập trung ở các lớp ngoài giá tốt nhất và suy giảm mạnh khi quy định công bố sổ lệnh thay đổi.</p>
   <p>Ngoài ra, các hợp đồng tương lai thanh khoản cao trên sàn (như chuẩn khớp lệnh <b>FIFO — vào trước khớp trước</b> theo ưu tiên giá rồi thời gian) tạo ra rủi ro <b>chọn lọc bất lợi (adverse selection)</b> cho người đặt lệnh giới hạn chạy theo tường sổ lệnh: nếu đặt lệnh chờ <i>sau khi</i> thấy tường lớn, lệnh của bạn nằm ở cuối hàng chờ — khi giá bật đúng hướng thì dễ hụt khớp, còn khi khớp đủ thì thường là lúc giá đang xuyên qua mức đó. Ngay cả trên dữ liệu sổ lệnh chi tiết từng lệnh (Market-by-Order — MBO), sàn chỉ cho biết mã lệnh và vị trí hàng chờ chứ không gắn nhãn riêng "iceberg"; việc nhận diện iceberg vẫn là suy luận từ chu kỳ nạp lại khối lượng đã khớp.</p>
+  <h3>6. Delta dồn ở mép vùng chưa chắc là hấp thụ</h3>
+  <p>Ở đáy một vùng đi ngang (range) thường thấy delta âm (bán chủ động chiếm ưu thế), còn ở đỉnh thường thấy delta dương. Điều đó dễ hiểu: giá thường tới được mép vùng nhờ lệnh chủ động đẩy theo chiều đó. Nghiên cứu trên 50 cổ phiếu Mỹ cho thấy trong các khoảng thời gian ngắn, biến động giá đi cùng lúc với mất cân bằng dòng lệnh ở giá mua và giá bán tốt nhất, tính cả lệnh thị trường, lệnh giới hạn và lệnh huỷ (Cont, Kukanov và Stoikov, 2014). Vì vậy vệt delta đỏ ở đáy hay xanh ở đỉnh trước hết là dấu vết của nhịp giá đi tới mép, chưa đủ để gọi là hấp thụ.</p>
+  <p>Nhìn lại một cú bật rồi chỉ vào vệt đỏ ở đáy thì rất dễ "thấy hấp thụ", vì ta đã biết kết quả. Muốn đánh giá công bằng, hãy đặt cạnh đó những lần cũng có vệt đỏ tương tự mà giá vẫn thủng. Để biết vùng còn hay mất, hãy xem nến đóng cửa: râu chọc qua biên rồi nến đóng lại bên trong là quét (sweep); nến đóng cửa bên ngoài biên mới là phá vùng.</p>
 </part>
 <evidence>
   <has>
@@ -59,6 +62,7 @@
     <li>Iceberg do phần mềm phía người dùng tự chia lệnh không để lại dấu hiệu riêng trên dữ liệu sàn; nhận ra nó chỉ là suy luận từ việc lệnh được nạp lại liên tục.</li>
     <li>Hấp thụ báo trước đảo chiều là kinh nghiệm của trader; nghiên cứu cho thấy iceberg giống lệnh tìm thanh khoản, không nhất thiết là lệnh biết trước hướng.</li>
     <li>Các nghiên cứu về spoofing và cấu trúc sổ lệnh phục vụ giám sát thị trường, không chứng minh rằng giao dịch theo tường sổ lệnh hay "đánh ngược spoofing" mang lại lợi nhuận ròng sau phí và độ trễ hàng chờ FIFO.</li>
+    <li>Nghiên cứu về tác động giá của dòng lệnh (Cont, Kukanov, Stoikov 2014) đo quan hệ cùng lúc trong khoảng thời gian ngắn trên cổ phiếu Mỹ, không chứng minh rằng delta dồn ở mép vùng báo trước giá sẽ bật.</li>
   </lacks>
 </evidence>
 <limits>
@@ -76,13 +80,15 @@
   <fa>Không phải lúc nào cũng vậy. Có sweep mở đầu một nhịp, có sweep chỉ quét stop rồi quay lại; cần xem phản ứng của giá sau đó.</fa>
   <fq>Tường lệnh chờ lớn trên sổ lệnh có chắc giữ được giá không?</fq>
   <fa>Không. Lệnh chờ có thể bị huỷ trước khi giá chạm tới, và đặt lệnh chờ theo sau trên sổ FIFO chịu rủi ro chọn lọc bất lợi; chỉ khối lượng đã thực sự khớp mà giá không xuyên qua mới là dấu hiệu hấp thụ.</fa>
+  <fq>Delta âm dồn ở đáy vùng đi ngang có phải là hấp thụ sắp bật lên không?</fq>
+  <fa>Chưa chắc. Giá đi xuống đáy vùng thường kèm bán chủ động, nên vệt delta âm có thể xuất hiện cả khi giá bật lẫn khi giá thủng. Hãy xem nến đóng cửa: đóng lại bên trong thì vùng còn giữ, đóng bên ngoài biên mới là phá vùng.</fa>
 </faq>
 <locked>
   <li>Vận dụng: cách đánh giá các dấu hiệu thanh khoản</li>
   <li>Lỗi hay gặp</li>
-  <li>Kiểm chứng trên dữ liệu: big trade, sweep, hấp thụ và tường sổ lệnh</li>
+  <li>Kiểm chứng trên dữ liệu: big trade, sweep, hấp thụ, delta ở mép vùng và tường sổ lệnh</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 6 câu có giải thích</li>
+  <li>Bài tập 7 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://www.cmegroup.com/education/display-quantity-order-overview.html">CME Group — Display Quantity Order Overview</a></li>
@@ -91,6 +97,7 @@
   <li><a href="https://www.federalregister.gov/documents/2013/05/28/2013-12365/antidisruptive-practices-authority">CFTC (2013), Antidisruptive Practices Authority — 78 FR 31890 (Dodd-Frank § 747, spoofing)</a></li>
   <li><a href="https://doi.org/10.1016/j.finmar.2012.05.004">Lee, Eom, Park (2013), Microstructure-based manipulation: Strategic behavior and performance of spoofing traders, Journal of Financial Markets 16(2)</a></li>
   <li><a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217267/MDP+3.0+-+Trade+Summary">CME Group Client Systems Wiki — MDP 3.0 Trade Summary &amp; Aggressor Execution</a></li>
+  <li><a href="https://arxiv.org/abs/1011.6402">Cont, Kukanov, Stoikov (2014), The Price Impact of Order Book Events, Journal of Financial Econometrics 12(1)</a></li>
   <li><a href="https://www.wyckoffanalytics.com/wyckoff-method/">Wyckoff Analytics — Effort vs. Result</a></li>
 </sources>
 </lesson>
