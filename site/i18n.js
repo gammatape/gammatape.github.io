@@ -34,11 +34,8 @@ function readLang() {
     const saved = localStorage.getItem(KEY);
     if (saved === 'EN' || saved === 'VI') return saved;
   } catch (e) { /* no storage */ }
-  try {
-    const ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
-      .map(x => String(x || '').toLowerCase());
-    if (ls.some(Boolean) && !ls.some(l => l === 'vi' || l.startsWith('vi-'))) return 'EN';
-  } catch (e) { /* default VI */ }
+  // No browser-language guess: an en-US browser still opens in Vietnamese (owner 2026-12-31). EN only via ?lang=en
+  // or the VI / EN switch (remembered in localStorage).
   return 'VI';
 }
 const LANG = readLang();
