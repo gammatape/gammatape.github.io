@@ -45,6 +45,10 @@
   <p>Đọc Wyckoff theo thứ tự: xác định vùng đi ngang (range) trước, rồi mới đọc các sự kiện bên trong và ở biên của nó. Vùng chỉ được coi là bị phá khi nến <b>đóng cửa</b> ra ngoài biên. Nến chỉ chọc râu qua biên rồi đóng lại bên trong là <b>sweep</b> (quét thanh khoản): vùng vẫn còn hiệu lực. Spring ở đáy vùng và UTAD ở đỉnh vùng chính là những cú sweep kiểu này.</p>
   <p>Khi giá đóng cửa ra khỏi vùng theo chiều tăng với biên độ nến rộng và khối lượng cao hơn, trường phái Wyckoff gọi đó là <b>dấu hiệu sức mạnh (Sign of Strength, SOS)</b>; chiều giảm là <b>dấu hiệu yếu (Sign of Weakness, SOW)</b>. Sau đó thường có một nhịp lùi về gần biên cũ với biên độ hẹp, khối lượng thấp: <b>điểm hỗ trợ cuối (Last Point of Support, LPS)</b>, chiều giảm là <b>LPSY</b>. Nhịp lùi giữ được bên ngoài vùng thì giá rời hẳn vùng và bước vào Markup / Markdown; giá quay ngược xuyên lại cả vùng thì cú phá trước đó là phá giả. Trường phái thường cho rằng sau một SOS / SOW thật, giá đi tiếp theo chiều phá chứ không quay về vùng cũ (bài này chỉ nêu lý thuyết, chưa đưa số đo).</p>
   <p>Không phải hộp đi ngang nào giữa xu hướng cũng là tái tích luỹ hay tái phân phối đầy đủ. Sau một sóng dài, giá có thể chỉ dừng lại nghỉ, không đủ pha, không đủ sự kiện, nên không đọc trước được. Chỉ khi LPS (LPSY) của vùng chính vẫn giữ và giá phá ra theo chiều xu hướng thì mới biết hộp đó là tái tích luỹ (tái phân phối); vì vậy không gắn SC, AR hay Spring cho một hộp nghỉ.</p>
+  <h3>Nguyên nhân, kết quả và mục tiêu theo chiều cao vùng</h3>
+  <p>Trong quy luật <b>nguyên nhân và kết quả (Cause and Effect)</b>, "nguyên nhân" là quá trình tích luỹ hoặc phân phối bên trong vùng đi ngang, "kết quả" là quãng đường giá đi sau khi rời vùng. Trường phái Wyckoff ước lượng nguyên nhân bằng cách <b>đếm ngang số cột trên đồ thị Point and Figure (P&amp;F)</b> của vùng đó rồi chiếu ra mục tiêu giá, tức đo theo bề ngang chứ không theo chiều cao của hộp. Chính trường phái cũng lưu ý mục tiêu này không phải điểm chính xác giá sẽ đổi chiều, chỉ là nơi cần quan sát thêm giá và khối lượng.</p>
+  <p>Trên đồ thị nến, nhiều người dùng cách đơn giản hơn: lấy <b>chiều cao vùng đi ngang</b> (ký hiệu W) đặt tiếp ra ngoài biên bị phá, ví dụ nửa vùng (0,5 W) hoặc một vùng (1 W). Đây là một cách ước khoảng cách, không phải phép đếm Point and Figure của Wyckoff, và không bảo đảm giá sẽ đi tới hay dừng lại ở các mốc đó.</p>
+  <p>Một điểm dễ nhầm là thấy giá hay chạm mốc gần rồi nghĩ đó là lợi thế. Mục tiêu gần hơn điểm thua thì tự nó đã có tỉ lệ chạm trước cao, chỉ do hình học. Ví dụ: giá đi ngẫu nhiên, không có xu hướng, bắt đầu đúng ở mép vùng; mục tiêu cách 0,5 W, điểm thua ở mép đối diện cách 1 W. Xác suất chạm mục tiêu trước đã là 1 / (1 + 0,5), khoảng 67 %. Nếu nến phá đóng cửa ra ngoài mép một đoạn thì mục tiêu còn gần hơn, điểm thua còn xa hơn, nên tỉ lệ này cao hơn nữa mà không cần khả năng dự báo nào. Vì vậy tỉ lệ chạm chỉ có ý nghĩa khi đem so với mức ngẫu nhiên của cùng khoảng cách.</p>
 </part>
 <evidence>
   <has>
@@ -54,6 +58,7 @@
   <lacks>
     <li>Chưa có nghiên cứu học thuật đã bình duyệt kiểm định trực tiếp các sơ đồ tích luỹ / phân phối của Wyckoff như một quy tắc giao dịch.</li>
     <li>Quy luật nhân quả (vùng đi ngang càng rộng thì nhịp sau càng dài) là kinh nghiệm của trường phái, không phải kết quả đo.</li>
+    <li>Lấy chiều cao vùng đi ngang làm mục tiêu giá là một cách ước khoảng cách; bài này chưa có nghiên cứu nào để dẫn cho việc giá hay đi tới hoặc quay đầu ở đó.</li>
   </lacks>
 </evidence>
 <limits>
@@ -71,13 +76,16 @@
   <fa>Không. Bài này chỉ cần ba quy luật và bốn giai đoạn; các sự kiện được giải thích ở bài tiếp theo.</fa>
   <fq>Râu nến chọc qua biên vùng đi ngang có phải là phá vùng không?</fq>
   <fa>Không. Vùng chỉ bị phá khi nến đóng cửa ra ngoài biên. Râu chọc qua rồi đóng lại bên trong là sweep (quét thanh khoản), vùng vẫn còn; Spring và UTAD là dạng sweep ở đáy và đỉnh vùng.</fa>
+  <fq>Có nên lấy chiều cao vùng đi ngang làm mục tiêu khi giá phá vùng không?</fq>
+  <fa>Chỉ nên dùng để ước khoảng cách. Trường phái Wyckoff ước mục tiêu bằng cách đếm ngang trên đồ thị Point and Figure, không lấy chiều cao vùng. Mốc gần (ví dụ nửa vùng) hay được chạm chủ yếu vì nó gần hơn điểm thua, nên tỉ lệ chạm cao chưa phải bằng chứng có lợi thế.</fa>
 </faq>
 <locked>
   <li>Vận dụng: quy trình đọc bối cảnh theo Wyckoff</li>
   <li>Lỗi hay gặp</li>
   <li>Kiểm chứng trên dữ liệu: giá có đi tiếp sau MSOS / MSOW không</li>
+  <li>Kiểm chứng trên dữ liệu: mục tiêu bằng chiều cao vùng</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 5 câu có giải thích</li>
+  <li>Bài tập 7 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://doi.org/10.2307/2330874">Karpoff (1987), The Relation Between Price Changes and Trading Volume: A Survey, Journal of Financial and Quantitative Analysis 22(1)</a></li>
