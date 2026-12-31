@@ -1,4 +1,4 @@
-"""Bài COT theo tuần: mỗi báo cáo CFTC một trang tĩnh /vi-the/cot/<ngày>/ (và /en/...), sinh từ site/data/market.json.
+"""Bài COT: mỗi báo cáo CFTC một trang tĩnh /vi-the/cot/<ngày>/ (và /en/...), sinh từ site/data/market.json.
 
 Chạy trên GitHub Actions sau fetch_market.py, ngay trước khi đăng: trang sinh ra không nằm trong git. Khung trang (đầu, menu,
 cột phải, chân) lấy từ trang /vi-the/cot/ đã build. Chỉ nêu số liệu và bối cảnh: không hướng, không mức giá, không điểm vào.
@@ -10,6 +10,7 @@ import html
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 BASE = "https://wyckdelta.com"
@@ -40,8 +41,14 @@ class Lang:
         return f"{int(dd)} {months[int(m) - 1]} {y}" if self.en else f"{int(dd)}/{int(m)}/{y}"
 
 
-def index(values, n):
-    w = values[-n:]
+def within(year, weeks):
+    """Vị thế ròng của các báo cáo trong N tuần tới báo cáo cuối (đếm theo ngày: từ 16/12/2026 mỗi tuần có hai báo cáo)."""
+    start = (date.fromisoformat(year[-1][0]) - timedelta(weeks=weeks)).isoformat()
+    return [x for x in year if x[0] > start]
+
+
+def index(pairs):
+    w = [v for _, v in pairs]
     lo, hi = min(w), max(w)
     return round(100 * (w[-1] - lo) / (hi - lo)) if hi > lo else 50
 
@@ -51,9 +58,10 @@ def stats(rows, i):
     d, lo, sh, oi = rows[i]
     _, lo0, sh0, oi0 = rows[i - 1]
     nets = [r[1] - r[2] for r in rows[:i + 1]]
-    year = list(zip((r[0] for r in rows[:i + 1]), nets))[-52:]
+    year = list(zip((r[0] for r in rows[:i + 1]), nets))
+    year = within(year, 52)
     return {"d": d, "prev": rows[i - 1][0], "long": lo, "short": sh, "oi": oi, "net": nets[-1], "dnet": nets[-1] - nets[-2],
-            "dlong": lo - lo0, "dshort": sh - sh0, "doi": oi - oi0, "i26": index(nets, 26), "i52": index(nets, 52), "year": year,
+            "dlong": lo - lo0, "dshort": sh - sh0, "doi": oi - oi0, "i26": index(within(year, 26)), "i52": index(year), "year": year,
             "hi": max(year, key=lambda x: x[1]), "lo": min(year, key=lambda x: x[1]), "pct": 100 * nets[-1] / oi}
 
 
@@ -77,14 +85,14 @@ def why(L, s):
 
 def zone(L, i):
     if i <= 20:
-        return L.t("vùng thấp của 26 báo cáo gần nhất", "the low end of the last 26 reports")
+        return L.t("vùng thấp của 26 tuần gần nhất", "the low end of the last 26 weeks")
     if i >= 80:
-        return L.t("vùng cao của 26 báo cáo gần nhất", "the high end of the last 26 reports")
-    return L.t("khoảng giữa của 26 báo cáo gần nhất", "the middle of the last 26 reports")
+        return L.t("vùng cao của 26 tuần gần nhất", "the high end of the last 26 weeks")
+    return L.t("khoảng giữa của 26 tuần gần nhất", "the middle of the last 26 weeks")
 
 
 def chart(L, s):
-    """Vị thế ròng của vàng qua 52 báo cáo, cột cuối tô màu."""
+    """Vị thế ròng của vàng trong 52 tuần, cột cuối tô màu."""
     W, H, l, r, t, b = 900, 340, 78, 14, 18, 36
     ys = [v for _, v in s["year"]]
     top, bot = max(0, max(ys)), min(0, min(ys))
@@ -147,8 +155,8 @@ def article(L, S, log, dates):
          t(f"Theo báo cáo này, nhóm Non-commercial đang {side(L, g['net'])} {L.num(abs(g['net']))} hợp đồng vàng COMEX, {L.chg(g['dnet'])} so với báo cáo trước.",
            f"In this report the Non-commercial group is {side(L, g['net'])} {L.num(abs(g['net']))} COMEX gold contracts, {L.chg(g['dnet'])} from the previous report.")),
         (t("Có dùng COT để vào lệnh được không?", "Can COT be used to enter trades?"),
-         t("Trang này không dùng COT như tín hiệu. Số ra trễ vài ngày và chỉ cập nhật theo tuần, nên hợp để biết bối cảnh: phe nào đang đông, đang thêm hay bớt.",
-           "This site does not use COT as a signal. The figures come days late and only once a week, so they suit context: which side is crowded, and whether it is adding or cutting.")),
+         t("Trang này không dùng COT như tín hiệu. Số ra trễ vài ngày và mỗi tuần chỉ ra hai kỳ, nên hợp để biết bối cảnh: phe nào đang đông, đang thêm hay bớt.",
+           "This site does not use COT as a signal. The figures come days late and only twice a week, so they suit context: which side is crowded, and whether it is adding or cutting.")),
     ]
     qa = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(x)}</p>" for q, x in faq)
     i = dates.index(d)
@@ -158,17 +166,17 @@ def article(L, S, log, dates):
     rel += f'<a class="rel" href="{L.pre}{HUB}"><b>{t("COT hiện tại", "Current COT")}</b><span>{t("Cả 6 mã, 52 tuần", "All 6 markets, 52 weeks")}</span>{arrow}</a>'
     rel += f'<a class="rel" href="{L.pre}/hoc/cot/"><b>{t("Bài học: báo cáo COT", "Lesson: the COT report")}</b><span>{t("Cách đọc và giới hạn", "How to read it, and its limits")}</span>{arrow}</a>'
     title = t(f"Báo cáo COT vàng, ES, NQ: số chốt ngày {day(d)}", f"COT report for gold, ES and NQ as of {day(d)}")
-    desc = t(f"Quỹ lớn {side(L, g['net'])} {L.num(abs(g['net']))} hợp đồng vàng ({L.chg(g['dnet'])}). Long, short, OI, vị trí trong 52 báo cáo, kèm ES, NQ và quỹ GLD.",
-             f"Large funds are {side(L, g['net'])} {L.num(abs(g['net']))} gold contracts ({L.chg(g['dnet'])}). Longs, shorts, open interest, place in 52 reports, plus ES, NQ and the GLD fund.")
+    desc = t(f"Quỹ lớn {side(L, g['net'])} {L.num(abs(g['net']))} hợp đồng vàng ({L.chg(g['dnet'])}). Long, short, OI, vị trí trong 52 tuần, kèm ES, NQ và quỹ GLD.",
+             f"Large funds are {side(L, g['net'])} {L.num(abs(g['net']))} gold contracts ({L.chg(g['dnet'])}). Longs, shorts, open interest, place in 52 weeks, plus ES, NQ and the GLD fund.")
     body = f"""<section class="article cotw">
 <p>{t(f"Tới ngày {day(d)}, nhóm Non-commercial (các quỹ lớn) đang <b>{side(L, g['net'])} {L.num(abs(g['net']))} hợp đồng</b> vàng COMEX, {L.chg(g['dnet'])} so với báo cáo {day(g['prev'])}.", f"As of {day(d)}, the Non-commercial group (large funds) is <b>{side(L, g['net'])} {L.num(abs(g['net']))} COMEX gold contracts</b>, {L.chg(g['dnet'])} from the {day(g['prev'])} report.")} {why(L, g)}</p>
-<figure class="lfig">{chart(L, g)}<figcaption>{t("Vị thế ròng của nhóm Non-commercial trên vàng COMEX qua 52 báo cáo, cột vàng là báo cáo này. K = nghìn hợp đồng. Nguồn: CFTC, báo cáo Legacy.", "Net position of the Non-commercial group in COMEX gold over 52 reports; the gold bar is this report. K = thousand contracts. Source: CFTC, Legacy report.")}</figcaption></figure>
-<h2>{t("Vàng: đang ở đâu trong 52 báo cáo", "Gold: where it sits in 52 reports")}</h2>
+<figure class="lfig">{chart(L, g)}<figcaption>{t("Vị thế ròng của nhóm Non-commercial trên vàng COMEX trong 52 tuần, cột vàng là báo cáo này. K = nghìn hợp đồng. Nguồn: CFTC, báo cáo Legacy.", "Net position of the Non-commercial group in COMEX gold over 52 weeks; the gold bar is this report. K = thousand contracts. Source: CFTC, Legacy report.")}</figcaption></figure>
+<h2>{t("Vàng: đang ở đâu trong 52 tuần", "Gold: where it sits in 52 weeks")}</h2>
 <ul>
 <li>{t(f"Long {L.num(g['long'])} ({L.chg(g['dlong'])}), short {L.num(g['short'])} ({L.chg(g['dshort'])}).", f"Longs {L.num(g['long'])} ({L.chg(g['dlong'])}), shorts {L.num(g['short'])} ({L.chg(g['dshort'])}).")}</li>
 <li>{t(f"Tổng hợp đồng mở (OI) {L.num(g['oi'])} ({L.chg(g['doi'])}); vị thế ròng bằng {L.num(g['pct'], 1)}% OI.", f"Open interest (OI) {L.num(g['oi'])} ({L.chg(g['doi'])}); the net position equals {L.num(g['pct'], 1)}% of OI.")}</li>
-<li>{t(f"Cao nhất 52 báo cáo: {L.num(g['hi'][1])} ({day(g['hi'][0])}); thấp nhất: {L.num(g['lo'][1])} ({day(g['lo'][0])}).", f"52-report high: {L.num(g['hi'][1])} ({day(g['hi'][0])}); low: {L.num(g['lo'][1])} ({day(g['lo'][0])}).")}</li>
-<li>{t(f"COT Index 26: {g['i26']}/100, tức là ở {zone(L, g['i26'])}. Tính trên 52 báo cáo thì là {g['i52']}/100.", f"COT Index 26: {g['i26']}/100, which is {zone(L, g['i26'])}. Over 52 reports it is {g['i52']}/100.")}</li>
+<li>{t(f"Cao nhất 52 tuần: {L.num(g['hi'][1])} ({day(g['hi'][0])}); thấp nhất: {L.num(g['lo'][1])} ({day(g['lo'][0])}).", f"52-week high: {L.num(g['hi'][1])} ({day(g['hi'][0])}); low: {L.num(g['lo'][1])} ({day(g['lo'][0])}).")}</li>
+<li>{t(f"COT Index 26: {g['i26']}/100, tức là ở {zone(L, g['i26'])}. Tính trên 52 tuần thì là {g['i52']}/100.", f"COT Index 26: {g['i26']}/100, which is {zone(L, g['i26'])}. Over 52 weeks it is {g['i52']}/100.")}</li>
 </ul>
 {gld}<h2>{t("Chỉ số Mỹ: ES và NQ", "US indices: ES and NQ")}</h2>
 <ul>{idx}</ul>
@@ -241,7 +249,7 @@ def main():
             f.write_text(page(L, shell, {k: stats(rows[k], at[k][d]) for k in NAMES}, log, dates), encoding="utf-8", newline="\n")
             urls.append(f"{BASE}{L.pre}{HUB}{d}/")
         items = "".join(f'<li><a href="{L.pre}{HUB}{d}/">{L.t("Báo cáo COT vàng, ES, NQ: số chốt ngày", "COT report for gold, ES and NQ as of")} {L.day(d)}</a></li>' for d in reversed(dates[-12:]))
-        hub.write_text(shell.replace(MARK, f'<section class="article cotw"><h2>{L.t("Bài theo tuần", "Week by week")}</h2><ul>{items}</ul></section>'), encoding="utf-8", newline="\n")
+        hub.write_text(shell.replace(MARK, f'<section class="article cotw"><h2>{L.t("Từng báo cáo gần đây", "Recent reports, one by one")}</h2><ul>{items}</ul></section>'), encoding="utf-8", newline="\n")
     sm = site / "sitemap.xml"
     text = sm.read_text(encoding="utf-8")
     add = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls if f"<loc>{u}</loc>" not in text)

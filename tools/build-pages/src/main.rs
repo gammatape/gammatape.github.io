@@ -373,7 +373,7 @@ fn watch(assets: &str) -> String {
 fn art(key: &str) -> String {
     let (title, items): (&str, &[&str]) = match key {
         "cot" => ("Đọc báo cáo COT thế nào", &[
-            "CFTC chốt số liệu vị thế mỗi <b>thứ Ba</b>, công bố <b>thứ Sáu</b> (khoảng 02:30 sáng thứ Bảy giờ VN), nên luôn trễ 3 ngày.",
+            "CFTC công bố hai kỳ mỗi tuần: <b>thứ Tư</b> ra số chốt thứ Hai, <b>thứ Sáu</b> ra số chốt thứ Tư (rạng sáng hôm sau giờ VN), nên luôn trễ khoảng hai ngày.",
             "<b>Non-commercial</b> (quỹ đầu cơ lớn) thường đi theo xu hướng; <b>Commercial</b> (nhà sản xuất, người phòng hộ) thường đi ngược giá.",
             "<b>COT Index</b> = vị trí của vị thế ròng hiện tại trong biên thấp nhất–cao nhất 26 tuần (hoặc 3 năm): 0 là thấp nhất, 100 là cao nhất.",
             "Vị thế ở vùng cực đoan không phải tín hiệu vào lệnh; nó cho biết phía nào đã đông người và dễ bị ép khi giá đi ngược.",
@@ -632,7 +632,7 @@ fn pages() -> Vec<Page> {
             grid(&[full("flows")]) + &art("flows") + &related(&[("Quỹ lớn (COT)", "/vi-the/cot/", "Cả 6 mã"),
                                                               ("Vàng", "/thi-truong/vang/", "Trang riêng của Vàng"),
                                                               ("Dầu WTI", "/thi-truong/dau/", "Trang riêng của Dầu")]))
-            .intro("Vị thế ròng của từng nhóm trên sàn Vàng và Dầu, theo tuần.").kicker("Vị thế"),
+            .intro("Vị thế ròng của từng nhóm trên sàn Vàng và Dầu, theo từng báo cáo.").kicker("Vị thế"),
         p("/vi-the/dong-nguoi/", "vi-the", "Ai đang đông người (COT Index)", "COT Index của 6 mã",
             "COT Index 26 tuần và 3 năm của 6 mã trên một thang 0–100.",
             grid(&[full("crowd")]) + &art("crowd") + &related(&[("Quỹ lớn (COT)", "/vi-the/cot/", "Chi tiết từng mã")]))

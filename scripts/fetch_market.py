@@ -34,19 +34,30 @@ WEEKLY_ASSETS = ("GC", "ES", "NQ")
 COT_URL = "https://www.cftc.gov/files/dea/history/deacot{year}.zip"
 
 
-def cot_index(values, weeks):
-    """Vị trí của giá trị mới nhất trong biên cao–thấp của N tuần gần nhất (0–100)."""
-    window = values[-weeks:]
+def last_weeks(rows, weeks, day=lambda r: r["d"]):
+    """Các báo cáo trong N tuần tính tới báo cáo cuối. Đếm theo ngày, không theo số báo cáo: từ 16/12/2026 CFTC ra hai kỳ mỗi tuần."""
+    start = (date.fromisoformat(day(rows[-1])) - timedelta(weeks=weeks)).isoformat()
+    return [r for r in rows if day(r) > start]
+
+
+def next_report(last):
+    """Lúc (UTC) sớm nhất có báo cáo sau báo cáo chốt ngày `last`: số thứ Hai ra thứ Tư, số thứ Tư ra thứ Sáu, 15:30 giờ New York.
+    Ngày lễ làm lịch lùi 1–2 ngày: khi đó cứ mỗi lần chạy lại thử tới khi có."""
+    d = date.fromisoformat(last)
+    return datetime(d.year, d.month, d.day, 19, 30, tzinfo=timezone.utc) + timedelta(days=7 if d.weekday() == 2 else 4)
+
+
+def cot_index(window):
+    """Vị trí của giá trị cuối trong biên cao–thấp của cả đoạn (0–100)."""
     lo, hi = min(window), max(window)
     return round(100 * (window[-1] - lo) / (hi - lo)) if hi > lo else 50
 
 
 def get_cot(prev):
-    # Báo cáo chốt số thứ Ba, công bố thứ Sáu. Bản cũ còn mới (chưa tới kỳ công bố sau) thì dùng lại.
+    # Chưa tới kỳ công bố sau thì dùng lại bản cũ.
     # Danh sách mã đổi (vd. thêm BTC, ETH) thì tải lại ngay.
     if prev and prev.get("cot") and set(prev["cot"].get("assets", {})) == set(ASSETS) and prev["cot"].get("weeks_from") == WEEKLY_FROM:
-        last = date.fromisoformat(prev["cot"]["report_date"])
-        if date.today() < last + timedelta(days=10):
+        if datetime.now(timezone.utc) < next_report(prev["cot"]["report_date"]):
             return prev["cot"], "giữ bản cũ (chưa có báo cáo mới)"
 
     rows = {k: [] for k in ASSETS}
@@ -84,9 +95,9 @@ def get_cot(prev):
             "long": cur["long"], "short": cur["short"], "oi": cur["oi"],
             "long_change": cur["long"] - prev_w["long"], "short_change": cur["short"] - prev_w["short"],
             "net_pct_oi": round(100 * nets[-1] / cur["oi"], 1),
-            "index26": cot_index(nets, 26),
-            "index156": cot_index(nets, 156),
-            "history": [{"d": r["d"], "net": n} for r, n in zip(rs[-52:], nets[-52:])],
+            "index26": cot_index([r["long"] - r["short"] for r in last_weeks(rs, 26)]),
+            "index156": cot_index([r["long"] - r["short"] for r in last_weeks(rs, 156)]),
+            "history": [{"d": r["d"], "net": r["long"] - r["short"]} for r in last_weeks(rs, 52)],
         }
     report = max(a["history"][-1]["d"] for a in out.values())
     weeks = {}
@@ -105,14 +116,16 @@ DISAGG_URL = "https://www.cftc.gov/files/dea/history/fut_disagg_txt_{year}.zip"
 def get_flows(prev):
     """Quỹ đầu cơ (Managed Money), nhà sản xuất / thương nhân, ngân hàng (Swap Dealer): vị thế ròng 52 tuần."""
     if prev and prev.get("flows"):
-        last = date.fromisoformat(prev["flows"]["report_date"])
-        if date.today() < last + timedelta(days=10):
+        if datetime.now(timezone.utc) < next_report(prev["flows"]["report_date"]):
             return prev["flows"], "giữ bản cũ (chưa có báo cáo mới)"
     codes = {ASSETS[k]["code"]: k for k in FLOW_ASSETS}
     rows = {k: {} for k in FLOW_ASSETS}
     this_year = date.today().year
     for year in (this_year - 1, this_year):
-        z = zipfile.ZipFile(io.BytesIO(fetch(DISAGG_URL.format(year=year), timeout=60)))
+        try:
+            z = zipfile.ZipFile(io.BytesIO(fetch(DISAGG_URL.format(year=year), timeout=60)))
+        except Exception:
+            continue  # đầu tháng Một file của năm mới chưa có; thiếu hết thì báo lỗi ở dưới
         for r in csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode("latin-1"))):
             key = codes.get(r["CFTC_Contract_Market_Code"].strip())
             if not key:
@@ -126,15 +139,15 @@ def get_flows(prev):
             }
     out = {}
     for key, by_date in rows.items():
-        ds = sorted(by_date)[-53:]
-        if len(ds) < 2:
+        ds = sorted(by_date)
+        if len(ds) < 2 or ds[-1] < ((prev or {}).get("flows") or {}).get("report_date", ""):
             raise ValueError(f"Thiếu dữ liệu Disaggregated cho {key}")
         cur, old = by_date[ds[-1]], by_date[ds[-2]]
         out[key] = {
             "mm": cur["mm"], "mm_change": cur["mm"] - old["mm"], "mm_long": cur["mm_long"], "mm_short": cur["mm_short"],
             "prod": cur["prod"], "prod_change": cur["prod"] - old["prod"],
             "swap": cur["swap"], "swap_change": cur["swap"] - old["swap"],
-            "history": [{"d": d, "mm": by_date[d]["mm"], "prod": by_date[d]["prod"], "swap": by_date[d]["swap"]} for d in ds[-52:]],
+            "history": [{"d": d, "mm": by_date[d]["mm"], "prod": by_date[d]["prod"], "swap": by_date[d]["swap"]} for d in last_weeks(ds, 52, str)],
         }
     return {"report_date": max(a["history"][-1]["d"] for a in out.values()), "assets": out}, None
 
