@@ -70,6 +70,8 @@ pub struct Lesson {
     pub title: String,
     pub lead: String,
     pub answer: String,
+    /// Optional <fig>: the picture under the quick answer (img + figcaption).
+    pub fig: String,
     pub theory: String,
     pub has: String,
     pub lacks: String,
@@ -151,6 +153,7 @@ pub fn parse(src: &str, file: &str) -> Lesson {
         title: cap(src, file, r"(?s)<title>(.*?)</title>"),
         lead,
         answer,
+        fig: re(r"(?s)<fig>(.*?)</fig>").captures(src).map(|c| format!(r#"<figure class="lfig">{}</figure>"#, c[1].trim())).unwrap_or_default(),
         theory,
         has,
         lacks,
@@ -305,7 +308,7 @@ fn body(l: &Lesson) -> String {
     format!(
         concat!(
             r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p>"#,
-            r#"<div class="lans"><b>Trả lời nhanh</b><p>{answer}</p></div>"#,
+            r#"<div class="lans"><b>Trả lời nhanh</b><p>{answer}</p></div>{fig}"#,
             r#"<nav class="ltoc" aria-label="Mục lục"><b>Mục lục</b><ol>{toc}</ol></nav>"#,
             r#"<section class="lpart" id="ly-thuyet"><h2>Lý thuyết</h2>{theory}</section>"#,
             r#"{tool}"#,
@@ -320,6 +323,7 @@ fn body(l: &Lesson) -> String {
         lead = l.lead,
         meta = meta(l),
         answer = l.answer,
+        fig = l.fig,
         toc = toc_html,
         theory = theory,
         tool = tool,

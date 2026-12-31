@@ -35,6 +35,7 @@ jobs:
         run: |
           python scripts/fetch_news.py
           python scripts/fetch_market.py
+          python scripts/cot_weekly.py || echo "::warning::Không sinh được bài COT theo tuần, trang vẫn đăng bình thường"
         env:
           # Nguồn nào tạm lỗi (hoặc COT chưa có báo cáo mới) thì script lấy lại bản đang có trên trang
           SITE_URL: ${{ steps.pages.outputs.base_url }}

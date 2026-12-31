@@ -7,7 +7,7 @@
 //!
 //! Sources (edit these, then run this tool; the HTML under site/ is generated):
 //!   scripts/site_src/cards.html     the data cards (one <section class="card" id=...> each), drawn by site/app.js
-//!   scripts/site_src/hero.html      home hero
+//!   scripts/site_src/home.html      the whole home page
 //!   scripts/site_src/features.html  Wyckdelta Chart features
 //!   scripts/site_src/hoc/<slug>.html  the knowledge library, one lesson per file (see hoc.rs)
 //!   scripts/site_src/liqmap.html    the liquidation heatmap, drawn by site/liqmap.js
@@ -102,6 +102,7 @@ fn icon(name: &str) -> &'static str {
         "learn" => r#"<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"/>"#,
         "chart" => r#"<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 2 2 5-5M8 21h8"/>"#,
         "menu" => r#"<path d="M4 6h16M4 12h16M4 18h16"/>"#,
+        "info" => r#"<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>"#,
         "search" => r#"<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>"#,
         "chev" => r#"<path d="M9 6l6 6-6 6"/>"#,
         "down" => r#"<path d="M6 9l6 6 6-6"/>"#,
@@ -151,7 +152,7 @@ const NAV: &[Sec] = &[
         ("Vàng", "/tin-tuc/vang/", "Tin vàng"),
         ("S&P · Nasdaq", "/tin-tuc/chung-khoan/", "Tin chứng khoán Mỹ"),
         ("Dầu", "/tin-tuc/dau/", "Tin dầu"),
-        ("Crypto", "/tin-tuc/crypto/", "Tin crypto"),
+        ("Crypto", "/tin-tuc/crypto/", "Tin tức crypto"),
         ("Fed & vĩ mô", "/tin-tuc/fed/", "Fed, lạm phát, việc làm"),
         ("Nguồn chính thức", "/tin-tuc/chinh-thuc/", "Fed, EIA, CFTC"),
     ]),
@@ -171,13 +172,17 @@ const NAV: &[Sec] = &[
         ("Mở Wyckdelta Chart", "/chart.html", "Chọn bản Free hoặc bản đầy đủ"),
         ("Mở bản Free", "https://fchart.wyckdelta.com/", "Crypto, mở ngay trên trình duyệt"),
     ]),
+    ("ve-wyckdelta", "Về Wyckdelta", "/ve-wyckdelta/", "info", &[]),
 ];
 
+/// Sections the PC header leaves out: they stay in the drawer, the search dialog and the footer.
+const NOT_IN_TOPNAV: &[&str] = &["tin-tuc"];
+
 const TABBAR: &[(&str, &str, &str)] = &[
+    ("home", "Trang chủ", "home"),
     ("thi-truong", "Thị trường", "market"),
-    ("vi-the", "Vị thế", "position"),
-    ("vi-mo", "Vĩ mô", "macro"),
     ("wyckdelta-chart", "Chart", "chart"),
+    ("hoc", "Học", "learn"),
 ];
 
 /// (label, url, subs) of a section
@@ -193,16 +198,12 @@ fn sub_links(subs: &[Sub]) -> String {
 /// Desktop horizontal navigation with rich dropdown menus (replaces the cramped left icon rail on PC).
 fn topnav(cat: &str) -> String {
     let mut out = String::new();
-    for &(k, label, url, _icon, subs) in NAV {
-        if k == "home" {
-            continue;
-        }
+    for &(k, label, url, _icon, subs) in NAV.iter().filter(|s| !NOT_IN_TOPNAV.contains(&s.0)) {
         let on = if k == cat { r#" aria-current="true""# } else { "" };
+        let dd = if subs.is_empty() { String::new() } else { format!(r#"<div class="tn-dd">{}</div>"#, sub_links(subs)) };
         out += &format!(
-            r#"<div class="tn-item{}" data-cat="{k}"><a class="tn-a" href="{url}"{on}><span>{label}</span>{}</a><div class="tn-dd">{}</div></div>"#,
+            r#"<div class="tn-item{}" data-cat="{k}"><a class="tn-a" href="{url}"{on}><span>{label}</span></a>{dd}</div>"#,
             if k == cat { " on" } else { "" },
-            svg_c("down", "tn-chev"),
-            sub_links(subs)
         );
     }
     format!(r#"<nav class="topnav" aria-label="Điều hướng chính">{out}</nav>"#)
@@ -328,27 +329,6 @@ fn related(links: &[(&str, &str, &str)]) -> String {
         .map(|(t, u, d)| format!(r#"<a class="rel" href="{u}"><b>{t}</b><span>{d}</span>{}</a>"#, svg("chev")))
         .collect();
     format!(r#"<section class="related"><h2>Xem thêm</h2><div class="rel-grid">{a}</div></section>"#)
-}
-
-/// Section directory: one tile per section with its sub-pages (home page).
-fn directory() -> String {
-    let mut tiles = String::new();
-    for &(_k, label, url, icon, subs) in NAV {
-        if subs.is_empty() {
-            continue;
-        }
-        let links: String = subs
-            .iter()
-            .filter(|(_, u, _)| *u != url)
-            .map(|(l, u, d)| format!(r#"<li><a href="{u}">{l}</a><span>{d}</span></li>"#))
-            .collect();
-        tiles += &format!(
-            r#"<div class="dir"><a class="dir-h" href="{url}">{}<b>{label}</b>{}</a><ul>{links}</ul></div>"#,
-            svg(icon),
-            svg_c("chev", "go")
-        );
-    }
-    format!(r#"<section class="directory"><h2>Khám phá theo mục</h2><div class="dir-grid">{tiles}</div></section>"#)
 }
 
 fn ul(items: &[&str]) -> String {
@@ -477,7 +457,6 @@ struct Page {
     kicker: &'static str,
     data: bool,
     ticker: bool,
-    pulse: bool,
     note: bool,
     hero: bool,
     fold: bool,
@@ -499,16 +478,15 @@ fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: Str
         kicker: "",
         data: true,
         ticker: false,
-        pulse: false,
         note: false,
         hero: false,
         fold: false,
         assets: "",
         news: "",
-        // Closing call-to-action block only on the home and product pages: the top bar already carries "Mở Chart" and
-        // "Thành viên VIP" on every page, and the same sign-up block closing every data page is a stock template
+        // Closing call-to-action block only on the product page: the top bar already carries "Thành viên VIP" on
+        // every page, and the same sign-up block closing every data page is a stock template
         // tell (Hallmark checklist). The footer keeps the risk disclaimer on every page.
-        fin: cat == "home" || cat == "wyckdelta-chart",
+        fin: cat == "wyckdelta-chart",
         schemas: Vec::new(),
     }
 }
@@ -596,15 +574,10 @@ fn pages() -> Vec<Page> {
         "/",
         "home",
         "Wyckdelta · Order flow + GEX, nhịp thị trường mỗi ngày",
-        "Nhịp thị trường hôm nay",
+        "Nhìn xuyên dòng tiền thật và tường giá dealer, ngay trên một biểu đồ",
         "Wyckdelta Chart: footprint, heatmap sổ lệnh, iceberg và các mức GEX trên một biểu đồ cho Vàng, ES, NQ, crypto. Kèm nhịp thị trường miễn phí: COT, tồn kho dầu, vĩ mô, lịch kinh tế, tin tức.",
-        grid(&[card("cot"), full("vn-gold"), card("calendar"), card("macro"), full("cbnews"), card("crypto"), card("crowd")]) + &directory(),
-    )
-    .intro("Vàng, ES, NQ, dầu, BTC, ETH: quỹ lớn, vĩ mô, lịch tin. Tự cập nhật mỗi 30 phút. Chọn bộ lọc bên dưới hoặc mở từng chuyên mục trên thanh menu.")
-    .kicker("Miễn phí cho tất cả")
-    .fold();
-    home.ticker = true;
-    home.pulse = true;
+        String::new(),
+    );
     home.hero = true;
 
     let mut thi_truong = p(
@@ -651,7 +624,7 @@ fn pages() -> Vec<Page> {
             .intro("Báo cáo COT của CFTC, ba nhóm trên sàn hàng hoá và quỹ vàng GLD.").kicker("Vị thế").fold(),
         p("/vi-the/cot/", "vi-the", "Quỹ lớn đang nghiêng về đâu (COT)", "Vị thế quỹ lớn (COT)",
             "Vị thế ròng 52 tuần và COT Index của Vàng, S&P 500, Nasdaq, Dầu, Bitcoin, Ether.",
-            grid(&[full("cot")]) + &art("cot") + &related(&[("Ai đang đông người", "/vi-the/dong-nguoi/", "Sáu mã trên thang 0–100"),
+            grid(&[full("cot")]) + "<!-- cot-weekly -->" + &art("cot") + &related(&[("Ai đang đông người", "/vi-the/dong-nguoi/", "Sáu mã trên thang 0–100"),
                                                           ("Bài học: báo cáo COT", "/hoc/cot/", "Kiến thức nền")]))
             .intro("Vị thế ròng 52 tuần của 6 mã, kèm COT Index và kịch bản để quan sát.").kicker("Vị thế"),
         p("/vi-the/ai-mua-ai-ban/", "vi-the", "Ai đang mua, ai đang bán (Vàng, Dầu)", "Ba nhóm trên sàn Vàng và Dầu",
@@ -699,7 +672,7 @@ fn pages() -> Vec<Page> {
         news_page("/tin-tuc/vang/", "Tin vàng", "Tin vàng", "Tin mới nhất về vàng từ các trang tin tài chính.", "GC"),
         news_page("/tin-tuc/chung-khoan/", "Tin chứng khoán Mỹ", "Tin S&P 500 · Nasdaq", "Tin mới nhất về chứng khoán Mỹ.", "ES NQ"),
         news_page("/tin-tuc/dau/", "Tin dầu", "Tin dầu", "Tin mới nhất về dầu, OPEC, tồn kho.", "CL"),
-        news_page("/tin-tuc/crypto/", "Tin crypto", "Tin crypto", "Tin mới nhất về Bitcoin, Ether và thị trường crypto.", "CRYPTO"),
+        news_page("/tin-tuc/crypto/", "Tin tức crypto", "Tin tức crypto", "Tin mới nhất về Bitcoin, Ether và thị trường crypto.", "CRYPTO"),
         news_page("/tin-tuc/fed/", "Tin Fed và vĩ mô", "Tin Fed & vĩ mô", "Tin về Fed, lạm phát, việc làm, tăng trưởng.", "FED MACRO"),
         news_page("/tin-tuc/chinh-thuc/", "Tin từ nguồn chính thức", "Nguồn chính thức", "Thông cáo từ Federal Reserve, EIA, CFTC.", "official"),
         // ---- Học
@@ -711,6 +684,12 @@ fn pages() -> Vec<Page> {
             read("features.html"))
             .intro("wyckdelta.com là trang giới thiệu; biểu đồ chạy trong Wyckdelta Chart (bản Free và bản Thành viên VIP). Mọi ảnh dưới đây chụp với dữ liệu Vàng thật, phiên Mỹ ngày 11/11.")
             .kicker("Tính năng").no_data(),
+        // ---- Về Wyckdelta
+        p("/ve-wyckdelta/", "ve-wyckdelta", "Về Wyckdelta: cách đọc thị trường, cách kiểm chứng và những điều không làm",
+            "Về Wyckdelta",
+            "Wyckdelta đọc thị trường bằng Wyckoff, Volume Profile, order flow và GEX; kiểm mỗi khẳng định bằng nguồn gốc và số liệu; không bán tín hiệu, không hứa lợi nhuận.",
+            read("ve-wyckdelta.html").trim_end().to_string())
+            .intro("Wyckdelta làm phần mềm biểu đồ order flow và thư viện học đi kèm. Trang này nói rõ cách nhìn thị trường, cách kiểm một khẳng định, và những điều Wyckdelta không làm.").no_data(),
     ];
     // lesson pages right after the /hoc/ hub (page and sitemap order)
     let at = v.iter().position(|p| p.path == "/hoc/").unwrap() + 1;
@@ -758,6 +737,7 @@ struct Ver {
     hoc_tools: String,
     liq_js: String,
     liq_css: String,
+    guide: String,
 }
 
 /// JSON-LD structured data for search engines (public information only; never includes prices, internal feeds, or VIP data).
@@ -832,6 +812,7 @@ fn llms_txt(pg: &[Page]) -> String {
 - [Tính năng Wyckdelta Chart](https://wyckdelta.com/wyckdelta-chart/): Giới thiệu phần mềm biểu đồ order flow, Volume Profile, Market Profile và các mức GEX.\n\
 - [Wyckdelta Chart bản Free (Crypto)](https://fchart.wyckdelta.com/): Biểu đồ crypto miễn phí chạy trực tiếp trên trình duyệt.\n\
 - [Chọn bản Free hoặc Thành viên VIP](https://wyckdelta.com/chart.html): Đường dẫn mở bản Free hoặc bản đầy đủ cho Thành viên VIP.\n\
+- [Về Wyckdelta](https://wyckdelta.com/ve-wyckdelta/): Wyckdelta là gì, nguồn số liệu công khai và cách kiểm chứng.\n\
 - [Hướng dẫn đăng nhập](https://wyckdelta.com/huong-dan.html): Hướng dẫn cho Thành viên VIP đăng nhập bằng email.\n\
 - [Quyền riêng tư](https://wyckdelta.com/rieng-tu.html): Chính sách quyền riêng tư và lưu trữ dữ liệu.\n\n\
 ## Thư viện kiến thức (/hoc/)\n",
@@ -856,22 +837,15 @@ fn llms_txt(pg: &[Page]) -> String {
     out
 }
 
-fn page(p: &Page, v: &Ver) -> String {
-    let (path, cat) = (p.path.as_str(), p.cat);
-    let url = format!("{BASE}{path}");
-    let title_tag = if p.title.contains("Wyckdelta") { p.title.clone() } else { format!("{} · Wyckdelta", p.title) };
-    // the home page starts with the hero, which sits before <main>
-    let skip = if cat == "home" { "dau-trang" } else { "nhip" };
-    let mut body_attrs = format!(r#" data-cat="{cat}""#);
-    if p.fold {
-        body_attrs += r#" data-fold="1""#;
-    }
-    if !p.assets.is_empty() {
-        body_attrs += &format!(r#" data-assets="{}""#, p.assets);
-    }
-    if !p.news.is_empty() {
-        body_attrs += &format!(r#" data-news="{}""#, p.news);
-    }
+/// The parts every page shares: built once here, used by page() and written into the four hand-written pages.
+struct Shell {
+    header: String,
+    side: String,
+    tabbar: String,
+    footer: String,
+}
+
+fn shell(cat: &str) -> Shell {
     let tabs: String = TABBAR
         .iter()
         .map(|&(k, l, i)| {
@@ -883,6 +857,109 @@ fn page(p: &Page, v: &Ver) -> String {
             )
         })
         .collect();
+    let (menu, search, topnav, rail) = (svg("menu"), svg("search"), topnav(cat), rail(cat));
+    let header = format!(
+        r##"<header class="topbar" id="top">
+  <div class="topbar-in">
+    <button class="iconbtn ghost" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false" title="Menu">
+      {menu}
+    </button>
+    <a class="logo" href="/" aria-label="Wyckdelta, trang chủ"><img src="/img/logo.png" alt="" width="32" height="32">Wyckdelta</a>
+    {topnav}
+    <div class="tools">
+      <button class="iconbtn" id="gs-open" type="button" aria-label="Tìm kiếm" aria-haspopup="dialog" aria-keyshortcuts="Control+K" title="Tìm kiếm (Ctrl + K)">{search}</button>
+      <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+      <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
+      </button>
+      <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener"><span class="vip-w">Thành viên </span>VIP</a>
+    </div>
+  </div>
+  <dialog class="gdlg" id="gdlg" aria-label="Tìm kiếm">
+    <form class="gsearch" id="gsearch" role="search" action="/tin-tuc/" method="get">
+      {search}
+      <input id="gq" name="q" type="search" placeholder="Tìm trang, bài học, tin (CPI, Fed)" autocomplete="off" aria-label="Tìm trang, bài học, tin" aria-controls="gs-list">
+      <button class="gs-x" type="button" id="gs-close">Đóng</button>
+    </form>
+    <div class="gs-list" id="gs-list"></div>
+  </dialog>
+</header>"##
+    );
+    let side = format!(
+        r##"<aside class="side" id="side" aria-label="Điều hướng">
+  <nav class="rail">
+    {rail}
+  </nav>
+  <div class="side-foot">
+    <div class="langsw side-lang" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
+    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
+    <p>Công cụ phân tích dữ liệu, không phải lời khuyên đầu tư.</p>
+  </div>
+</aside>"##
+    );
+    let tabbar = format!(
+        r##"<nav class="tabbar" aria-label="Mục chính">
+  {tabs}
+  <button type="button" id="tab-more" aria-controls="side">{menu}Thêm</button>
+</nav>"##
+    );
+    let footer = read("footer.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r##"href="#top""##, r#"href="/""#);
+    Shell { header, side, tabbar, footer }
+}
+
+/// hreflang pair: every public page has an English twin under /en/ (written by scripts/i18n_build.py).
+fn hreflang(path: &str) -> String {
+    format!(
+        "<link rel=\"alternate\" hreflang=\"vi\" href=\"{BASE}{path}\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"{BASE}/en{path}\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"{BASE}{path}\">"
+    )
+}
+
+/// The four hand-written pages: (file, section). build() keeps their header, drawer, tab bar, footer, hreflang and
+/// ?v= stamps the same as on the generated pages; everything else in them is written by hand.
+const HAND: &[(&str, &str)] = &[
+    ("cau-noi-mt5.html", "wyckdelta-chart"),
+    ("huong-dan.html", "wyckdelta-chart"),
+    ("chart.html", "wyckdelta-chart"),
+    ("rieng-tu.html", "ve-wyckdelta"),
+];
+
+/// Replaces the first `open` .. `close` block (both included).
+fn swap(html: &str, open: &str, close: &str, new: &str, file: &str) -> String {
+    let a = html.find(open).unwrap_or_else(|| panic!("{file}: no {open}"));
+    let b = a + html[a..].find(close).unwrap_or_else(|| panic!("{file}: no {close}")) + close.len();
+    format!("{}{new}{}", &html[..a], &html[b..])
+}
+
+fn hand_page(file: &str, cat: &str, v: &Ver, html: &str) -> String {
+    let (crlf, sh) = (html.contains("\r\n"), shell(cat));
+    let mut h = html.replace("\r\n", "\n");
+    h = swap(&h, "<header class=\"topbar\"", "</header>", &sh.header, file);
+    h = swap(&h, "<aside class=\"side\"", "</aside>", &sh.side, file);
+    h = swap(&h, "<nav class=\"tabbar\"", "</nav>", &sh.tabbar, file);
+    h = swap(&h, "<footer class=\"foot\"", "</footer>", &sh.footer, file);
+    let tail = "hreflang=\"x-default\" href=\"";
+    h = swap(&h, "<link rel=\"alternate\" hreflang=\"vi\"", tail, hreflang(&format!("/{file}")).split_inclusive(tail).next().unwrap(), file);
+    for (name, ver) in [("app.css", &v.css), ("guide.css", &v.guide), ("i18n.js", &v.i18n), ("assist.js", &v.assist), ("app.js", &v.js)] {
+        let re = Regex::new(&format!(r"/{}\?v=[0-9a-f]+", regex::escape(name))).unwrap();
+        h = re.replace_all(&h, format!("/{name}?v={ver}").as_str()).into_owned();
+    }
+    if crlf { h.replace('\n', "\r\n") } else { h }
+}
+
+fn page(p: &Page, v: &Ver) -> String {
+    let (path, cat) = (p.path.as_str(), p.cat);
+    let url = format!("{BASE}{path}");
+    let title_tag = if p.title.contains("Wyckdelta") { p.title.clone() } else { format!("{} · Wyckdelta", p.title) };
+    let mut body_attrs = format!(r#" data-cat="{cat}""#);
+    if p.fold {
+        body_attrs += r#" data-fold="1""#;
+    }
+    if !p.assets.is_empty() {
+        body_attrs += &format!(r#" data-assets="{}""#, p.assets);
+    }
+    if !p.news.is_empty() {
+        body_attrs += &format!(r#" data-news="{}""#, p.news);
+    }
     let head_title = p.h1.as_str();
     let crumb = crumbs(cat, path, head_title);
     let pill = if p.data { r#"<span class="pill" id="updated">Đang tải dữ liệu…</span>"# } else { "" };
@@ -890,7 +967,6 @@ fn page(p: &Page, v: &Ver) -> String {
     // The kicker repeats the breadcrumb's section name ("Vĩ mô" over "Trang chủ › Vĩ mô › ..."): show it only where
     // there is no breadcrumb (home), so headings do not all carry a small label line above them.
     let kicker = if p.kicker.is_empty() || !crumb.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
-    let h = if p.hero { "h2" } else { "h1" };
     let desc = &p.desc;
     let (v_css, v_js, v_i18n, v_assist, v_hoc_tools) = (&v.css, &v.js, &v.i18n, &v.assist, &v.hoc_tools);
     let ld_json = json_ld(p, &title_tag, &url);
@@ -904,10 +980,9 @@ fn page(p: &Page, v: &Ver) -> String {
     } else {
         (String::new(), String::new())
     };
-    let menu = svg("menu");
-    let search = svg("search");
-    let topnav = topnav(cat);
-    let rail = rail(cat);
+    let sh = shell(cat);
+    let (header, side, tabbar) = (&sh.header, &sh.side, &sh.tabbar);
+    let alternates = hreflang(path);
     let mut parts: Vec<String> = vec![format!(
         r##"<!doctype html>
 <html lang="vi">
@@ -916,10 +991,11 @@ fn page(p: &Page, v: &Ver) -> String {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title_tag}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0b0f17">
+<meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
+{alternates}
 <meta property="og:site_name" content="Wyckdelta">
 <meta property="og:title" content="{title_tag}">
 <meta property="og:description" content="{desc}">
@@ -942,44 +1018,12 @@ fn page(p: &Page, v: &Ver) -> String {
 </head>
 <body{body_attrs}>
 <!-- generated by tools/build-pages: edit scripts/site_src/ or tools/build-pages/src/main.rs, not this file -->
-<a class="skip" href="#{skip}">Tới nội dung chính</a>
-<header class="topbar" id="top">
-  <div class="topbar-in">
-    <button class="iconbtn ghost" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false" title="Menu">
-      {menu}
-    </button>
-    <a class="logo" href="/" aria-label="Wyckdelta, trang chủ"><img src="/img/logo.png" alt="" width="30" height="30">Wyckdelta</a>
-    {topnav}
-    <div class="tools">
-      <form class="gsearch" id="gsearch" role="search" action="/tin-tuc/" method="get">
-        <input id="gq" name="q" type="search" placeholder="Tìm tin… (CPI, Fed)" autocomplete="off" aria-label="Tìm tin thị trường">
-        <button type="submit" aria-label="Tìm">{search}</button>
-      </form>
-      <div class="langsw" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
-      <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
-      </button>
-      <a class="btn sm chart-link" href="/chart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Mở Chart</span></a>
-      <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
-    </div>
-  </div>
-</header>
+<a class="skip" href="#nhip">Tới nội dung chính</a>
+{header}
 
-<aside class="side" id="side" aria-label="Điều hướng">
-  <nav class="rail">
-    {rail}
-  </nav>
-  <div class="side-foot">
-    <div class="langsw side-lang" data-lang-switch role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="VI">VI</button><button type="button" data-l="EN">EN</button></div>
-    <a class="btn gold" href="{VIP}" target="_blank" rel="noopener">Thành viên VIP</a>
-    <p>Công cụ phân tích dữ liệu, không phải lời khuyên đầu tư.</p>
-  </div>
-</aside>
+{side}
 <div class="scrim" id="scrim" hidden></div>
-<nav class="tabbar" aria-label="Mục chính">
-  {tabs}
-  <button type="button" id="tab-more" aria-controls="side">{menu}Menu</button>
-</nav>
+{tabbar}
 
 <div class="shell">"##
     )];
@@ -1003,7 +1047,8 @@ fn page(p: &Page, v: &Ver) -> String {
         parts.push(subnav(cat, path));
     }
     if p.hero {
-        parts.push(read("hero.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r##"href="#thi-truong""##, r##"href="#nhip""##));
+        // the home page is home.html alone: its own sections, no title block, data grid or right column
+        parts.push(format!("<main id=\"nhip\" tabindex=\"-1\">\n{}\n</main>", read("home.html").trim_end()));
     }
     if p.ticker {
         parts.push(
@@ -1014,47 +1059,33 @@ fn page(p: &Page, v: &Ver) -> String {
                 .to_string(),
         );
     }
-    if p.pulse {
-        parts.push(r#"<div class="wrap pulse-wrap"><div class="pulse" id="pulse"></div></div>"#.to_string());
-    }
-    let home_tabs = if cat == "home" {
-        concat!(
-            r#"<div class="home-tabs" id="home-tabs" role="tablist" aria-label="Lọc nhóm dữ liệu">"#,
-            r#"<button type="button" role="tab" aria-selected="true" data-g="all">Tất cả</button>"#,
-            r#"<button type="button" role="tab" aria-selected="false" data-g="gold">Quỹ lớn &amp; Vàng</button>"#,
-            r#"<button type="button" role="tab" aria-selected="false" data-g="macro">Lịch tin &amp; Vĩ mô</button>"#,
-            r#"<button type="button" role="tab" aria-selected="false" data-g="crypto">Crypto &amp; Tâm lý</button>"#,
-            "</div>"
-        )
-    } else {
-        ""
-    };
     let topstrip = if p.data { r#"<div class="topstrip" id="topstrip"></div>"# } else { "" };
     let body = if p.data {
         format!(r#"<div class="layout"><div class="main-col">{}</div>{}</div>"#, p.body, right_rail(p))
     } else {
         p.body.clone()
     };
-    parts.push(format!(
-        r#"<main class="wrap" id="nhip" tabindex="-1">
+    if !p.hero {
+        parts.push(format!(
+            r#"<main class="wrap" id="nhip" tabindex="-1">
   {crumb}
   <div class="page-head">
     <div>
       {kicker}
-      <{h}>{head_title}</{h}>
+      <h1>{head_title}</h1>
       {intro}
     </div>
     {pill}
   </div>
-{home_tabs}
 {topstrip}
 {body}"#
-    ));
-    if p.fin {
-        parts.push(read("final.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r#"href="huong-dan.html""#, r#"href="/huong-dan.html""#));
+        ));
+        if p.fin {
+            parts.push(read("final.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r#"href="huong-dan.html""#, r#"href="/huong-dan.html""#));
+        }
+        parts.push("</main>\n".to_string());
     }
-    parts.push("</main>\n".to_string());
-    parts.push(read("footer.html").trim_end().replace(r#"src="img/"#, r#"src="/img/"#).replace(r##"href="#top""##, r#"href="/""#));
+    parts.push(sh.footer);
     parts.push(format!(
         r#"</div>
 
@@ -1077,7 +1108,18 @@ fn out_path(path: &str) -> PathBuf {
     }
 }
 
-/// (file, content) in build order: every page, then sitemap.xml, robots.txt and llms.txt.
+/// Search dialog index: [title, url, section] of every page that is not already in the navigation.
+fn pages_json(pg: &[Page]) -> String {
+    let nav: Vec<&str> = NAV.iter().flat_map(|s| s.4.iter().map(|x| x.1).chain([s.2])).collect();
+    let rows: Vec<String> = pg
+        .iter()
+        .filter(|p| !nav.contains(&p.path.as_str()))
+        .map(|p| format!("[{},{},{}]", json_str(&hoc::strip_plain(&p.h1)), json_str(&p.path), json_str(p.cat)))
+        .collect();
+    format!("[\n{}\n]\n", rows.join(",\n"))
+}
+
+/// (file, content) in build order: every page, the shared parts of the hand-written pages, then sitemap.xml, robots.txt and llms.txt.
 fn build() -> Vec<(PathBuf, String)> {
     let v = Ver {
         css: ver(&["app.css"]),
@@ -1087,14 +1129,22 @@ fn build() -> Vec<(PathBuf, String)> {
         hoc_tools: ver(&["hoc-tools.js"]),
         liq_js: ver(&["liqmap.js"]),
         liq_css: ver(&["liqmap.css"]),
+        guide: ver(&["guide.css"]),
     };
     let pg = pages();
     let mut out: Vec<(PathBuf, String)> = pg.iter().map(|p| (out_path(&p.path), page(p, &v))).collect();
     // robots.txt, sitemap.xml and llms.txt for the public pages
     let mut urls: Vec<String> = pg.iter().map(|p| format!("{BASE}{}", p.path)).collect();
-    for x in ["/cau-noi-mt5.html", "/huong-dan.html", "/chart.html", "/rieng-tu.html"] {
-        urls.push(format!("{BASE}{x}"));
+    for (f, cat) in HAND {
+        urls.push(format!("{BASE}/{f}"));
+        let file = site().join(f);
+        // raw read: read_text turns CRLF into LF and these files keep the line endings they were written with
+        let old = fs::read_to_string(&file).unwrap_or_else(|e| panic!("read {f}: {e}"));
+        out.push((file, hand_page(f, cat, &v, &old)));
     }
+    let en: Vec<String> = urls.iter().map(|u| u.replacen(BASE, &format!("{BASE}/en"), 1)).collect();
+    urls.extend(en);
+    out.push((site().join("pages.json"), pages_json(&pg)));
     let sm = format!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{}</urlset>\n",
         urls.iter().map(|u| format!("  <url><loc>{u}</loc></url>\n")).collect::<String>()
@@ -1118,7 +1168,7 @@ fn main() {
     let mut bad = Vec::new();
     for (f, html) in &files {
         let old = if f.exists() { Some(read_text(f)) } else { None };
-        if old.as_deref() == Some(html.as_str()) {
+        if old.is_some_and(|o| o == html.replace("\r\n", "\n")) {
             continue;
         }
         if check {

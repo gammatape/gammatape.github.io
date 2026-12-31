@@ -24,8 +24,11 @@ if (PAGE_ASSETS) { state.asset = PAGE_ASSETS[0]; state.flow = PAGE_ASSETS[0]; }
 function load(k, d) { try { return { ...d, ...JSON.parse(localStorage.getItem(k)) }; } catch { return d; } }
 // a page about one or two markets shows them without changing the market the reader picked elsewhere
 function save() { try { localStorage.setItem("mtt-state", JSON.stringify(PAGE_ASSETS ? { ...state, asset: HOME_ASSET, flow: HOME_FLOW } : state)); } catch {} }
+// Links inside the site stay in the language of the page: under /en/ "/vi-mo/" means "/en/vi-mo/"
+const BASE = /^\/en(\/|$)/.test(location.pathname) ? "/en" : "";
+const L = u => BASE && /^\/(?!en\/|\/)/.test(u) ? BASE + u : u;
 function el(tag, props = {}, ...kids) {
-  const e = Object.assign(document.createElement(tag), props);
+  const e = Object.assign(document.createElement(tag), props.href ? { ...props, href: L(props.href) } : props);
   for (const k of kids.flat()) if (k != null && k !== false) e.append(k);
   return e;
 }
@@ -58,45 +61,6 @@ function chipGroup(box, options, isOn, onClick) {
     el("button", { type: "button", className: "chip", textContent: label, ariaPressed: String(isOn(k)), onclick: () => onClick(k) })));
 }
 
-// ---------- Pulse tiles ----------
-function tile(href, label, value, sub, extra = "") {
-  return el("a", { className: "tile " + extra, href },
-    el("div", { className: "lbl", textContent: label }), value, sub ? el("div", { className: "sub", textContent: sub }) : null);
-}
-function renderPulse() {
-  if (!$("pulse")) return;
-  const out = [];
-  for (const c of (market?.crypto?.coins || []).filter(c => c.sym === "BTC" || c.sym === "ETH")) {
-    const t = tile("/thi-truong/crypto/", `${c.sym} · ${c.name}`,
-      el("div", { className: "val num" }, "$" + fmtN(c.price, c.price < 100 ? 2 : 0),
-        el("span", { className: "pct num " + cls(c.ch24), textContent: (c.ch24 > 0 ? "+" : c.ch24 < 0 ? "−" : "") + fmtN(Math.abs(c.ch24 ?? 0), 2) + "%" })),
-      "24 giờ · CoinGecko");
-    const sp = el("div", { className: "chart spk" }); t.append(sp);
-    if (c.spark?.length) miniLine(sp, c.spark, { h: 28, color: c.ch7 >= 0 ? "var(--green)" : "var(--red)", fill: false });
-    out.push(t);
-  }
-  const now = Date.now();
-  const next = cal?.events.map(e => ({ ...e, d: new Date(e.time) }))
-    .filter(e => e.impact === "High" && e.country === "USD" && e.d > now).sort((a, b) => a.d - b.d)[0];
-  out.push(next
-    ? tile("/vi-mo/lich-tin/", "Tin đỏ USD kế tiếp", el("div", { className: "val small", textContent: viTitle(next.title) }),
-        `${vnDate(next.d, { weekday: "short", day: "2-digit", month: "2-digit" })} ${vnTime(next.d)} · ${until(next.d)}`, "hot")
-    : tile("/vi-mo/lich-tin/", "Tin đỏ USD kế tiếp", el("div", { className: "val small", textContent: "Hết tin đỏ tuần này" }), ""));
-  const ry = market?.macro?.find(m => /thực/.test(m.name));
-  if (ry) out.push(tile("/vi-mo/chi-so/", "Lợi suất thực 10 năm",
-    // Neutral colour: a rising yield is not "good", so the impact is said in words instead
-    el("div", { className: "val num" }, fmtN(ry.value, 2) + "% ", el("small", { className: "num muted", style: "font-size:14px", textContent: signed(ry.change, 2) })),
-    "so với 1 tháng · " + (ry.change < 0 ? "thường hỗ trợ Vàng" : ry.change > 0 ? "thường gây áp lực lên Vàng" : "đi ngang")));
-  const gc = market?.cot?.assets?.GC;
-  if (gc) out.push(tile("/vi-the/cot/", "Quỹ lớn · Vàng (COT)",
-    el("div", { className: "val num " + cls(gc.net), textContent: signed(gc.net) }),
-    `hợp đồng ròng · COT Index ${gc.index26} (${zone(gc.index26)})`));
-  const crude = market?.eia?.rows?.[0];
-  if (crude) out.push(tile("/vi-mo/ton-kho-dau/", "Tồn kho dầu thô Mỹ",
-    el("div", { className: "val num " + cls(-crude.change), textContent: signed(crude.change, 1) + I18N.t(" tr thùng", " M bbl") }),
-    `trong tuần · ${crude.change > 0 ? "thường đọc là cầu yếu" : crude.change < 0 ? "thường đọc là cầu mạnh" : "đi ngang"}`));
-  $("pulse").replaceChildren(...out);
-}
 
 // ---------- Big funds: 4 markets at once + detail panel ----------
 const zone = v => v >= 80 ? "cao, cực đoan" : v <= 20 ? "thấp, cực đoan" : "vùng giữa";
@@ -556,7 +520,7 @@ async function liveVn() {
   return vnLive;
 }
 async function ensureVn() {
-  if (!market || market.vn?.sjc || !($("vn-stats") || $("rr-vn"))) return;
+  if (!market || market.vn?.sjc || !($("vn-stats") || $("rr-vn") || $("kp-vn"))) return;
   try {
     const v = await liveVn();
     if (market.vn?.sjc) return;
@@ -637,8 +601,9 @@ function globex(now) {
   return { st: "on", next: wd === "Fri" ? at(0, 17) : at(mins >= 1080 ? 1 : 0, 17) };
 }
 function renderSessions() {
+  const now = new Date(), g = globex(now);
+  renderHome(g, now); renderTopstrip(g);
   if (!$("rr-sess")) return;
-  const now = new Date();
   $("rr-clock").textContent = I18N.t("Bây giờ ", "Now ") + hm(now);
   const rows = SESSIONS.map(s => {
     const p = localParts(now, s.tz), o = zoned(p.y, p.mo, p.d, ...s.open, s.tz), c = zoned(p.y, p.mo, p.d, ...s.close, s.tz);
@@ -648,13 +613,12 @@ function renderSessions() {
       el("span", { className: "st" + (on ? " on" : ""), textContent: on ? I18N.t("Đang mở", "Open") : I18N.t("Đóng", "Closed") }),
       sub ? el("span", { className: "sub", textContent: sub }) : null);
   });
-  const g = globex(now), lab = { on: I18N.t("Đang mở", "Open"), brk: I18N.t("Nghỉ 1 giờ", "Daily pause"), off: I18N.t("Nghỉ cuối tuần", "Weekend") }[g.st];
+  const lab = { on: I18N.t("Đang mở", "Open"), brk: I18N.t("Nghỉ 1 giờ", "Daily pause"), off: I18N.t("Nghỉ cuối tuần", "Weekend") }[g.st];
   rows.unshift(el("div", { className: "sess" }, el("b", { textContent: I18N.t("CME Globex · GC, ES, NQ, CL", "CME Globex · GC, ES, NQ, CL") }), el("span"),
     el("span", { className: "st " + (g.st === "on" ? "on" : g.st === "brk" ? "brk" : ""), textContent: lab }),
     el("span", { className: "sub", textContent: (g.st === "on" ? I18N.t("tạm nghỉ lúc ", "pauses at ") : I18N.t("mở lại lúc ", "reopens at ")) +
       vnDate(g.next, { weekday: "short", day: "2-digit", month: "2-digit" }) + " " + hm(g.next) + " · " + dur(g.next - now) })));
   $("rr-sess").replaceChildren(...rows);
-  renderTopstrip(g);
 }
 function nextReds(n) {
   const now = Date.now();
@@ -704,59 +668,102 @@ function renderRailNews() {
   $("rr-news").replaceChildren(...items.map(it => el("a", { href: safeUrl(it.link), target: "_blank", rel: "noopener noreferrer" },
     el("span", { textContent: it.title, translate: false }), el("small", { textContent: `${it.source} · ${ago(it.time)}`, translate: false }))));
 }
-function renderDeskStrip(g) {
-  const now = new Date();
+// ---------- Home page: status pill, four figures, 24-hour session bar ----------
+// Each region from its own business hours on its own clock, so summer and winter time follow by themselves
+// (Vietnam time in winter: Asia 07-15, Europe 15-23, US 20-05).
+const REGIONS = [
+  { k: "asia", tz: "Asia/Tokyo", open: 9, close: 17, name: I18N.t("Phiên Á", "Asia"), short: I18N.t("Á", "Asia") },
+  { k: "eu", tz: "Europe/London", open: 8, close: 16, name: I18N.t("Phiên Âu", "Europe"), short: I18N.t("Âu", "Europe") },
+  { k: "us", tz: "America/New_York", open: 8, close: 17, name: I18N.t("Phiên Mỹ", "US"), short: I18N.t("Mỹ", "US") },
+];
+// [open, close] of a region around now, oldest first, weekdays of its own calendar only
+function regionTimes(s, now) {
+  const p = localParts(now, s.tz), out = [];
+  for (let k = -2; k <= 4; k++) {
+    const day = new Date(Date.UTC(p.y, p.mo - 1, p.d + k)).getUTCDay();
+    if (day && day < 6) out.push([zoned(p.y, p.mo, p.d + k, s.open, 0, s.tz), zoned(p.y, p.mo, p.d + k, s.close, 0, s.tz)]);
+  }
+  return out;
+}
+// CME Globex trading days: 18:00 New York time (Sunday to Thursday) to 17:00 the next day
+function globexTimes(now) {
+  const tz = "America/New_York", p = localParts(now, tz), out = [];
+  for (let k = -3; k <= 2; k++) if (new Date(Date.UTC(p.y, p.mo - 1, p.d + k)).getUTCDay() < 5)
+    out.push([zoned(p.y, p.mo, p.d + k, 18, 0, tz), zoned(p.y, p.mo, p.d + k + 1, 17, 0, tz)]);
+  return out;
+}
+const kpi = (box, k, extra, val, valCls, sub) => box.replaceChildren(
+  el("span", { className: "k" }, el("span", { textContent: k }), extra ? el("span", { className: "num", textContent: extra }) : null),
+  el("b", { className: valCls, textContent: val }), el("span", { className: "s", textContent: sub }));
+function renderHome(g, now) {
+  if (!$("kp-sess")) return;
   const lab = { on: I18N.t("CME đang mở", "CME open"), brk: I18N.t("CME nghỉ 1 giờ", "CME daily pause"), off: I18N.t("CME nghỉ cuối tuần", "CME weekend") }[g.st];
-  const sub = (g.st === "on" ? I18N.t("tạm nghỉ sau ", "pauses in ") : I18N.t("mở lại sau ", "reopens in ")) + dur(g.next - now);
-  const hl = $("hero-live");
-  if (hl) {
-    hl.className = "live-pill " + g.st;
-    hl.replaceChildren(el("i"), el("span", { textContent: `${lab} · ${hm(now)} ${I18N.t("giờ VN", "VN time")}` }));
-  }
-  const ds = $("desk-sess");
-  if (ds) ds.replaceChildren(
-    el("span", { className: "dk-k", textContent: `${I18N.t("Phiên CME · giờ VN", "CME session · VN")} ${hm(now)}` }),
-    el("b", { className: "dk-v " + (g.st === "on" ? "up" : g.st === "brk" ? "gold" : ""), textContent: lab }),
-    el("span", { className: "dk-s", textContent: sub }));
-  const dn = $("desk-news");
-  if (dn && cal) {
+  const next = (g.st === "on" ? I18N.t("tạm nghỉ sau ", "pauses in ") : I18N.t("mở lại sau ", "reopens in ")) + dur(g.next - now);
+  $("hm-pill").className = "hm-pill " + g.st;
+  $("hm-pill-st").textContent = lab;
+  $("hm-pill-t").textContent = `${hm(now)} ${I18N.t("giờ VN", "Vietnam time")}`;
+  const T = REGIONS.map(s => ({ ...s, t: regionTimes(s, now) })), open = T.filter(s => s.t.some(([a, b]) => now >= a && now < b));
+  const openName = open.length ? I18N.t("Phiên ", "") + open.map(s => s.short).join(I18N.t(" và ", " and ")) + I18N.t("", " session") : "";
+  kpi($("kp-sess"), I18N.t("Phiên CME", "CME session"), hm(now), { on: I18N.t("Đang mở cửa", "Open"), brk: I18N.t("Nghỉ 1 giờ", "Daily pause"), off: I18N.t("Nghỉ cuối tuần", "Weekend") }[g.st],
+    g.st === "on" ? "up" : g.st === "brk" ? "gold" : "", (openName ? openName + " · " : "") + (openName ? next : next[0].toUpperCase() + next.slice(1)));
+
+  // the bar: one Vietnam day, 00:00 to 24:00
+  const v = localParts(now, VN), d0 = +zoned(v.y, v.mo, v.d, 0, 0, VN), DAY = 864e5, frac = t => Math.min(1, Math.max(0, (t - d0) / DAY));
+  const row = (name, cl, times) => {
+    const on = times.some(([a, b]) => now >= a && now < b), track = el("div", { className: "hm-track" });
+    for (const [a, b] of times) {
+      const x = frac(+a), w = frac(+b) - x;
+      if (w <= 0) continue;
+      const bar = el("div", { className: `hm-bar ${cl}${now >= a && now < b ? " on" : ""}`, title: `${name} ${hm(a)}–${hm(b)}` });
+      bar.style.left = x * 100 + "%"; bar.style.width = w * 100 + "%";
+      track.append(bar);
+    }
+    return el("div", { className: "hm-row" + (on ? " on" : "") }, el("span", { textContent: name }), track);
+  };
+  const cur = el("div", { className: "hm-cur", ariaHidden: "true" }, el("span", { textContent: hm(now) }));
+  $("hm-rows").style.setProperty("--t", ((now - d0) / DAY).toFixed(4));
+  $("hm-rows").replaceChildren(cur, ...T.map(s => row(s.name, s.k, s.t)), row("CME", "cme", globexTimes(now)));
+  $("hm-now").textContent = openName ? openName + I18N.t(" đang mở", " open") : I18N.t("Ngoài giờ ba phiên", "Between sessions");
+  // Europe / US overlap of the next or current day, and the next region to open
+  const pair = T[1].t.map(([a, b]) => T[2].t.map(([c, d]) => [Math.max(a, c), Math.min(b, d)]).find(([x, y]) => x < y)).find(p => p && p[1] > now);
+  $("hm-overlap").replaceChildren(...(pair ? [I18N.t("Âu và Mỹ cùng mở: ", "Europe and US both open: "), el("b", { className: "num", textContent: `${hm(new Date(pair[0]))}–${hm(new Date(pair[1]))}` })] : []));
+  const nx = T.map(s => ({ s, a: s.t.map(x => x[0]).find(a => a > now) })).filter(x => x.a).sort((x, y) => x.a - y.a)[0];
+  $("hm-next").replaceChildren(...(nx ? [nx.s.name + I18N.t(" mở sau ", " opens in "), el("b", { textContent: dur(nx.a - now) })] : []));
+
+  if (cal) {
     const e = nextReds(1)[0];
-    dn.replaceChildren(
-      el("span", { className: "dk-k", textContent: I18N.t("Tin đỏ USD kế tiếp", "Next high-impact USD") }),
-      el("b", { className: "dk-v " + (e ? "gold" : ""), textContent: e ? viTitle(e.title) : I18N.t("Hết tin đỏ tuần này", "No more red releases") }),
-      el("span", { className: "dk-s", textContent: e ? `${vnDate(e.d, { weekday: "short", day: "2-digit", month: "2-digit" })} ${vnTime(e.d)} · ${until(e.d)}` : I18N.t("Lịch công bố chính thức Mỹ", "Official US schedule") }));
+    kpi($("kp-news"), I18N.t("Tin đỏ USD kế tiếp", "Next high-impact USD"), e ? vnTime(e.d) : "", e ? viTitle(e.title) : I18N.t("Hết tin đỏ tuần này", "No more this week"), "",
+      e ? `${vnDate(e.d, { weekday: "short", day: "2-digit", month: "2-digit" })} · ${until(e.d)}` : I18N.t("Lịch chính thức của BLS, BEA, Fed", "Official BLS, BEA and Fed schedules"));
   }
-  const dv = $("desk-vn");
-  if (dv && market) {
-    if (market.vn?.sjc) {
-      const v = market.vn;
-      dv.href = "/thi-truong/vang/";
-      dv.replaceChildren(
-        el("span", { className: "dk-k", textContent: I18N.t("Vàng SJC bán ra", "SJC gold sell") }),
-        el("b", { className: "dk-v num", textContent: tr(v.sjc.sell) + I18N.t(" tr/lượng", " M/tael") }),
-        el("span", { className: "dk-s", textContent: `${I18N.t("Chênh thế giới", "Vs world")} ${signed(v.spread / 1e6, 2)} tr (${signed(v.spread / v.world * 100, 1)}%)` }));
-    } else {
-      const ry = market.macro?.find(m => /thực/.test(m.name));
-      if (ry) {
-        dv.href = "/vi-mo/chi-so/";
-        dv.replaceChildren(
-          el("span", { className: "dk-k", textContent: I18N.t("Lợi suất thực 10 năm", "10Y US real yield") }),
-          el("b", { className: "dk-v num", textContent: `${fmtN(ry.value, 2)}% (${signed(ry.change, 2)})` }),
-          el("span", { className: "dk-s", textContent: ry.change < 0 ? I18N.t("Thường hỗ trợ Vàng", "Usually supportive for Gold") : I18N.t("Thường gây áp lực lên Vàng", "Usually a headwind for Gold") }));
-      }
+  if (!market) return;
+  const dv = $("kp-vn"), w = market.vn;
+  if (w?.sjc) {
+    dv.href = L("/thi-truong/vang/");
+    kpi(dv, I18N.t("Vàng SJC bán ra", "SJC gold bar, sell"), signed(w.spread / w.world * 100, 1) + "%", tr(w.sjc.sell) + I18N.t(" tr/lượng", " M VND/tael"), "gold num",
+      I18N.t("Chênh thế giới quy đổi ", "Premium over world price ") + signed(w.spread / 1e6, 2) + I18N.t(" tr", " M"));
+  } else {
+    // SJC blocks the data server at times: show the US 10-year real yield instead of an empty box
+    const ry = market.macro?.find(m => /thực/.test(m.name));
+    if (ry) {
+      dv.href = L("/vi-mo/chi-so/");
+      kpi(dv, I18N.t("Lợi suất thực 10 năm", "US 10-year real yield"), "", `${fmtN(ry.value, 2)}%`, "num",
+        I18N.t("Đổi ", "Change ") + signed(ry.change, 2) + " · " + (ry.change < 0 ? I18N.t("thường hỗ trợ vàng", "usually helps gold") : I18N.t("thường gây áp lực lên vàng", "usually weighs on gold")));
     }
   }
-  const dc = $("desk-cot");
-  if (dc && market?.cot?.assets?.GC) {
-    const gc = market.cot.assets.GC;
-    dc.replaceChildren(
-      el("span", { className: "dk-k", textContent: I18N.t("Quỹ lớn · Vàng (COT)", "Large funds · Gold (COT)") }),
-      el("b", { className: "dk-v num " + cls(gc.net), textContent: signed(gc.net) + I18N.t(" HĐ", " cts") }),
-      el("span", { className: "dk-s", textContent: `COT Index ${gc.index26} · ${I18N.t(zone(gc.index26), gc.index26 >= 80 ? "crowded long" : gc.index26 <= 20 ? "crowded short" : "mid-range")}` }));
+  const gc = market.cot?.assets?.GC;
+  if (gc) {
+    const hs = gc.history.slice(-52).map(x => x.net), lo = Math.min(...hs), hi = Math.max(...hs), pos = hi > lo ? Math.round((gc.net - lo) / (hi - lo) * 100) : 50;
+    const z = pos <= 20 ? I18N.t("vùng thấp", "low end") : pos >= 80 ? I18N.t("vùng cao", "high end") : I18N.t("giữa vùng", "mid-range");
+    kpi($("kp-cot"), I18N.t("Quỹ lớn Vàng (COT)", "Large funds, gold (COT)"), "CFTC", signed(gc.net) + I18N.t(" HĐ", " contracts"), "num " + cls(gc.net),
+      `${I18N.t("Vị trí trong 52 tuần: ", "Place in 52 weeks: ")}${pos}% · ${z}`);
+    $("hm-l-cot").textContent = I18N.t("Quỹ lớn đang ", "Large funds are net ") + (gc.net >= 0 ? I18N.t("mua ròng ", "long ") : I18N.t("bán ròng ", "short ")) + fmtN(Math.abs(gc.net))
+      + I18N.t(" hợp đồng vàng, đổi ", " gold contracts, ") + signed(gc.change) + I18N.t(" trong tuần báo cáo.", " in the report week.");
   }
+  const gld = market.gld;
+  if (gld?.tonnes) $("hm-l-gld").textContent = I18N.t("Quỹ GLD giữ ", "GLD holds ") + fmtN(gld.tonnes, 2) + I18N.t(" tấn vàng, đổi ", " tonnes of gold, ") + signed(gld.w1, 2)
+    + I18N.t(" tấn trong tuần. Xem cạnh vị thế futures COMEX.", " tonnes in a week. Read it next to COMEX futures positions.");
 }
 function renderTopstrip(g) {
-  renderDeskStrip(g);
   const box = $("topstrip"); if (!box) return;
   const e = nextReds(1)[0], now = new Date();
   const lab = { on: I18N.t("CME đang mở", "CME open"), brk: I18N.t("CME nghỉ 1 giờ", "CME daily pause"), off: I18N.t("CME nghỉ cuối tuần", "CME weekend") }[g.st];
@@ -859,7 +866,7 @@ async function refresh() {
   if ($("updated")) $("updated").textContent = upd ? `Cập nhật ${vnTime(new Date(upd))} ${vnDate(new Date(upd), { day: "2-digit", month: "2-digit" })} (giờ VN) · ${ago(upd)}`
                                  : "Không tải được dữ liệu";
   // the rail first, and one failing card must not leave the others empty
-  for (const f of [renderRail, renderPulse, renderFour, renderWeek, renderCrypto, renderCurve, renderMap, renderFlows, renderEia, renderGld, renderMacro, renderNews, renderCal, renderSources, renderVn])
+  for (const f of [renderRail, renderFour, renderWeek, renderCrypto, renderCurve, renderMap, renderFlows, renderEia, renderGld, renderMacro, renderNews, renderCal, renderSources, renderVn])
     try { f(); } catch (e) { console.error(f.name, e); }
   ensureVn();
 }
@@ -960,7 +967,7 @@ for (const b of document.querySelectorAll(".ri-tog")) b.onclick = () => {
 // PC flyout & topnav dropdown: Escape closes it and puts focus back on the trigger link
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (document.body.classList.contains("drawer")) { setDrawer(false); $("menu").focus(); return; }
+  if (document.body.classList.contains("drawer")) { setDrawer(false); ($("menu").offsetParent ? $("menu") : $("tab-more")).focus(); return; }
   const tn = document.activeElement?.closest?.(".tn-item");
   if (tn) { tn.classList.add("shut"); tn.querySelector(".tn-a")?.focus(); return; }
   const ri = document.activeElement?.closest?.(".ri");
@@ -973,75 +980,81 @@ for (const ri of document.querySelectorAll(".ri, .tn-item")) {
 // current sub-page in the flyout / drawer / topnav dropdown
 for (const a of document.querySelectorAll(".fly a, .tn-dd a")) if (a.getAttribute("href") === location.pathname) a.setAttribute("aria-current", "page");
 
-// Interactive Hero Showcase Stage: click tabs to inspect live Wyckdelta Chart features
-{
-  const stage = $("hero-stage");
-  if (stage) {
-    const img = $("stage-img"), view = $("stage-view"), cap = $("stage-cap");
-    const tabs = [...stage.querySelectorAll(".stage-tabs button")];
-    const CAPS = [
-      I18N.t("Heatmap sổ lệnh theo thời gian thực, bong bóng lệnh lớn và nhãn ICE phát hiện lệnh ẩn ngay trên Vàng.", "Live order book heatmap, big trade bubbles and ICE hidden-order labels on Gold."),
-      I18N.t("Call Wall, Put Wall, Gamma Flip (0DTE & GEX1–5) và profile gamma theo từng strike vẽ trực tiếp trên giá.", "Call Wall, Put Wall, Gamma Flip (0DTE & GEX1–5) and per-strike GEX profile drawn right on price."),
-      I18N.t("Footprint bid × ask từng mức giá, xếp chồng mất cân bằng, vùng hấp thụ và cú quét thanh khoản.", "Per-price bid × ask footprint, stacked imbalances, absorption zones and liquidity sweeps."),
-      I18N.t("Gamma Surface 10 phiên vẽ phía sau nến giúp nhìn nhanh vùng giá dealer đang phòng hộ mạnh nhất.", "10-session Gamma Surface behind the candles showing where dealer hedging concentrates."),
-      I18N.t("Đủ Bảng GEX, biên độ kỳ vọng 1 ngày, footprint và heatmap mượt mà ngay trên điện thoại.", "Full GEX panel, expected 1-day range, footprint and heatmap smoothly on your phone."),
-    ];
-    tabs.forEach((btn, idx) => btn.addEventListener("click", () => {
-      tabs.forEach(t => t.setAttribute("aria-selected", String(t === btn)));
-      if (img && btn.dataset.img) {
-        img.style.opacity = "0.25";
-        img.src = btn.dataset.img;
-        if (btn.dataset.alt) img.alt = I18N.tr(btn.dataset.alt);
-        requestAnimationFrame(() => { img.style.opacity = "1"; });
-      }
-      if (view) {
-        view.classList.toggle("no-phone", idx !== 0);
-        view.classList.toggle("phone-mode", btn.dataset.mode === "phone");
-      }
-      if (cap && CAPS[idx]) cap.textContent = CAPS[idx];
-    }));
-  }
-}
-
-// Phone hero gallery: the browser does the swiping (scroll snap), this only moves the dot
-{
-  const snap = $("hero-snap"), dots = $("snap-dots");
-  if (snap && dots) {
-    const io = new IntersectionObserver(es => {
-      for (const e of es) if (e.isIntersecting) {
-        const k = [...snap.children].indexOf(e.target);
-        [...dots.children].forEach((d, i) => d.classList.toggle("on", i === k));
-      }
-    }, { root: snap, threshold: .6 });
-    for (const f of snap.children) io.observe(f);
-  }
-}
-
-// Homepage interactive market focus tabs
-{
-  const htabs = $("home-tabs");
-  if (htabs) {
-    const GROUPS = { all: null, gold: ["cot", "vn-gold"], macro: ["calendar", "macro", "cbnews"], crypto: ["crypto", "crowd"] };
-    const btns = [...htabs.querySelectorAll("button")];
-    btns.forEach(btn => btn.addEventListener("click", () => {
-      btns.forEach(b => b.setAttribute("aria-selected", String(b === btn)));
-      const allow = GROUPS[btn.dataset.g];
-      for (const c of document.querySelectorAll(".grid > .card")) c.hidden = !!(allow && !allow.includes(c.id));
-      if (market) { renderFour(); renderVn(); renderCrypto(); renderMap(); renderMacro(); }
-      if (cal) renderWeek();
-    }));
-  }
+// Home: four real screenshots behind one frame
+if ($("hm-stage")) {
+  const tabs = [...$("hm-stage").querySelectorAll('[role="tab"]')], img = $("hm-img");
+  const pick = b => {
+    for (const t of tabs) { t.ariaSelected = String(t === b); t.tabIndex = t === b ? 0 : -1; }
+    img.src = b.dataset.img; img.alt = I18N.tr(b.dataset.alt);
+    $("hm-pip").hidden = b !== tabs[0];
+    $("hm-url").textContent = b.dataset.url;
+    $("hm-tag").textContent = b.dataset.tier === "free" ? I18N.t("Ảnh thật · bản Free", "Real screenshot · Free") : I18N.t("Ảnh thật · bản VIP", "Real screenshot · VIP");
+    $("hm-cap").textContent = I18N.tr(b.dataset.cap);
+  };
+  tabs.forEach((b, i) => {
+    b.tabIndex = i ? -1 : 0;
+    b.onclick = () => pick(b);
+    b.onkeydown = e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; pick(n); n.focus(); }
+    };
+  });
 }
 // the sub-page tab strip scrolls so the current tab is in view on a phone
 { const cur = document.querySelector('.subnav [aria-current="page"]'), bar = cur?.closest(".subnav-in");
   if (bar) bar.scrollLeft = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2; }
 
-// Top search: on the news pages filter in place; elsewhere the form goes to /tin-tuc/?q=...
-if ($("q")) $("gsearch").onsubmit = e => {
-  e.preventDefault();
-  $("q").value = $("gq").value; shown = PAGE; if (news) renderNews();
-  $("news").scrollIntoView();
-};
+// Search dialog (button, Ctrl + K or "/"): pages and lessons by name, then the news search
+{
+  const dlg = $("gdlg"), box = $("gq"), list = $("gs-list");
+  const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  const items = [], seen = new Set(), names = {};
+  const add = (title, note, href) => { if (!seen.has(href)) { seen.add(href); items.push({ title, note, href, key: plain(title + " " + note) }); } };
+  for (const ri of document.querySelectorAll("#side .ri")) {
+    const a = ri.querySelector(".rl"), sec = names[ri.dataset.cat] = a.textContent.trim();
+    if (!ri.querySelector(".fly")) add(sec, "", a.getAttribute("href"));
+    for (const x of ri.querySelectorAll(".fly a")) {
+      const own = x.getAttribute("href") === a.getAttribute("href");
+      add(own ? sec : x.querySelector("b").textContent, own ? x.querySelector("span").textContent : sec + " · " + x.querySelector("span").textContent, x.getAttribute("href"));
+    }
+  }
+  let more = null, at = 0;
+  const draw = () => {
+    const q = box.value.trim(), words = plain(q).split(/\s+/).filter(Boolean);
+    const hits = words.length ? items.filter(it => words.every(w => it.key.includes(w))).slice(0, 12) : items.slice(0, 14);
+    const rows = hits.map(it => el("a", { href: it.href }, el("b", { textContent: it.title }), el("span", { textContent: it.note })));
+    if (q) rows.push(el("a", { href: L("/tin-tuc/") + "?q=" + encodeURIComponent(q), id: "gs-news" }, el("b", { textContent: I18N.t("Tìm trong tin tức: ", "Search the news: ") + q }), el("span", { textContent: I18N.t("Tin tức", "News") })));
+    at = 0; list.replaceChildren(...rows); mark();
+  };
+  const mark = () => { [...list.children].forEach((a, i) => a.classList.toggle("on", i === at)); list.children[at]?.scrollIntoView({ block: "nearest" }); };
+  const open = () => {
+    if (dlg.open) return;
+    if (document.body.classList.contains("drawer")) setDrawer(false);
+    dlg.showModal(); box.select(); draw();
+    more ??= fetch(BASE + "/pages.json").then(r => r.json()).then(rows => { for (const [t, u, c] of rows) add(t, names[c] || "", L(u)); draw(); }).catch(() => { more = null; });
+  };
+  $("gs-open").onclick = open;
+  $("gs-close").onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  addEventListener("keydown", e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" || e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); }
+  });
+  box.oninput = draw;
+  box.onkeydown = e => {
+    const k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (k && list.children.length) { e.preventDefault(); at = (at + k + list.children.length) % list.children.length; mark(); }
+  };
+  $("gsearch").onsubmit = e => { e.preventDefault(); list.children[at]?.click(); };
+  // on a news page the news row filters the list in place
+  list.onclick = e => {
+    const a = e.target.closest("a");
+    if (a?.id !== "gs-news" || !$("q")) return;
+    e.preventDefault(); dlg.close();
+    $("q").value = box.value.trim(); shown = PAGE; if (news) renderNews();
+    $("news").scrollIntoView();
+  };
+}
 
 // Overview pages: card prose (how to read + source) folded behind one "i" line; section pages show it in full
 if (BODY.fold) for (const card of document.querySelectorAll(".grid > .card")) {
@@ -1056,7 +1069,7 @@ if (BODY.fold) for (const card of document.querySelectorAll(".grid > .card")) {
 const OLD = { "#thi-truong": "/thi-truong/", "#cot": "/vi-the/cot/", "#calendar": "/vi-mo/lich-tin/", "#crypto": "/thi-truong/crypto/",
   "#crowd": "/vi-the/dong-nguoi/", "#loi-suat": "/vi-mo/loi-suat/", "#macro": "/vi-mo/chi-so/", "#flows": "/vi-the/ai-mua-ai-ban/",
   "#eia": "/vi-mo/ton-kho-dau/", "#gld": "/vi-the/quy-vang-gld/", "#news": "/tin-tuc/", "#tinh-nang": "/wyckdelta-chart/", "#hoc": "/hoc/" };
-if (/^\/(index\.html)?$/.test(location.pathname) && OLD[location.hash]) location.replace(OLD[location.hash] + location.search);
+if (/^(\/en)?\/(index\.html)?$/.test(location.pathname) && OLD[location.hash]) location.replace(L(OLD[location.hash]) + location.search);
 
 // touch screens with the rail (>= 1100px, no hover): first tap on a section opens its flyout, a second tap follows the link
 const touchRail = matchMedia("(min-width: 1100px) and (hover: none)");
@@ -1070,5 +1083,5 @@ for (const rl of document.querySelectorAll(".ri .rl")) rl.addEventListener("clic
 document.addEventListener("click", e => { if (!e.target.closest(".ri")) for (const o of document.querySelectorAll(".ri.tap-open")) o.classList.remove("tap-open"); });
 
 // pages without data cards (lessons, features) do not download the data files
-if (document.querySelector(".grid > .card, #pulse")) { refresh(); setInterval(refresh, REFRESH_MS); }
+if (document.querySelector(".grid > .card, #kp-sess, .cotw")) { refresh(); setInterval(refresh, REFRESH_MS); }
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (market) { renderFour(); renderCrypto(); renderCurve(); renderMap(); renderFlows(); renderEia(); renderGld(); renderMacro(); renderVn(); } if (cal) renderWeek(); }, 150); });

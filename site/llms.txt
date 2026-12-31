@@ -7,6 +7,7 @@
 - [Tính năng Wyckdelta Chart](https://wyckdelta.com/wyckdelta-chart/): Giới thiệu phần mềm biểu đồ order flow, Volume Profile, Market Profile và các mức GEX.
 - [Wyckdelta Chart bản Free (Crypto)](https://fchart.wyckdelta.com/): Biểu đồ crypto miễn phí chạy trực tiếp trên trình duyệt.
 - [Chọn bản Free hoặc Thành viên VIP](https://wyckdelta.com/chart.html): Đường dẫn mở bản Free hoặc bản đầy đủ cho Thành viên VIP.
+- [Về Wyckdelta](https://wyckdelta.com/ve-wyckdelta/): Wyckdelta là gì, nguồn số liệu công khai và cách kiểm chứng.
 - [Hướng dẫn đăng nhập](https://wyckdelta.com/huong-dan.html): Hướng dẫn cho Thành viên VIP đăng nhập bằng email.
 - [Quyền riêng tư](https://wyckdelta.com/rieng-tu.html): Chính sách quyền riêng tư và lưu trữ dữ liệu.
 
@@ -44,6 +45,6 @@
 - [Tin vàng](https://wyckdelta.com/tin-tuc/vang/): Tin mới nhất về vàng từ các trang tin tài chính.
 - [Tin chứng khoán Mỹ](https://wyckdelta.com/tin-tuc/chung-khoan/): Tin mới nhất về chứng khoán Mỹ.
 - [Tin dầu](https://wyckdelta.com/tin-tuc/dau/): Tin mới nhất về dầu, OPEC, tồn kho.
-- [Tin crypto](https://wyckdelta.com/tin-tuc/crypto/): Tin mới nhất về Bitcoin, Ether và thị trường crypto.
+- [Tin tức crypto](https://wyckdelta.com/tin-tuc/crypto/): Tin mới nhất về Bitcoin, Ether và thị trường crypto.
 - [Tin Fed và vĩ mô](https://wyckdelta.com/tin-tuc/fed/): Tin về Fed, lạm phát, việc làm, tăng trưởng.
 - [Tin từ nguồn chính thức](https://wyckdelta.com/tin-tuc/chinh-thuc/): Thông cáo từ Federal Reserve, EIA, CFTC.

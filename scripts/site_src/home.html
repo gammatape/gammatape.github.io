@@ -1,0 +1,159 @@
+<section class="hm-hero">
+  <div class="wrap hm-hero-in">
+    <div>
+      <div class="hm-pill" id="hm-pill"><span class="dot-live" aria-hidden="true"></span><span id="hm-pill-st">Giờ phiên CME</span><span class="t num" id="hm-pill-t"></span></div>
+      <h1>Nhìn xuyên <em>dòng tiền thật</em> và tường giá dealer, ngay trên một biểu đồ</h1>
+      <p class="hm-sub">Footprint bid × ask, heatmap sổ lệnh, phát hiện lệnh ẩn iceberg và hệ mức Gamma Exposure (GEX) gom gọn trên trình duyệt, không phải cài nhiều phần mềm.</p>
+      <ul class="hm-checks">
+        <li><span>Đọc thẳng bên mua, bên bán đang hấp thụ nhau ở từng bước giá trong cây nến.</span></li>
+        <li><span>Mức Call Wall · Put Wall · Gamma Flip vẽ sẵn trước phiên (bản VIP, dữ liệu CME).</span></li>
+        <li><span>Mỗi bài trong thư viện Học đều có mục “Bằng chứng tới đâu” kèm tài liệu gốc và giới hạn rõ ràng.</span></li>
+      </ul>
+      <div class="hm-cta">
+        <a class="btn gold lg" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a>
+        <a class="btn green lg" href="https://fchart.wyckdelta.com/">Mở bản Free</a>
+      </div>
+      <p class="hm-note">Chạy trên PC, Mac, iPhone, Android · <a href="/cau-noi-mt5.html">Cầu nối giá MT5</a> · Công cụ phân tích dữ liệu thị trường, không phải lời khuyên đầu tư.</p>
+    </div>
+
+    <div id="hm-stage">
+      <div class="hm-tabs" role="tablist" aria-label="Xem trước tính năng Wyckdelta Chart">
+        <button type="button" role="tab" aria-selected="true" aria-controls="hm-frame" data-img="/img/hero_heatmap.webp" data-tier="vip" data-url="chart.wyckdelta.com · GC · Order flow + GEX" data-alt="Chart Vàng trên Wyckdelta Chart: heatmap sổ lệnh, bong bóng lệnh lớn, nhãn iceberg ICE và các mức GEX" data-cap="Heatmap sổ lệnh, bong bóng lệnh lớn và nhãn ICE phát hiện lệnh ẩn trên vàng.">Heatmap &amp; Iceberg</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="hm-frame" data-img="/img/f_gex.webp" data-tier="vip" data-url="chart.wyckdelta.com · GC · Order flow + GEX" data-alt="Chart Vàng 15 phút với Call Wall 4100, Zero Gamma 4085,6 và profile GEX theo strike" data-cap="Call Wall, Put Wall và Gamma Flip vẽ trực tiếp lên biểu đồ giá.">Tường giá GEX</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="hm-frame" data-img="/img/free_footprint.webp" data-tier="free" data-url="fchart.wyckdelta.com · Footprint" data-alt="Footprint vàng perp 1 phút trên Wyckdelta Chart bản Free: số bán và số mua ở từng mức giá" data-cap="Footprint bid × ask, xem miễn phí ngay trên fchart.wyckdelta.com.">Footprint Bid × Ask</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="hm-frame" data-img="/img/f_surface.webp" data-tier="vip" data-url="chart.wyckdelta.com · GC · Order flow + GEX" data-alt="Gamma Surface 10 phiên vẽ phía sau nến Vàng 1 giờ" data-cap="Gamma Surface 10 phiên vẽ phía sau nến, cho thấy vùng dealer phòng hộ nhiều nhất.">Gamma Surface</button>
+      </div>
+      <div class="hm-frame" id="hm-frame" role="tabpanel">
+        <div class="hm-fbar">
+          <span class="hm-wdots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="num" id="hm-url" data-i18n-skip>chart.wyckdelta.com · GC · Order flow + GEX</span>
+          <span class="hm-tag" id="hm-tag">Ảnh thật · bản VIP</span>
+        </div>
+        <div class="hm-shot">
+          <img id="hm-img" src="/img/hero_heatmap.webp" width="1600" height="1115" fetchpriority="high" alt="Chart Vàng trên Wyckdelta Chart: heatmap sổ lệnh, bong bóng lệnh lớn, nhãn iceberg ICE và các mức GEX">
+          <div class="hm-pip" id="hm-pip" aria-hidden="true"><img src="/img/hero_phone.webp" width="780" height="1350" loading="lazy" alt=""></div>
+        </div>
+        <div class="hm-ffoot"><span id="hm-cap">Heatmap sổ lệnh, bong bóng lệnh lớn và nhãn ICE phát hiện lệnh ẩn trên vàng.</span><a href="/wyckdelta-chart/">Xem chi tiết tính năng →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hm-kpis" aria-label="Số liệu hôm nay">
+  <div class="wrap">
+    <a class="hm-kpi" id="kp-sess" href="/vi-mo/lich-tin/"><span class="k"><span>Phiên CME</span><span class="num" id="kp-clock"></span></span><b>Đang tải…</b><span class="s">Tự đổi theo giờ mùa ở Mỹ</span></a>
+    <a class="hm-kpi" id="kp-news" href="/vi-mo/lich-tin/"><span class="k"><span>Tin đỏ USD kế tiếp</span><span class="num">Giờ VN</span></span><b>Đang tải…</b><span class="s">Lịch công bố chính thức của Mỹ</span></a>
+    <a class="hm-kpi" id="kp-vn" href="/thi-truong/vang/"><span class="k"><span>Vàng SJC bán ra</span></span><b class="num">Đang tải…</b><span class="s">So với giá thế giới quy đổi</span></a>
+    <a class="hm-kpi" id="kp-cot" href="/vi-the/cot/"><span class="k"><span>Quỹ lớn Vàng (COT)</span><span class="num">CFTC</span></span><b class="num">Đang tải…</b><span class="s">Báo cáo hằng tuần</span></a>
+  </div>
+</section>
+
+<section class="hm-sec" id="loi-vao">
+  <div class="wrap">
+    <div class="hm-h">
+      <p class="hm-eb">Wyckdelta Chart</p>
+      <h2>Hai lối vào rõ ràng, không ràng buộc sàn</h2>
+      <p>Thử bản Free ngay trên trình duyệt trước, rồi lên bản VIP khi cần dữ liệu futures CME, tường giá GEX và bản tin phiên.</p>
+    </div>
+    <div class="hm-two">
+      <article class="hm-tier">
+        <div class="top"><span class="hm-badge">Bản Free · mở dùng ngay</span><span class="url">fchart.wyckdelta.com</span></div>
+        <h3>Wyckdelta Chart Free</h3>
+        <p>Chạy trực tiếp trên trình duyệt, xem chart không cần đăng ký. Hợp để luyện đọc cấu trúc nến, Volume Profile và dòng lệnh cơ bản.</p>
+        <ul>
+          <li><span>Footprint bid × ask, delta và Volume Profile trên crypto, cùng vàng, bạc, chỉ số dạng perp.</span></li>
+          <li><span>Cảnh báo giá, lịch kinh tế chính thức và biểu đồ COT hằng tuần.</span></li>
+          <li><span>Tạo tài khoản miễn phí nếu muốn lưu bố cục biểu đồ.</span></li>
+          <li class="no"><span>Không gồm dữ liệu CME, mức GEX và phát hiện lệnh ẩn iceberg.</span></li>
+        </ul>
+        <div class="hm-acts"><a class="btn green" href="https://fchart.wyckdelta.com/">Mở bản Free</a><a class="btn" href="/cau-noi-mt5.html">Kết nối giá MT5</a></div>
+      </article>
+      <article class="hm-tier vip">
+        <div class="top"><span class="hm-badge">Bản VIP · đầy đủ CME + GEX</span><span class="url">chart.wyckdelta.com</span></div>
+        <h3>Wyckdelta Chart VIP</h3>
+        <p>Cho người theo sát vàng GC và chỉ số Mỹ ES, NQ, cần đủ lớp dữ liệu sổ lệnh và phòng hộ quyền chọn.</p>
+        <ul>
+          <li><span>Dữ liệu futures CME (GC, ES, NQ) kèm heatmap sổ lệnh và iceberg.</span></li>
+          <li><span>Hệ mức GEX (Call Wall, Put Wall, Gamma Flip) và Gamma Surface.</span></li>
+          <li><span>Nhận định đầu phiên Á · Âu · Mỹ và thư viện thực hành chuyên sâu.</span></li>
+          <li><span>Cảnh báo giá 24/7 đẩy về điện thoại, đồng bộ PC và điện thoại.</span></li>
+        </ul>
+        <div class="hm-acts"><a class="btn gold" href="https://t.me/wyckdeltachart" target="_blank" rel="noopener">Thành viên VIP</a><a class="btn" href="/chart.html">Mở Wyckdelta Chart</a><a class="btn" href="/huong-dan.html">Hướng dẫn đăng nhập</a></div>
+        <p class="hm-more"><a href="https://t.me/wyckdelta_vip_bot?start=trial" target="_blank" rel="noopener">Dùng thử VIP 3 ngày giao dịch</a> qua Telegram, mỗi tài khoản một lần. Hết hạn? <a href="https://t.me/wyckdelta_vip_bot" target="_blank" rel="noopener">Gia hạn tại đây</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hm-sec alt" id="nhip-hom-nay">
+  <div class="wrap">
+    <div class="hm-h">
+      <p class="hm-eb">Nhịp thị trường hôm nay</p>
+      <h2>Giờ phiên và dòng tiền lớn trên một góc nhìn</h2>
+      <p>Những gì nên xem trước khi mở biểu đồ. Bấm vào từng mục để mở bảng số liệu chi tiết.</p>
+    </div>
+    <div class="hm-pulse">
+      <div class="hm-clock" id="hm-clock">
+        <div class="hm-ch"><span>Lịch mở phiên 24 giờ (giờ Việt Nam)</span><span class="now num" id="hm-now"></span></div>
+        <div class="hm-rows" id="hm-rows">
+          <div class="hm-row"><span>Phiên Á</span><div class="hm-track"></div></div>
+          <div class="hm-row"><span>Phiên Âu</span><div class="hm-track"></div></div>
+          <div class="hm-row"><span>Phiên Mỹ</span><div class="hm-track"></div></div>
+          <div class="hm-row"><span>CME</span><div class="hm-track"></div></div>
+        </div>
+        <div class="hm-axis" aria-hidden="true"><span></span><div><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div></div>
+        <div class="hm-cfoot"><span id="hm-overlap"></span><span id="hm-next"></span><small>Tự đổi theo giờ mùa hè, mùa đông ở Mỹ và châu Âu. Chưa tính ngày lễ.</small></div>
+      </div>
+      <div class="hm-links">
+        <a class="hm-link" href="/vi-the/cot/"><span><b>Báo cáo COT vàng và chỉ số Mỹ theo tuần</b><span id="hm-l-cot">Quỹ lớn đang mua ròng hay bán ròng, mở mới hay đóng bớt, so với 52 tuần.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="hm-link" href="/vi-the/quy-vang-gld/"><span><b>Quỹ vàng GLD đối chiếu COT</b><span id="hm-l-gld">Số tấn vàng quỹ GLD nắm giữ theo ngày, đặt cạnh vị thế futures COMEX.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="hm-link" href="/vi-mo/lich-tin/"><span><b>Lịch kinh tế Mỹ và lãi suất Fed</b><span>Lịch công bố từ nguồn chính thức của Mỹ theo giờ Việt Nam, lợi suất thực 10 năm và ngày họp Fed kế tiếp.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="hm-link" href="/thi-truong/"><span><b>Vàng SJC, crypto và heatmap thanh lý</b><span>Chênh lệch vàng trong nước so với thế giới, tâm lý đám đông và vùng thanh lý ước tính của BTC, ETH, SOL.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hm-sec" id="thu-vien">
+  <div class="wrap">
+    <div class="hm-h">
+      <p class="hm-eb">Thư viện kiến thức</p>
+      <h2>Học có dẫn chứng, tách rõ giới hạn và rủi ro</h2>
+      <p>Mỗi bài đi từ cơ chế, ví dụ minh hoạ tới mục “Bằng chứng tới đâu” (trích nghiên cứu và tài liệu gốc) và “Giới hạn &amp; rủi ro”.</p>
+    </div>
+    <div class="hm-learn">
+      <a class="hm-les" href="/hoc/footprint/"><div class="hm-thumb"><img src="/img/free_footprint.webp" width="1290" height="846" loading="lazy" alt="Footprint vàng perp 1 phút trên bản Free"><span>Ảnh bản Free</span></div><div class="b"><h3>Footprint bid × ask và hấp thụ trong cây nến</h3><p>Vì sao một cây nến xanh đóng đẹp vẫn có thể bị bán ngược ngay sau đó? Cách đọc mất cân bằng mua bán và giới hạn của footprint.</p><span class="hm-go">Đọc bài học →</span></div></a>
+      <a class="hm-les" href="/hoc/gex/"><div class="hm-thumb"><img src="/img/f_gex.webp" width="1200" height="857" loading="lazy" alt="Chart Vàng 15 phút với các mức GEX"><span>Ảnh bản VIP</span></div><div class="b"><h3>Gamma Exposure (GEX): Call Wall và Put Wall</h3><p>Nhà tạo lập quyền chọn phòng hộ thế nào, vì sao giá hay chậm lại quanh vài mức, và khi nào điều đó không đúng.</p><span class="hm-go">Đọc bài học →</span></div></a>
+      <a class="hm-les" href="/hoc/ket-hop/"><div class="hm-thumb"><img src="/img/f_surface.webp" width="1200" height="972" loading="lazy" alt="Gamma Surface 10 phiên vẽ phía sau nến Vàng 1 giờ"><span>Ảnh bản VIP</span></div><div class="b"><h3>Wyckoff kết hợp Volume Profile và order flow</h3><p>Xác định vùng đi ngang trước khi gắn sự kiện, phân biệt phá vùng thật với cú quét râu, rồi ghép bốn phương pháp.</p><span class="hm-go">Đọc bài học →</span></div></a>
+    </div>
+    <p class="hm-all"><a class="btn" href="/hoc/">Xem cả 10 bài theo lộ trình</a></p>
+  </div>
+</section>
+
+<section class="hm-sec alt" id="minh-bach">
+  <div class="wrap">
+    <div class="hm-h">
+      <p class="hm-eb">Về Wyckdelta</p>
+      <h2>Minh bạch cách làm và những điều Wyckdelta không làm</h2>
+      <p>Công cụ đọc thị trường độc lập, lấy số liệu thật làm chuẩn.</p>
+    </div>
+    <div class="hm-pr">
+      <div><h3>Không phát tín hiệu</h3><p>Không hô mua bán, không cho điểm vào lệnh, không hứa tỷ lệ thắng. Công cụ giúp bạn tự nhìn dữ liệu và tự quyết.</p></div>
+      <div><h3>Không khoá theo sàn</h3><p>Bản Free mở cho mọi người luyện đọc dòng lệnh, không đòi ID tài khoản hay khối lượng giao dịch.</p></div>
+      <div><h3>Dẫn chứng rõ ràng</h3><p>Mỗi bài học tách riêng phần bằng chứng, kèm nguồn, và phần giới hạn, rủi ro.</p></div>
+      <div><h3>Biểu đồ tự xây</h3><p>Phần vẽ biểu đồ và máy chủ do Wyckdelta tự viết, chạy trên cả PC lẫn điện thoại, không phải widget nhúng.</p></div>
+    </div>
+    <p class="hm-all"><a class="btn" href="/ve-wyckdelta/">Đọc cách Wyckdelta làm việc</a></p>
+  </div>
+</section>
+
+<section class="hm-sec" id="hoi-dap">
+  <div class="wrap">
+    <div class="hm-h"><h2>Câu hỏi thường gặp</h2></div>
+    <div class="hm-faq">
+      <details open><summary>Bản Free khác gì bản VIP?</summary><p>Bản Free chạy trên fchart.wyckdelta.com, xem chart không cần đăng ký: footprint, delta, Volume Profile cho crypto và perp, cảnh báo giá, lịch tin chính thức và COT. Bản VIP có thêm dữ liệu futures CME (vàng GC, ES, NQ), tường giá GEX, iceberg và nhận định đầu phiên.</p></details>
+      <details><summary>Có dùng thử bản VIP trước không?</summary><p>Có. Bạn dùng thử bản VIP 3 ngày giao dịch qua bài ghim ở kênh Telegram t.me/wyckdeltachart, mỗi tài khoản một lần.</p></details>
+      <details><summary>Wyckdelta Chart có dùng được trên iPhone, Android không?</summary><p>Có. Giao diện điện thoại làm riêng cho thao tác chạm, xem được footprint, heatmap và bảng GEX ngay trên trình duyệt.</p></details>
+    </div>
+  </div>
+</section>

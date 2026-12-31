@@ -2,6 +2,7 @@
 <title>Kết hợp 4 phương pháp: từ bối cảnh Wyckoff đến xác nhận Order Flow</title>
 <lead>Xây dựng trình tự đọc thị trường nhất quán bằng cách ghép Wyckoff, Volume / Market Profile, Order Flow và chế độ biến động GEX.</lead>
 <answer>Kết hợp là đọc thị trường theo một thứ tự cố định: bối cảnh (Wyckoff, COT, lịch tin), vị trí (Volume / Market Profile), chế độ biến động (GEX), rồi mới xác nhận bằng order flow. Mỗi lớp trả lời một câu hỏi khác nhau, nên một tín hiệu chỉ đáng để ý khi các lớp cùng chỉ về một phía.</answer>
+<fig><img src="/img/f_surface.webp" width="1200" height="972" alt="Gamma Surface 10 phiên vẽ phía sau nến Vàng 1 giờ"><figcaption>Ảnh từ <b>bản VIP</b>: nền gamma của 10 phiên đặt sau nến vàng 1 giờ, một cách xem nhiều lớp trên cùng một chart. Ảnh cũ, chỉ để minh hoạ.</figcaption></fig>
 <part name="ly-thuyet">
   <p>Mỗi phương pháp phân tích chỉ trả lời tốt <b>một câu hỏi cụ thể</b> của thị trường. Dùng riêng lẻ một công cụ dễ dẫn đến góc nhìn phiến diện: chỉ xem Footprint dễ bị cuốn vào nhiễu khung nhỏ; chỉ xem Wyckoff hay Profile đôi khi thiếu bằng chứng kịp thời tại biên; chỉ xem GEX lại không thấy cấu trúc cung – cầu của hành động giá.</p>
   <p>Khi ghép bốn lớp phân tích theo thứ tự từ rộng đến hẹp (top-down), mỗi lớp sẽ bổ trợ và lọc nhiễu cho lớp kế tiếp:</p>

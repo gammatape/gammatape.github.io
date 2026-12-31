@@ -33,9 +33,6 @@ const CSS = `
 .wda-fab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wda-fab:focus-visible,.wda-root button:focus-visible,.wda-root a:focus-visible,.wda-root textarea:focus-visible{outline:2px solid var(--wda-acc);outline-offset:2px}
 @media (max-width:899px){.wda-fab{right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));height:44px;padding:0 13px 0 11px}}
-/* phones: icon only, just above the tab bar, so it stays off the chart picture; the label is still read aloud */
-@media (max-width:640px){.wda-fab{bottom:calc(66px + env(safe-area-inset-bottom,0px));width:44px;padding:0;justify-content:center}
-.wda-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .wda-fab.wda-hide{display:none}
 .wda-panel{position:fixed;right:18px;bottom:18px;z-index:2147483400;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));display:flex;flex-direction:column;background:var(--wda-bg);border:1px solid var(--wda-line);border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,.55);overflow:hidden}
 .wda-panel[hidden]{display:none}
@@ -209,7 +206,7 @@ function build() {
   tg.href = TELEGRAM; tg.target = '_blank'; tg.rel = 'noopener noreferrer';
   ft.appendChild(tg);
   panel.appendChild(ft);
-  panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
   root.appendChild(panel);
 }
 
@@ -237,6 +234,7 @@ function open() {
   build();
   lastFocus = document.activeElement;
   panel.hidden = false;
+  if (window.WdBack) WdBack.open(panel, close, () => !panel.hidden);
   if (fab) fab.classList.add('wda-hide');
   setTimeout(() => input && input.focus(), 30);
 }
@@ -244,6 +242,7 @@ function open() {
 function close() {
   if (!panel) return;
   panel.hidden = true;
+  if (window.WdBack) WdBack.sync();
   if (fab) { fab.classList.remove('wda-hide'); fab.focus(); }
   else if (lastFocus && lastFocus.focus) lastFocus.focus();
 }

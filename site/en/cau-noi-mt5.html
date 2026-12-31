@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Bring your MT5 / Exness prices to Wyckdelta Chart · Wyckdelta Bridge</title>
+<meta content="How to set up Wyckdelta Bridge on Windows so the Free version of Wyckdelta Chart shows prices from your own MT5 or Exness. Prices go straight from your broker to your PC, never through Wyckdelta's servers." name="description"/>
+<meta content="#09090b" name="theme-color"/>
+<meta content="article" property="og:type"/>
+<meta content="https://wyckdelta.com/en/cau-noi-mt5.html" property="og:url"/>
+<link href="https://wyckdelta.com/en/cau-noi-mt5.html" rel="canonical"/>
+<link href="https://wyckdelta.com/cau-noi-mt5.html" hreflang="vi" rel="alternate"/>
+<link href="https://wyckdelta.com/en/cau-noi-mt5.html" hreflang="en" rel="alternate"/>
+<link href="https://wyckdelta.com/cau-noi-mt5.html" hreflang="x-default" rel="alternate"/>
+<meta content="Wyckdelta" property="og:site_name"/>
+<meta content="Bring your MT5 / Exness prices to Wyckdelta Chart · Wyckdelta Bridge" property="og:title"/>
+<meta content="Install Wyckdelta Bridge on Windows, paste your MT5 or Exness key, open Wyckdelta Chart: your broker's prices show on the chart." property="og:description"/>
+<meta content="max-image-preview:large" name="robots"/>
+<meta content="https://wyckdelta.com/img/og.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<script src="/i18n.js?v=1a123c91"></script>
+<script defer="" src="/assist.js?v=f5b68093"></script>
+<script>try { if (localStorage.getItem("gt-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/img/favicon-16.svg" rel="icon" type="image/svg+xml"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icon-180.png" rel="apple-touch-icon"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="/app.css?v=3b410765" rel="stylesheet"/>
+<link href="/guide.css?v=367efa46" rel="stylesheet"/>
+</head>
+<body data-cat="wyckdelta-chart" data-d="pc">
+<a class="skip" href="#noi-dung">Skip to main content</a>
+<header class="topbar" id="top">
+<div class="topbar-in">
+<button aria-controls="side" aria-expanded="false" aria-label="Menu" class="iconbtn ghost" id="menu" title="Menu" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+</button>
+<a aria-label="Wyckdelta, home" class="logo" href="/en/"><img alt="" height="32" src="/img/logo.png" width="32"/>Wyckdelta</a>
+<nav aria-label="Main navigation" class="topnav"><div class="tn-item" data-cat="home"><a class="tn-a" href="/en/"><span>Home</span></a></div><div class="tn-item" data-cat="thi-truong"><a class="tn-a" href="/en/thi-truong/"><span>Markets</span></a><div class="tn-dd"><a href="/en/thi-truong/"><b>Overview</b><span>Six markets on one screen</span></a><a href="/en/thi-truong/vang/"><b>Gold</b><span>COT, GLD fund, real yield</span></a><a href="/en/thi-truong/chung-khoan-my/"><b>S&amp;P 500 · Nasdaq</b><span>Large fund positioning ES, NQ</span></a><a href="/en/thi-truong/dau/"><b>WTI crude</b><span>COT, EIA inventories</span></a><a href="/en/thi-truong/crypto/"><b>Crypto</b><span>Prices, sentiment, CME positioning</span></a><a href="/en/thi-truong/heatmap-thanh-ly/"><b>Liquidation heatmap</b><span>BTC, ETH, SOL: estimated liquidation zones</span></a></div></div><div class="tn-item" data-cat="vi-the"><a class="tn-a" href="/en/vi-the/"><span>Positioning</span></a><div class="tn-dd"><a href="/en/vi-the/"><b>Overview</b><span>Who is holding what</span></a><a href="/en/vi-the/cot/"><b>Large funds (COT)</b><span>52-week net positions</span></a><a href="/en/vi-the/ai-mua-ai-ban/"><b>Who is buying, who is selling</b><span>Funds, producers, banks</span></a><a href="/en/vi-the/dong-nguoi/"><b>Who is crowded</b><span>COT Index 0–100</span></a><a href="/en/vi-the/quy-vang-gld/"><b>GLD gold fund</b><span>Tonnes held by the fund</span></a></div></div><div class="tn-item" data-cat="vi-mo"><a class="tn-a" href="/en/vi-mo/"><span>Macro</span></a><div class="tn-dd"><a href="/en/vi-mo/"><b>Overview</b><span>Calendar, yields, crude oil</span></a><a href="/en/vi-mo/lich-tin/"><b>Weekly calendar</b><span>USD releases in Vietnam time</span></a><a href="/en/vi-mo/loi-suat/"><b>US yields</b><span>Treasury yield curve</span></a><a href="/en/vi-mo/chi-so/"><b>US macro indicators</b><span>Real yield, EFFR</span></a><a href="/en/vi-mo/ton-kho-dau/"><b>Crude inventories</b><span>Wednesday EIA report</span></a></div></div><div class="tn-item" data-cat="hoc"><a class="tn-a" href="/en/hoc/"><span>Learn</span></a><div class="tn-dd"><a href="/en/hoc/"><b>Knowledge library</b><span>10-lesson learning path</span></a><a href="/en/hoc/wyckoff/"><b>Wyckoff</b><span>Accumulation, Distribution, phases</span></a><a href="/en/hoc/volume-profile/"><b>Volume Profile</b><span>POC, Value Area</span></a><a href="/en/hoc/market-profile/"><b>Market Profile</b><span>TPO, Initial Balance</span></a><a href="/en/hoc/footprint/"><b>Footprint</b><span>Bid/Ask at every price level</span></a><a href="/en/hoc/gex/"><b>GEX</b><span>Gamma Exposure, Call / Put Wall</span></a><a href="/en/hoc/ket-hop/"><b>Integration</b><span>Combining four methods</span></a></div></div><div class="tn-item on" data-cat="wyckdelta-chart"><a aria-current="true" class="tn-a" href="/en/wyckdelta-chart/"><span>Wyckdelta Chart</span></a><div class="tn-dd"><a href="/en/wyckdelta-chart/"><b>Features</b><span>Order flow + GEX on one chart</span></a><a href="/en/cau-noi-mt5.html"><b>Connect MT5 / Exness</b><span>Stream gold &amp; forex prices from MT5 to Free</span></a><a href="/en/huong-dan.html"><b>Sign-in guide</b><span>VIP members sign in by email</span></a><a href="/en/chart.html"><b>Open Wyckdelta Chart</b><span>Pick the Free or full version</span></a><a href="https://fchart.wyckdelta.com/"><b>Open Free version</b><span>Crypto, opens in your browser</span></a></div></div><div class="tn-item" data-cat="ve-wyckdelta"><a class="tn-a" href="/en/ve-wyckdelta/"><span>About Wyckdelta</span></a></div></nav>
+<div class="tools">
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+K" aria-label="Search" class="iconbtn" id="gs-open" title="Search (Ctrl + K)" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<div aria-label="Language" class="langsw" data-lang-switch="" role="group"><button data-l="VI" type="button">VI</button><button data-l="EN" type="button">EN</button></div>
+<button aria-label="Switch light / dark theme" class="iconbtn" id="theme" title="Switch light / dark theme" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"></path></svg>
+</button>
+<a class="btn gold sm" href="https://t.me/wyckdeltachart" rel="noopener" target="_blank"><span class="vip-w">Join </span>VIP</a>
+</div>
+</div>
+<dialog aria-label="Search" class="gdlg" id="gdlg">
+<form action="/en/tin-tuc/" class="gsearch" id="gsearch" method="get" role="search">
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input aria-controls="gs-list" aria-label="Search pages, lessons, news" autocomplete="off" id="gq" name="q" placeholder="Search pages, lessons, news (CPI, Fed)" type="search"/>
+<button class="gs-x" id="gs-close" type="button">Close</button>
+</form>
+<div class="gs-list" id="gs-list"></div>
+</dialog>
+</header>
+<aside aria-label="Navigation" class="side" id="side">
+<nav class="rail">
+<div class="ri" data-cat="home"><a class="rl" href="/en/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a></div>
+<div class="ri" data-cat="thi-truong"><a class="rl" href="/en/thi-truong/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"></path></svg><span>Market</span></a><button aria-expanded="false" aria-label="Open the Markets section" class="ri-tog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="fly"><p class="fly-h">Market</p><a href="/en/thi-truong/"><b>Overview</b><span>Six markets on one screen</span></a><a href="/en/thi-truong/vang/"><b>Gold</b><span>COT, GLD fund, real yields</span></a><a href="/en/thi-truong/chung-khoan-my/"><b>S&amp;P 500 · Nasdaq</b><span>Large speculators in ES, NQ</span></a><a href="/en/thi-truong/dau/"><b>WTI crude</b><span>COT, EIA inventories</span></a><a href="/en/thi-truong/crypto/"><b>Crypto</b><span>Prices, sentiment, CME positioning</span></a><a href="/en/thi-truong/heatmap-thanh-ly/"><b>Liquidation heatmap</b><span>BTC, ETH, SOL: estimated liquidation zones</span></a></div></div>
+<div class="ri" data-cat="vi-the"><a class="rl" href="/en/vi-the/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 20V10M11 20V4M17 20v-8M3 20h18"></path></svg><span>Positioning</span></a><button aria-expanded="false" aria-label="Open the Positioning section" class="ri-tog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="fly"><p class="fly-h">Positioning</p><a href="/en/vi-the/"><b>Overview</b><span>Who is holding what</span></a><a href="/en/vi-the/cot/"><b>Large speculators (COT)</b><span>52-week net positions</span></a><a href="/en/vi-the/ai-mua-ai-ban/"><b>Buyers &amp; sellers</b><span>Funds, producers, banks</span></a><a href="/en/vi-the/dong-nguoi/"><b>Who is crowded</b><span>COT Index 0–100</span></a><a href="/en/vi-the/quy-vang-gld/"><b>GLD gold fund</b><span>Tonnes of gold the fund holds</span></a></div></div>
+<div class="ri" data-cat="vi-mo"><a class="rl" href="/en/vi-mo/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"></path></svg><span>Macro</span></a><button aria-expanded="false" aria-label="Open the Macro section" class="ri-tog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="fly"><p class="fly-h">Macro</p><a href="/en/vi-mo/"><b>Overview</b><span>Calendar, yields, crude oil</span></a><a href="/en/vi-mo/lich-tin/"><b>Economic calendar</b><span>USD releases, Vietnam time</span></a><a href="/en/vi-mo/loi-suat/"><b>US yields</b><span>Treasury curve</span></a><a href="/en/vi-mo/chi-so/"><b>US macro indicators</b><span>Real yield, EFFR</span></a><a href="/en/vi-mo/ton-kho-dau/"><b>Oil inventories</b><span>EIA report, Wednesdays</span></a></div></div>
+<div class="ri" data-cat="tin-tuc"><a class="rl" href="/en/tin-tuc/"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M7 8h10M7 12h10M7 16h6"></path></svg><span>News</span></a><button aria-expanded="false" aria-label="Open the News section" class="ri-tog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="fly up"><p class="fly-h">News</p><a href="/en/tin-tuc/"><b>Relevant news</b><span>All news for tracked markets</span></a><a href="/en/tin-tuc/vang/"><b>Gold</b><span>Gold news</span></a><a href="/en/tin-tuc/chung-khoan/"><b>S&amp;P · Nasdaq</b><span>US stock news</span></a><a href="/en/tin-tuc/dau/"><b>Oil</b><span>Oil news</span></a><a href="/en/tin-tuc/crypto/"><b>Crypto</b><span>Crypto news</span></a><a href="/en/tin-tuc/fed/"><b>Fed &amp; macro</b><span>Fed, inflation, jobs</span></a><a href="/en/tin-tuc/chinh-thuc/"><b>Official sources</b><span>Fed, EIA, CFTC</span></a></div></div>
+<div class="ri" data-cat="hoc"><a class="rl" href="/en/hoc/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"></path></svg><span>Learn</span></a><button aria-expanded="false" aria-label="Open the Learn section" class="ri-tog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="fly up"><p class="fly-h">Learn</p><a href="/en/hoc/"><b>Knowledge library</b><span>10-lesson learning path</span></a><a href="/en/hoc/wyckoff/"><b>Wyckoff</b><span>Accumulation, Distribution, phases</span></a><a href="/en/hoc/volume-profile/"><b>Volume Profile</b><span>POC, Value Area</span></a><a href="/en/hoc/market-profile/"><b>Market Profile</b><span>TPO, Initial Balance</span></a><a href="/en/hoc/footprint/"><b>Footprint</b><span>Bid/ask at every price</span></a><a href="/en/hoc/gex/"><b>GEX</b><span>Gamma exposure, call / put wall</span></a><a href="/en/hoc/ket-hop/"><b>Integration</b><span>Combining four methods</span></a></div></div>
+<div class="ri open" data-cat="wyckdelta-chart"><a aria-current="true" class="rl" href="/en/wyckdelta-chart/"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="4"></rect><path d="M7 14l3-3 2 2 5-5M8 21h8"></path></svg><span>Wyckdelta Chart</span></a><button aria-expanded="true" aria-label="Open the Wyckdelta Chart section" class="ri-tog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="fly up"><p class="fly-h">Wyckdelta Chart</p><a href="/en/wyckdelta-chart/"><b>Features</b><span>Order flow + GEX on one chart</span></a><a href="/en/cau-noi-mt5.html"><b>Connect MT5 / Exness</b><span>Stream gold &amp; forex prices from MT5 to Free</span></a><a href="/en/huong-dan.html"><b>Sign-in guide</b><span>VIP members sign in by email</span></a><a href="/en/chart.html"><b>Open Wyckdelta Chart</b><span>Pick the Free or full version</span></a><a href="https://fchart.wyckdelta.com/"><b>Open free version</b><span>Crypto, opens right away in your browser</span></a></div></div>
+<div class="ri" data-cat="ve-wyckdelta"><a class="rl" href="/en/ve-wyckdelta/"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>About Wyckdelta</span></a></div>
+</nav>
+<div class="side-foot">
+<div aria-label="Language" class="langsw side-lang" data-lang-switch="" role="group"><button data-l="VI" type="button">VI</button><button data-l="EN" type="button">EN</button></div>
+<a class="btn gold" href="https://t.me/wyckdeltachart" rel="noopener" target="_blank">VIP member</a>
+<p>A data analysis tool, not investment advice.</p>
+</div>
+</aside>
+<div class="scrim" hidden="" id="scrim"></div>
+<nav aria-label="Main sections" class="tabbar">
+<a href="/en/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a><a href="/en/thi-truong/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"></path></svg>Market</a><a aria-current="true" href="/en/wyckdelta-chart/"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="4"></rect><path d="M7 14l3-3 2 2 5-5M8 21h8"></path></svg>Chart</a><a href="/en/hoc/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"></path></svg>Learn</a>
+<button aria-controls="side" id="tab-more" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>More</button>
+</nav>
+<div class="shell">
+<nav aria-label="Wyckdelta Chart" class="subnav"><div class="subnav-in"><a href="/en/wyckdelta-chart/">Features</a><a aria-current="page" href="/en/cau-noi-mt5.html">Connect MT5 / Exness</a><a href="/en/huong-dan.html">Sign-in guide</a><a href="/en/chart.html">Open Wyckdelta Chart</a><a href="https://fchart.wyckdelta.com/">Open Free version</a></div></nav>
+<main class="guide-wrap" id="noi-dung" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/en/">Home</a><span aria-hidden="true" class="sep">›</span><a href="/en/wyckdelta-chart/">Wyckdelta Chart</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">Connect MT5 / Exness</span></nav>
+<section class="guide-intro">
+<span class="eyebrow"><i></i>Wyckdelta Chart Free · Windows</span>
+<h1>Bring your MT5 / Exness prices to Wyckdelta Chart</h1>
+<p class="lead"><b>Wyckdelta Bridge</b> is a small program that runs on your Windows PC. It reads prices from <b>MT5</b> or <b>Exness</b> with your own key and passes them to the Free version of Wyckdelta Chart (https://fchart.wyckdelta.com) open on the same PC. Prices go straight from your broker to your PC and onto the chart, <b>never through Wyckdelta's servers</b>.</p>
+</section>
+<div class="road">
+<div><i class="n">1</i>Download and open Wyckdelta Bridge</div>
+<div><i class="n">2</i>Paste your MT5 or Exness key</div>
+<div><i class="n">3</i>Open Wyckdelta Chart, pick a symbol</div>
+</div>
+<div class="have">
+<b class="h">Before you start, you need:</b>
+<ul>
+<li>A <b>Windows 10 or 11</b> PC with <b>Chrome</b> or <b>Edge</b>. There is no bridge for Mac or phones yet.</li>
+<li>One of two price sources: <b>MT5</b> installed and logged in on this same PC (a recent build, with an <b>MCP</b> tab in Tools → Options), or an <b>Exness</b> account to create a Trading API key.</li>
+</ul>
+</div>
+<nav aria-label="Contents" class="toc">
+<b>On this page</b>
+<ol>
+<li><a href="#buoc-1">Step 1 · Download and open Wyckdelta Bridge</a></li>
+<li><a href="#buoc-2">Step 2a · Connect MT5</a></li>
+<li><a href="#exness">Step 2b · Connect Exness (Trading API)</a></li>
+<li><a href="#buoc-3">Step 3 · Open Wyckdelta Chart, pick a symbol</a></li>
+<li><a href="#hang-ngay">Everyday use</a></li>
+<li><a href="#loi">Common problems</a></li>
+<li><a href="#hoi-dap">Frequently asked questions</a></li>
+</ol>
+</nav>
+<!-- =================== BƯỚC 1 =================== -->
+<section class="step" id="buoc-1">
+<h2><i class="n">1</i><span><small>STEP 1</small>Download and open Wyckdelta Bridge</span></h2>
+<div class="dlcard">
+<a class="big" download="" href="/download/WyckdeltaBridge.zip">Download Wyckdelta Bridge for Windows</a>
+<p class="small">WyckdeltaBridge.zip · 1.5 MB · no installation</p>
+</div>
+<ol class="s">
+<li>Open your <b>Downloads</b> folder, right-click <b>WyckdeltaBridge.zip</b> → <span class="k">Extract All…</span> → <span class="k">Extract</span>.</li>
+<li>Move the extracted folder somewhere you will keep it (for example Documents), then double-click <b>WyckdeltaBridge.exe</b>.</li>
+<li>If Windows shows the blue <q>Windows protected your PC</q> box: click <span class="k">More info</span>, then <span class="k">Run anyway</span>. It appears for any new program that few people have downloaded yet.</li>
+<li>The <b>Wyckdelta Bridge</b> window opens as in the picture in <a href="#buoc-2">Step 2a</a>. It starts in Vietnamese: click <span class="k">EN</span> at the top right for English.</li>
+</ol>
+<!-- ẢNH CẦN THÊM: khung SmartScreen "Windows protected your PC" (chủ chụp gửi) -->
+<div class="box note">Closing the window keeps the bridge running in the <b>system tray</b> (right end of the taskbar, maybe under the ^ arrow). Right-click the icon for <span class="k">Open settings</span>, <span class="k">Open Wyckdelta Chart</span> or <span class="k">Quit (stop the data)</span>.</div>
+<div class="box done"><b class="t">✔ Step 1 is done when:</b> the bridge window shows the green-dot line <b>Running · 127.0.0.1:47219</b>.</div>
+</section>
+<!-- =================== BƯỚC 2a: MT5 =================== -->
+<section class="step" id="buoc-2">
+<h2><i class="n">2a</i><span><small>STEP 2a · IF YOU USE MT5</small>Connect MT5 on this PC</span></h2>
+<p>MT5 has a small built-in data server (MCP) that runs only on your PC. The bridge reads the symbol list, prices and candles from it. <b>MT5 must be open</b> for the chart to get prices.</p>
+<ol class="s">
+<li>In MT5 click <span class="k">Tools</span> → <span class="k">Options</span> → the <span class="k">MCP</span> tab. Tick <b>Enable internal server</b> → <span class="k">OK</span>.</li>
+<li><b>Recommended:</b> go to the <span class="k">AI Assistant</span> tab and under <b>Trading</b> choose the option that does not allow trading (<b>Disabled</b>) → <span class="k">OK</span>. The key can then only read; your EAs / bots are not affected.</li>
+<li>Open <span class="k">Tools</span> → <span class="k">Options</span> → the <span class="k">MCP</span> tab again and click <span class="k">Copy</span>. MT5 copies the address and the key to the clipboard.</li>
+</ol>
+<!-- ẢNH CẦN THÊM: MT5 Tools > Options > thẻ MCP (Enable internal server, nút Copy) và thẻ AI Assistant > Trading (chủ chụp gửi, che số tài khoản) -->
+<p>Back in the Wyckdelta Bridge window:</p>
+<div class="anno wide">
+<figure class="shot">
+<img alt="The Wyckdelta Bridge window on first start: the Running 127.0.0.1:47219 line, the Open Wyckdelta Chart button, the Start with Windows box, the MT5 on this PC card with 3 steps, the key box and the Connect button" data-height-en="1606" data-src-en="/img/huong-dan/bridge-cua-so-en.webp" height="1606" loading="lazy" src="/img/huong-dan/bridge-cua-so-en.webp" width="1440"/>
+<span class="pin" data-style-en="left:76%;top:4.4%" style="left:76%;top:4.4%">1</span>
+<span class="pin" data-style-en="left:40%;top:39.6%" style="left:40%;top:39.6%">2</span>
+<span class="pin" data-style-en="left:4.5%;top:84.9%" style="left:4.5%;top:84.9%">3</span>
+<span class="pin" data-style-en="left:4.5%;top:94.7%" style="left:4.5%;top:94.7%">4</span>
+</figure>
+<ol class="pins">
+<li><i>1</i><span class="k">VI</span> / <span class="k">EN</span>: switches the window's language.</li>
+<li><i>2</i>Tick <b>Start with Windows</b> (recommended): the bridge then starts every time the PC does, so you never have to open it by hand.</li>
+<li><i>3</i>Click the box in the <b>MT5 on this PC</b> card and paste what you copied in MT5 (<span class="k">Ctrl</span>+<span class="k">V</span>). Paste all of it, no editing needed.</li>
+<li><i>4</i>Click <span class="k b">Connect</span>. The bridge tests the key right away; if it works the form closes and the card shows a green dot with <b>Getting data from MT5 · 47 symbols</b> (the number of symbols in your MT5 Market Watch).</li>
+</ol>
+</div>
+<div class="box warn">If the MT5 card shows the yellow box <q>This MT5 key still allows trading through MCP…</q>: do step 2 above (AI Assistant → Trading → Disabled). The bridge never places orders, but a read-only key is safer.</div>
+<p class="small">The chart lists the symbols in your MT5 <b>Market Watch</b>. To add one: in MT5 right-click Market Watch → <b>Symbols</b>, pick the symbol → <b>Show</b>. The bridge re-reads the list every 5 minutes: wait, then reload the chart page to see the new symbol.</p>
+</section>
+<!-- =================== BƯỚC 2b: Exness =================== -->
+<section class="step" id="exness">
+<h2><i class="n">2b</i><span><small>STEP 2b · IF YOU USE THE EXNESS API</small>Connect Exness (Trading API)</span></h2>
+<p>No MT5 needed: the bridge takes prices straight from Exness with your <b>read-only</b> key. The Exness API currently has gold, currencies and crypto; <b>no stocks or indices yet</b>.</p>
+<ol class="s">
+<li>No Exness account yet: <a href="https://one.exnessonelink.com/a/cqyrc2lbyi?source=app" rel="noopener" target="_blank">open an Exness account</a>.</li>
+<li>Log in to the Exness <b>Personal Area</b>, open <b>Key Management</b> and create a new key: choose <b>Trading Read-only</b> and the account to take prices from. Details: <a href="https://www.exness-api.com/authentication/api-key-and-host-setup" rel="noopener" target="_blank">the Exness guide</a>.</li>
+<li>Exness gives you an <b>API key</b> and a <b>private key</b> (a 128-character string). <b>Copy the private key and keep it safe right away</b>: it is usually shown only when created. The Gateway is in the <b>DNS</b> box of Key Management.</li>
+</ol>
+<!-- ẢNH CẦN THÊM: Exness Personal Area > Key Management (chủ chụp gửi, che số tài khoản / key) -->
+<div class="anno wide">
+<figure class="shot">
+<img alt="The Exness (Trading API) card in the Wyckdelta Bridge window: the Open an Exness account link, the Account number, API key, Private key and Gateway boxes, and the Connect button" data-height-en="1436" data-src-en="/img/huong-dan/bridge-exness-en.webp" height="1436" loading="lazy" src="/img/huong-dan/bridge-exness-en.webp" width="1440"/>
+<span class="pin" data-style-en="left:65%;top:9.4%" style="left:65%;top:9.4%">1</span>
+<span class="pin" data-style-en="left:4.5%;top:40.8%" style="left:4.5%;top:40.8%">2</span>
+<span class="pin" data-style-en="left:4.5%;top:94.2%" style="left:4.5%;top:94.2%">3</span>
+</figure>
+<ol class="pins">
+<li><i>1</i><b>Open an Exness account</b>: opens the Exness sign-up page if you have no account yet.</li>
+<li><i>2</i>Fill in: <b>Account number (account ID)</b>, <b>API key</b>, <b>Private key</b>, <b>Gateway</b> (leave empty for the default api.exness-api.com).</li>
+<li><i>3</i>Click <span class="k b">Connect</span>. The bridge tests the key with Exness before saving it.</li>
+</ol>
+</div>
+<div class="box warn">Use a <b>Trading Read-only</b> key only. Never paste a key into any web page, Wyckdelta Chart included: keys go into the bridge window only.</div>
+</section>
+<!-- =================== BƯỚC 3 =================== -->
+<section class="step" id="buoc-3">
+<h2><i class="n">3</i><span><small>STEP 3</small>Open Wyckdelta Chart, pick a symbol</span></h2>
+<ol class="s">
+<li>In the bridge window click <span class="k b">Open Wyckdelta Chart</span> (or right-click the bridge icon in the tray → <b>Open Wyckdelta Chart</b>). The browser opens https://fchart.wyckdelta.com and pairs with the bridge on this PC by itself.</li>
+<li>The first time, Chrome / Edge asks whether the page may <b>access devices on your local network</b>: click <span class="k">Allow</span>. If you block it, the chart cannot get prices from the bridge.</li>
+</ol>
+<!-- ẢNH CẦN THÊM: hộp hỏi quyền mạng cục bộ của Chrome trên fchart (chụp sau khi deploy CSP) -->
+<div class="anno wide">
+<figure class="shot">
+<img alt="The Wyckdelta Bridge window once connected: Running 127.0.0.1:47219 · 1 chart tab connected, the MT5 on this PC card showing Getting data from MT5 · 47 symbols, and the Change key and Remove key buttons" data-src-en="/img/huong-dan/bridge-da-noi-en.webp" height="1144" loading="lazy" src="/img/huong-dan/bridge-da-noi-en.webp" width="1440"/>
+<span class="pin" style="left:4.5%;top:28.6%">1</span>
+<span class="pin" style="left:4.5%;top:80.5%">2</span>
+<span class="pin" data-style-en="left:49.4%;top:88%" style="left:49.4%;top:88%">3</span>
+</figure>
+<ol class="pins">
+<li><i>1</i><b>1 chart tab(s) connected</b>: the chart in your browser has found the bridge. If it says <b>no chart tab connected yet</b>, click <span class="k">Open Wyckdelta Chart</span> again.</li>
+<li><i>2</i>Green dot <b>Getting data from MT5 · 47 symbols</b>: the price source is running. A yellow dot means connecting; a red dot with a reason means an error (see <a href="#loi">Common problems</a>).</li>
+<li><i>3</i><span class="k">Change key</span>: paste a new key. <span class="k">Remove key</span>: deletes the key from this PC and stops that source.</li>
+</ol>
+</div>
+<p>On the chart, click the <b>symbol</b> box at the top left (or <span class="k">Ctrl</span>+<span class="k">K</span>) and type <b>MT5:</b> (or <b>EXNESS:</b>):</p>
+<div class="anno wide">
+<figure class="shot">
+<img alt="The Wyckdelta Chart symbol search: MT5: typed in the search box, the CFD 47 chip and the symbol list US30c, US500c, USTECc, USOILc… each row marked CFD MT5" height="1152" loading="lazy" src="/img/huong-dan/bridge-tim-ma.webp" width="1440"/>
+<span class="pin" style="left:3%;top:14.8%">1</span>
+<span class="pin" style="left:72%;top:16%">2</span>
+<span class="pin" style="left:94%;top:23%">3</span>
+</figure>
+<ol class="pins">
+<li><i>1</i>Type <b>MT5:</b> to list only symbols from your MT5, or type the symbol name (for example <b>XAUUSD</b>).</li>
+<li><i>2</i>The <b>CFD</b> chip: symbols from the bridge (47 in this example).</li>
+<li><i>3</i>The right column says <b>MT5</b> (or <b>EXNESS</b>): this symbol gets its prices through the bridge. Click the row to open it.</li>
+</ol>
+</div>
+<div class="anno wide">
+<figure class="shot full">
+<img alt="Wyckdelta Chart Free showing XAUUSDc from MT5 on the 1-hour timeframe: candles, session VWAP, and the price panel on the right with XAUUSDc MT5 and the current price" height="1200" loading="lazy" src="/img/huong-dan/bridge-chart-mt5.webp" width="1920"/>
+<span class="pin" style="left:16.5%;top:6.7%">1</span>
+<span class="pin" style="left:68.5%;top:86%">2</span>
+</figure>
+<ol class="pins">
+<li><i>1</i>The symbol box shows <b>XAUUSDc</b> and the info line says <b>MT5</b>: the chart is using your MT5 prices. Change the timeframe (1m, 5m, 1h, 1D…) as usual.</li>
+<li><i>2</i>The current price follows MT5 about once a second.</li>
+</ol>
+</div>
+<div class="box done"><b class="t">✔ Done when:</b> the chart shows candles for the MT5 / Exness symbol and the price at the bottom right moves with your broker.</div>
+</section>
+<!-- =================== Hằng ngày =================== -->
+<section class="step" id="hang-ngay">
+<h2><i class="n alt">✓</i><span><small>EVERYDAY USE</small>Next time</span></h2>
+<ul class="s">
+<li>With <b>Start with Windows</b> ticked, the bridge starts with your PC (otherwise double-click WyckdeltaBridge.exe). It reconnects with the saved keys: just open MT5 (if you use MT5), then open Wyckdelta Chart.</li>
+<li>The first time in each browser, open the chart with the bridge's <b>Open Wyckdelta Chart</b> button. After that, opening https://fchart.wyckdelta.com the usual way works too.</li>
+<li>If the bridge or MT5 is closed, MT5 / Exness symbols on the chart stop getting prices; the Free version's crypto symbols keep working.</li>
+</ul>
+</section>
+<!-- =================== Lỗi hay gặp =================== -->
+<section class="step" id="loi">
+<h2><i class="n q">?</i><span><small>NO PRICES?</small>Common problems</span></h2>
+<div class="faq"><b>The chart says <q>Cannot reach the data bridge on this PC (127.0.0.1:47219).</q></b> <span>The bridge is not running, or the browser is not allowed to access the local network. Start Wyckdelta Bridge (tray icon, or double-click WyckdeltaBridge.exe). If the browser asks for permission, click <b>Allow</b>. The page retries by itself; no reload needed.</span></div>
+<div class="faq"><b>The chart says <q>This symbol takes its prices from the data bridge on your PC, but this browser is not paired yet.</q></b> <span>The bridge has never opened this browser. Click <b>Open Wyckdelta Chart</b> in the bridge window to pair.</span></div>
+<div class="faq"><b>The MT5 card says <q>MT5 not running or MCP off</q></b> <span>Open MT5 and log in. Check that Tools → Options → the MCP tab has <b>Enable internal server</b> ticked. The bridge retries by itself; nothing else to do.</span></div>
+<div class="faq"><b>The MT5 card says <q>MT5 rejected the key</q></b> <span>The key has changed (MT5 reinstalled, or you made a new key). In MT5 click Copy on the MCP tab again, then in the bridge click <b>Change key</b> and paste it.</span></div>
+<div class="faq"><b>Clicking Connect says <q>No MT5 key found in what you pasted</q></b> <span>What you pasted is not what MT5 copied. Click <b>Copy</b> on the MCP tab in MT5 and paste all of it again.</span></div>
+<div class="faq"><b>Clicking Connect on Exness says <q>The API key or the private key is missing.</q></b> <span>Fill in both the API key and the Private key boxes. Lost the private key? Create a new key in Exness Key Management.</span></div>
+<div class="faq"><b>The bridge window says <q>Cannot open port 47219 on this PC: another bridge may be running.</q></b> <span>Another bridge is running (for example a copy in an old folder). Right-click the bridge icon in the tray → <b>Quit (stop the data)</b>, then start the copy you want to use.</span></div>
+<div class="faq"><b>MT5 symbols have prices but footprint, delta, big trade are empty</b> <span>MT5 and Exness only give bid / ask prices, with no traded volume per trade, so the order flow tools have no data for these symbols. Use candles.</span></div>
+<div class="box note"><b>Still stuck?</b> Take a screenshot of the bridge window and the chart and message Wyckdelta on the <a href="https://t.me/wyckdeltachart" rel="noopener" target="_blank">Wyckdelta Chart</a> Telegram channel. <b>Never send a key</b> in a picture or a message.</div>
+</section>
+<!-- =================== Hỏi đáp =================== -->
+<section class="step" id="hoi-dap">
+<h2><i class="n q">i</i><span><small>FREQUENTLY ASKED QUESTIONS</small>Q&amp;A</span></h2>
+<div class="faq"><b>Do prices or keys go through Wyckdelta's servers?</b> <span>No. Prices go from MT5 / Exness to the bridge on your PC, then from the bridge to the chart page on the same PC. Keys are stored encrypted with your Windows account, readable only on this PC, and are never sent anywhere.</span></div>
+<div class="faq"><b>Does the bridge place orders or see my balance or orders?</b> <span>No. The bridge only reads the symbol list, bid / ask prices and M1 to D1 history candles. It does not read passwords, balances or orders, and never places, changes or closes orders.</span></div>
+<div class="faq"><b>Can other websites read prices from the bridge?</b> <span>No. The bridge listens only inside your PC (127.0.0.1) and answers only a Wyckdelta Chart paired through the Open Wyckdelta Chart button.</span></div>
+<div class="faq"><b>Does it work on a Mac or a phone?</b> <span>Not yet. The bridge runs on Windows, and the chart must be open on the same PC as the bridge.</span></div>
+<div class="faq"><b>How do I remove the bridge?</b> <span>In the bridge window click <b>Remove key</b> on each source, untick <b>Start with Windows</b>, right-click the tray icon → <b>Quit (stop the data)</b>, then delete WyckdeltaBridge.exe.</span></div>
+<div class="faq"><b>Is Wyckdelta Chart an EA / bot?</b> <span>No. Wyckdelta Chart is charting software, and Wyckdelta Bridge only brings your prices onto the chart. Nothing trades by itself.</span></div>
+</section>
+<section aria-labelledby="final-h" class="final">
+<h2 id="final-h">Want order flow on gold, ES, NQ?</h2>
+<p>The full Wyckdelta Chart is for VIP members: footprint, order book heatmap and GEX on CME futures.</p>
+<div class="actions"><a class="btn gold" href="https://t.me/wyckdeltachart" rel="noopener" target="_blank">VIP member</a> <a class="btn" href="https://fchart.wyckdelta.com/">Open free version</a> <a class="btn" href="/en/">Back to home</a></div>
+</section>
+<p class="note">MetaTrader 5, Exness, Windows, Chrome, Edge and Telegram are trademarks of their respective owners.</p>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="logo" href="/en/"><img alt="" height="32" loading="lazy" src="/img/logo.png" width="32"/>Wyckdelta</a>
+<p>Order flow, Volume Profile and Gamma Exposure charting software that runs in the browser, with free market data.</p>
+<nav aria-label="Wyckdelta channels" class="social icons">
+<a aria-label="Wyckdelta on Telegram" class="soc" href="https://t.me/wyckdelta" rel="noopener" target="_blank" title="Telegram"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
+<a aria-label="Wyckdelta on Facebook" class="soc" href="https://www.facebook.com/profile.php?id=61596278051545" rel="noopener" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a>
+<a aria-label="Wyckdelta on YouTube" class="soc" href="https://www.youtube.com/@wyckdelta" rel="noopener" target="_blank" title="YouTube"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a>
+<a aria-label="Wyckdelta on TikTok" class="soc" href="https://www.tiktok.com/@wyckdelta" rel="noopener" target="_blank" title="TikTok"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a>
+<a aria-label="Wyckdelta on Discord" class="soc" href="https://discord.gg/BqzHXYZCG8" rel="noopener" target="_blank" title="Discord"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg></a>
+</nav>
+</div>
+<div><h2>Product</h2><ul>
+<li><a href="https://fchart.wyckdelta.com/">Free version</a></li>
+<li><a href="https://t.me/wyckdeltachart" rel="noopener" target="_blank">VIP member</a></li>
+<li><a href="/en/wyckdelta-chart/">Features</a></li>
+<li><a href="/en/huong-dan.html">Sign-in guide</a></li>
+<li><a href="/en/cau-noi-mt5.html">Connect MT5 / Exness</a></li>
+</ul></div>
+<div><h2>Data and learning</h2><ul>
+<li><a href="/en/vi-the/cot/">Large funds (COT)</a></li>
+<li><a href="/en/vi-the/quy-vang-gld/">GLD gold fund</a></li>
+<li><a href="/en/vi-mo/lich-tin/">Weekly calendar</a></li>
+<li><a href="/en/tin-tuc/">News</a></li>
+<li><a href="/en/hoc/">Knowledge library</a></li>
+</ul></div>
+<div><h2>Transparency</h2><ul>
+<li><a href="/en/ve-wyckdelta/">About Wyckdelta</a></li>
+<li data-i18n-skip=""><a href="/en/rieng-tu.html">Quyền riêng tư · Privacy</a></li>
+</ul></div>
+</div>
+<div class="foot-disc">
+<p><b>Disclaimer:</b> The content on this page is for educational and informational purposes only. It is not investment advice or a recommendation to buy or sell any asset. Trading futures and digital assets carries a high risk and you can lose your entire capital.</p>
+<p>COT data comes from the CFTC, oil inventories from the EIA, yields from the U.S. Treasury, and the EFFR rate from the New York Fed (public data from US agencies); the tonnes of gold held by GLD come from SPDR® Gold Shares (SPDR® is a trademark of Standard &amp; Poor's Financial Services LLC; this site is not affiliated with the fund). USD release times follow the official schedules of the BLS, BEA, Census, US Department of Labor, Fed, ISM, University of Michigan and EIA; forecasts and previous figures are on the Calendar page via a TradingView widget. News comes from RSS feeds, and copyright belongs to the original sources. Scenarios are automatically generated content for illustration only.</p>
+<details><summary>Data source status</summary><div id="sources"></div></details>
+</div>
+</div>
+</footer>
+</div>
+<script src="/app.js?v=1286585e" type="module"></script>
+<!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "5df5afcbbd9046bf8af0256168f49f57"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

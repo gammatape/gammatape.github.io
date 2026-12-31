@@ -24,12 +24,17 @@
 (() => {
 'use strict';
 const KEY = 'wd-lang';
-const DICT_V = '32e2962dc2';  // i18n_en.js version, written by scripts/i18n_build.py
+const DICT_V = 'ef7466900b';  // i18n_en.js version, written by scripts/i18n_build.py
+// Pages under /en/ are the static English twins (scripts/i18n_build.py): the address decides the language there.
+const IN_EN = /^\/en(\/|$)/.test(location.pathname);
 function readLang() {
+  let q = null;
   try {
-    const q = new URLSearchParams(location.search).get('lang');
+    q = new URLSearchParams(location.search).get('lang');
     if (q) { const l = q.toLowerCase() === 'en' ? 'EN' : 'VI'; localStorage.setItem(KEY, l); return l; }
   } catch (e) { /* no storage */ }
+  if (q) return q.toLowerCase() === 'en' ? 'EN' : 'VI';
+  if (IN_EN) return 'EN';
   try {
     const saved = localStorage.getItem(KEY);
     if (saved === 'EN' || saved === 'VI') return saved;
@@ -39,6 +44,15 @@ function readLang() {
   return 'VI';
 }
 const LANG = readLang();
+// The same page in the other language: /x/ <-> /en/x/. Null when it has no twin (no hreflang link) or this is it.
+function twin(l) {
+  if ((l === 'EN') === IN_EN || !document.querySelector('link[rel="alternate"][hreflang="en"]')) return null;
+  const u = new URL(location.href);
+  u.pathname = l === 'EN' ? '/en' + u.pathname : u.pathname.replace(/^\/en/, '') || '/';
+  u.searchParams.delete('lang');
+  return u.href;
+}
+{ const to = twin(LANG); if (to) location.replace(to); }
 const VI_RE = /[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵÀÁẢÃẠẰẮẲẴẶẦẤẨẪẬÈÉẺẼẸỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌỒỐỔỖỘỜỚỞỠỢÙÚỦŨỤỪỨỬỮỰỲÝỶỸỴ]/;
 const FLAG = {
   VI: '<svg class="wd-flag" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/>' +
@@ -60,6 +74,8 @@ document.documentElement.lang = LANG === 'EN' ? 'en' : 'vi';
 API.setLang = l => {
   l = l === 'EN' ? 'EN' : 'VI';
   try { localStorage.setItem(KEY, l); } catch (e) { /* blocked */ }
+  const to = twin(l);
+  if (to) { location.href = to; return; }
   const u = new URL(location.href);
   if (u.searchParams.has('lang')) u.searchParams.set('lang', l.toLowerCase());
   if (u.href !== location.href) location.href = u.href; else location.reload();

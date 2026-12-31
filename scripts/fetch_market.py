@@ -28,6 +28,9 @@ ASSETS = {
     "BTC": {"name": "Bitcoin (CME)", "code": "133741"},
     "ETH": {"name": "Ether (CME)", "code": "146021"},
 }
+# Bài COT theo tuần (scripts/cot_weekly.py): mỗi báo cáo từ ngày này trở đi có một trang riêng, trang cũ giữ nguyên địa chỉ.
+WEEKLY_FROM = "2026-12-14"
+WEEKLY_ASSETS = ("GC", "ES", "NQ")
 COT_URL = "https://www.cftc.gov/files/dea/history/deacot{year}.zip"
 
 
@@ -41,7 +44,7 @@ def cot_index(values, weeks):
 def get_cot(prev):
     # Báo cáo chốt số thứ Ba, công bố thứ Sáu. Bản cũ còn mới (chưa tới kỳ công bố sau) thì dùng lại.
     # Danh sách mã đổi (vd. thêm BTC, ETH) thì tải lại ngay.
-    if prev and prev.get("cot") and set(prev["cot"].get("assets", {})) == set(ASSETS):
+    if prev and prev.get("cot") and set(prev["cot"].get("assets", {})) == set(ASSETS) and prev["cot"].get("weeks_from") == WEEKLY_FROM:
         last = date.fromisoformat(prev["cot"]["report_date"])
         if date.today() < last + timedelta(days=10):
             return prev["cot"], "giữ bản cũ (chưa có báo cáo mới)"
@@ -53,9 +56,7 @@ def get_cot(prev):
         try:
             z = zipfile.ZipFile(io.BytesIO(fetch(COT_URL.format(year=year), timeout=60)))
         except Exception:
-            if year == this_year:
-                raise
-            continue
+            continue  # đầu tháng Một file của năm mới chưa có; thiếu hết thì báo lỗi ở dưới
         text = z.read(z.namelist()[0]).decode("latin-1")
         for r in csv.DictReader(io.StringIO(text)):
             key = codes.get(r["CFTC Contract Market Code"].strip())
@@ -66,6 +67,10 @@ def get_cot(prev):
                     "short": int(r["Noncommercial Positions-Short (All)"]),
                     "oi": int(r["Open Interest (All)"]),
                 })
+
+    newest = max((r["d"] for rs in rows.values() for r in rs), default="")
+    if not all(rows.values()) or newest < (prev or {}).get("cot", {}).get("report_date", ""):
+        raise RuntimeError("CFTC thiếu dữ liệu")
 
     out = {}
     for key, rs in rows.items():
@@ -84,7 +89,12 @@ def get_cot(prev):
             "history": [{"d": r["d"], "net": n} for r, n in zip(rs[-52:], nets[-52:])],
         }
     report = max(a["history"][-1]["d"] for a in out.values())
-    return {"report_date": report, "assets": out}, None
+    weeks = {}
+    for key in WEEKLY_ASSETS:       # [ngày, long, short, OI], đủ 52 báo cáo trước bài đầu tiên
+        rs = sorted({r["d"]: r for r in rows[key]}.values(), key=lambda r: r["d"])
+        first = next((i for i, r in enumerate(rs) if r["d"] >= WEEKLY_FROM), len(rs))
+        weeks[key] = [[r["d"], r["long"], r["short"], r["oi"]] for r in rs[max(0, first - 52):]]
+    return {"report_date": report, "assets": out, "weeks_from": WEEKLY_FROM, "weeks": weeks}, None
 
 
 # ------------------------------------------ Vị thế theo nhóm (Disaggregated) ----
@@ -327,7 +337,7 @@ def xlsx_rows(blob, sheet_name):
 
 def get_gld(prev):
     old = prev.get("gld")
-    if old and gld_fresh(old, datetime.now(timezone.utc)):
+    if old and old.get("log") and gld_fresh(old, datetime.now(timezone.utc)):
         return old
     rows = xlsx_rows(fetch(GLD_URL, timeout=60), GLD_SHEET)
     head = rows[0]
@@ -355,6 +365,8 @@ def get_gld(prev):
         "w1": chg(ago(7)), "m1": chg(ago(30)), "ytd": chg(year_end), "year_end_date": year_end[0].isoformat(),
         "high52": round(max(last_year), 2), "low52": round(min(last_year), 2),
         "history": [[d.isoformat(), round(t, 2)] for d, t in reversed(series) if d > cur[0] - timedelta(days=GLD_KEEP_DAYS)],
+        # cho bài COT theo tuần: đủ từ trước báo cáo đầu tiên
+        "log": [[d.isoformat(), round(t, 2)] for d, t in reversed(series) if d >= date.fromisoformat(WEEKLY_FROM) - timedelta(days=21)],
     }
 
 
