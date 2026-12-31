@@ -1,0 +1,57 @@
+/* Liquidation heatmap page (site/liqmap.js). The plot stays dark in both themes: the colour scale is made for it. */
+.lq { padding: 16px; }
+.lq-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
+.lq-g { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lq-g > .lab { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.lq .seg { flex-wrap: nowrap; }
+.lq .seg .chip { padding: 6px 12px; font-size: 14px; white-space: nowrap; border-radius: 8px; }
+.lq-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; margin: 0 0 14px; padding: 12px 0; border-block: 1px solid var(--line); }
+.lq-tiles div { min-width: 0; }
+.lq-tiles dt { font-size: 13px; color: var(--muted); }
+.lq-tiles dd { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.lq-tiles dd .num { font-size: 19px; font-weight: 700; }
+.lq-tiles dd small { font-size: 13px; color: var(--muted); }
+.lq-plot { position: relative; height: clamp(420px, 66vh, 640px); border-radius: 10px; overflow: hidden; background: #0b0f17; }
+.lq-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
+.lq-msg { position: absolute; inset: auto 16px 40px; margin: 0 auto; width: fit-content; max-width: min(440px, calc(100% - 32px)); padding: 10px 14px; border-radius: 10px;
+  background: rgba(19,29,50,.94); color: #f8fafc; font-size: 14px; text-align: center; pointer-events: none; }
+.lq-tip { position: absolute; z-index: 2; pointer-events: none; width: max-content; max-width: 260px; padding: 9px 11px; border-radius: 9px;
+  background: rgba(19,29,50,.96); border: 1px solid rgba(148,163,184,.3); color: #f8fafc; font-size: 12.5px; line-height: 1.5; }
+.lq-tip b { display: block; margin-bottom: 3px; font-size: 13px; }
+.lq-tip div { display: flex; justify-content: space-between; gap: 14px; }
+.lq-tip div span:first-child { color: #b6c2d6; }
+.lq-msg[hidden], .lq-tip[hidden] { display: none; }
+.lq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.lq-scale { display: inline-flex; align-items: center; gap: 8px; }
+.lq-scale .num { white-space: nowrap; }
+.lq-scale i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725); }
+.lq-key { display: inline-flex; align-items: center; gap: 6px; }
+.lq-key i { width: 10px; height: 10px; border-radius: 2px; }
+.lq-status { min-height: 1.6em; }
+.lq .note { margin-top: 10px; }
+@media (min-width: 1100px) {
+  .lq-arts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .lq-arts > * { max-width: none; }
+}
+@media (max-width: 899px) {
+  .lq-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .lq .seg .chip { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  /* coin and period, then the map at once; the rest of the controls and the figures under it */
+  .lq { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .lq-bar { display: contents; }
+  .lq-g:nth-child(-n+2) > .lab { display: none; }
+  .lq-g:nth-child(-n+2) .chip { padding: 6px 4px; }
+  .lq-plot { order: 1; }
+  .lq-foot { order: 2; margin: 0; }
+  .lq-g:nth-child(n+3) { order: 3; }
+  .lq-tiles { order: 4; margin: 0; }
+  .lq .note { order: 5; margin: 0; }
+  .lq-g { width: 100%; }
+  .lq-g .seg { flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .lq-g .seg .chip { flex: 1 0 auto; }
+  .lq-g > .lab { width: 64px; }
+  .lq-plot { height: 440px; margin: 0 -12px; border-radius: 0; }
+  .lq-key { display: none; }
+}

@@ -10,6 +10,7 @@
 //!   scripts/site_src/hero.html      home hero
 //!   scripts/site_src/features.html  Wyckdelta Chart features
 //!   scripts/site_src/hoc/<slug>.html  the knowledge library, one lesson per file (see hoc.rs)
+//!   scripts/site_src/liqmap.html    the liquidation heatmap, drawn by site/liqmap.js
 //!   scripts/site_src/final.html     closing call to action
 //!   scripts/site_src/footer.html    footer
 //!   this file                       navigation, page list, page text (articles)
@@ -129,6 +130,7 @@ const NAV: &[Sec] = &[
         ("S&P 500 · Nasdaq", "/thi-truong/chung-khoan-my/", "Vị thế quỹ lớn ES, NQ"),
         ("Dầu WTI", "/thi-truong/dau/", "COT, tồn kho EIA"),
         ("Crypto", "/thi-truong/crypto/", "Giá, tâm lý, vị thế CME"),
+        ("Heatmap thanh lý", "/thi-truong/heatmap-thanh-ly/", "BTC, ETH, SOL: vùng thanh lý ước tính"),
     ]),
     ("vi-the", "Vị thế", "/vi-the/", "position", &[
         ("Tổng quan", "/vi-the/", "Ai đang nắm giữ gì"),
@@ -442,6 +444,21 @@ fn art(key: &str) -> String {
             "Chỉ số Sợ hãi &amp; Tham lam gộp biến động, khối lượng, mạng xã hội và tỷ trọng Bitcoin thành một con số 0–100.",
             "Vị thế COT của Bitcoin, Ether lấy từ hợp đồng tương lai trên CME.",
         ]),
+        "liqmap" => ("Đọc heatmap thanh lý thế nào", &[
+            "Người dùng đòn bẩy bị sàn đóng vị thế khi giá đi ngược tới một mức nhất định. <b>Short</b> bị thanh lý ở phía trên giá, <b>long</b> ở phía dưới.",
+            "Ô càng <b>sáng (vàng)</b> thì càng nhiều vị thế ước tính có thể bị thanh lý ở vùng giá đó; ô tối là ít. Độ sáng so với ô lớn nhất đang hiện, nên đổi coin, thời gian, vùng giá hay đòn bẩy thì thang màu cũng đổi.",
+            "Giá chạy qua vùng nào thì vùng đó biến mất ngay từ nến đó. Dải kéo dài tới mép phải là vùng giá chưa chạm tới.",
+            "Trên máy tính, cột bên phải là phần còn lại lúc này: đỏ là short, xanh là long.",
+            "Vùng sáng cho biết nơi có thể có nhiều lệnh đóng bắt buộc nếu giá tới đó. Nó không cho biết giá có tới đó hay không.",
+        ]),
+        "liqmap-cach-tinh" => ("Cách tính và giới hạn", &[
+            "Trình duyệt của bạn lấy nến và <b>Open Interest</b> công khai của Binance và Bybit; Wyckdelta không nhận hay lưu dữ liệu này.",
+            "Mỗi khi Open Interest tăng, phần tăng được coi là vị thế mới mở trong biên giá của nến đó, chia đều cho các mức đòn bẩy đang chọn, rồi suy ra giá thanh lý với ký quỹ duy trì 0,5%.",
+            "Open Interest giảm thì các vị thế cũ giảm theo cùng tỷ lệ.",
+            "Không sàn nào công bố đòn bẩy và giá vào của từng người, nên mọi heatmap thanh lý đều là ước tính. Số USDT chỉ nên dùng để so các vùng với nhau.",
+            "Chúng tôi đã đối chiếu 30 ngày với thanh lý thật của BTC, ETH và SOL: giá chạy qua các vùng này thường đi cùng nhiều thanh lý hơn, nhưng phần lớn là do giá chạy mạnh. Đừng dùng riêng công cụ này để vào lệnh.",
+            "Trang chỉ lấy 30 ngày Open Interest gần nhất, nên ở mục 30 ngày phần đầu bên trái còn ít vị thế.",
+        ]),
         _ => panic!("no ART text for {key}"),
     };
     article(title, &(ul(items) + DISCLAIMER))
@@ -621,6 +638,12 @@ fn pages() -> Vec<Page> {
         asset_page("/thi-truong/crypto/", "Crypto hôm nay", "Crypto · BTC, ETH",
             "Giá, chỉ số Sợ hãi & Tham lam và vị thế quỹ lớn trên hợp đồng Bitcoin, Ether của CME.",
             "BTC ETH", "CRYPTO", vec![full("crypto"), card_with("cot", two)]),
+        p("/thi-truong/heatmap-thanh-ly/", "thi-truong", "Heatmap thanh lý crypto (ước tính): BTC, ETH, SOL", "Heatmap thanh lý crypto",
+            "Vùng giá mà vị thế đòn bẩy BTC, ETH, SOL, XRP, BNB, DOGE có thể bị thanh lý, ước tính từ Open Interest của Binance và Bybit. Miễn phí, cập nhật mỗi phút.",
+            read("liqmap.html").trim_end().to_string() + "\n<div class=\"lq-arts\">" + &art("liqmap") + &art("liqmap-cach-tinh") + "</div>"
+                + &related(&[("Crypto", "/thi-truong/crypto/", "Giá, tâm lý, vị thế CME"), ("Tin tức crypto", "/tin-tuc/crypto/", "Tin mới nhất"),
+                             ("Wyckdelta Chart bản Free", "https://fchart.wyckdelta.com/", "Biểu đồ crypto ngay trên trình duyệt")]))
+            .intro("Vùng giá mà vị thế đòn bẩy có thể bị thanh lý, ước tính từ Open Interest của Binance và Bybit. Miễn phí, cập nhật mỗi phút.").no_data(),
         // ---- Vị thế
         p("/vi-the/", "vi-the", "Vị thế quỹ lớn", "Vị thế: ai đang nắm giữ gì",
             "Báo cáo COT của CFTC, ba nhóm trên sàn hàng hoá và quỹ vàng GLD.",
@@ -733,6 +756,8 @@ struct Ver {
     i18n: String,
     assist: String,
     hoc_tools: String,
+    liq_js: String,
+    liq_css: String,
 }
 
 /// JSON-LD structured data for search engines (public information only; never includes prices, internal feeds, or VIP data).
@@ -874,6 +899,11 @@ fn page(p: &Page, v: &Ver) -> String {
     } else {
         String::new()
     };
+    let (liq_css_tag, liq_js_tag) = if p.body.contains("data-liqmap") {
+        (format!("\n<link rel=\"stylesheet\" href=\"/liqmap.css?v={}\">", v.liq_css), format!("\n<script type=\"module\" src=\"/liqmap.js?v={}\"></script>", v.liq_js))
+    } else {
+        (String::new(), String::new())
+    };
     let menu = svg("menu");
     let search = svg("search");
     let topnav = topnav(cat);
@@ -908,7 +938,7 @@ fn page(p: &Page, v: &Ver) -> String {
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/app.css?v={v_css}">
+<link rel="stylesheet" href="/app.css?v={v_css}">{liq_css_tag}
 </head>
 <body{body_attrs}>
 <!-- generated by tools/build-pages: edit scripts/site_src/ or tools/build-pages/src/main.rs, not this file -->
@@ -1028,7 +1058,7 @@ fn page(p: &Page, v: &Ver) -> String {
     parts.push(format!(
         r#"</div>
 
-<script type="module" src="/app.js?v={v_js}"></script>{hoc_tools_tag}
+<script type="module" src="/app.js?v={v_js}"></script>{hoc_tools_tag}{liq_js_tag}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5df5afcbbd9046bf8af0256168f49f57"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -1055,6 +1085,8 @@ fn build() -> Vec<(PathBuf, String)> {
         i18n: ver(&["i18n.js"]),
         assist: ver(&["assist.js"]),
         hoc_tools: ver(&["hoc-tools.js"]),
+        liq_js: ver(&["liqmap.js"]),
+        liq_css: ver(&["liqmap.css"]),
     };
     let pg = pages();
     let mut out: Vec<(PathBuf, String)> = pg.iter().map(|p| (out_path(&p.path), page(p, &v))).collect();

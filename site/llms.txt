@@ -29,6 +29,7 @@
 - [S&P 500 và Nasdaq 100 hôm nay](https://wyckdelta.com/thi-truong/chung-khoan-my/): Vị thế quỹ lớn trên hợp đồng ES, NQ, lợi suất Mỹ và lịch tin trong tuần.
 - [Dầu WTI (CL) hôm nay](https://wyckdelta.com/thi-truong/dau/): Quỹ lớn, ba nhóm trên sàn và tồn kho dầu Mỹ của EIA.
 - [Crypto hôm nay](https://wyckdelta.com/thi-truong/crypto/): Giá, chỉ số Sợ hãi & Tham lam và vị thế quỹ lớn trên hợp đồng Bitcoin, Ether của CME.
+- [Heatmap thanh lý crypto (ước tính): BTC, ETH, SOL](https://wyckdelta.com/thi-truong/heatmap-thanh-ly/): Vùng giá mà vị thế đòn bẩy BTC, ETH, SOL, XRP, BNB, DOGE có thể bị thanh lý, ước tính từ Open Interest của Binance và Bybit. Miễn phí, cập nhật mỗi phút.
 - [Vị thế quỹ lớn](https://wyckdelta.com/vi-the/): Báo cáo COT của CFTC, ba nhóm trên sàn hàng hoá và quỹ vàng GLD.
 - [Quỹ lớn đang nghiêng về đâu (COT)](https://wyckdelta.com/vi-the/cot/): Vị thế ròng 52 tuần và COT Index của Vàng, S&P 500, Nasdaq, Dầu, Bitcoin, Ether.
 - [Ai đang mua, ai đang bán (Vàng, Dầu)](https://wyckdelta.com/vi-the/ai-mua-ai-ban/): Quỹ đầu cơ, nhà sản xuất và ngân hàng trên sàn Vàng và Dầu, theo báo cáo Disaggregated của CFTC.

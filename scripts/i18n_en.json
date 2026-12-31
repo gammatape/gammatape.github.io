@@ -1206,5 +1206,11 @@
  "Lý thuyết cơ bản về Wyckoff, Volume Profile, Market Profile, order flow, GEX và COT, viết lại dễ hiểu kèm nguồn gốc.": "The basic theory of Wyckoff, Volume Profile, Market Profile, order flow, GEX and COT, explained plainly with the original sources.",
  "Mở bản Free · crypto": "Open Free version · crypto",
  "Footprint vàng perp 1 phút trên Wyckdelta Chart bản Free: số bán và số mua ở từng mức giá": "1-minute gold perp footprint on Wyckdelta Chart Free: sell and buy volume at every price",
- "Ảnh Wyckdelta Chart, vuốt ngang để xem thêm": "Wyckdelta Chart screenshots, swipe sideways for more"
+ "Ảnh Wyckdelta Chart, vuốt ngang để xem thêm": "Wyckdelta Chart screenshots, swipe sideways for more",
+ "Heatmap thanh lý crypto (ước tính): BTC, ETH, SOL · Wyckdelta": "Crypto liquidation heatmap (estimated): BTC, ETH, SOL · Wyckdelta",
+ "Heatmap thanh lý ước tính": "Estimated liquidation heatmap",
+ "Khoảng thời gian": "Period",
+ "Mức đòn bẩy được tính": "Leverage tiers counted",
+ "Độ rộng vùng giá": "Price range width",
+ "Vùng giá mà vị thế đòn bẩy BTC, ETH, SOL, XRP, BNB, DOGE có thể bị thanh lý, ước tính từ Open Interest của Binance và Bybit. Miễn phí, cập nhật mỗi phút.": "Price zones where leveraged BTC, ETH, SOL, XRP, BNB, DOGE positions could be liquidated, estimated from Binance and Bybit open interest. Free, updated every minute."
 }
