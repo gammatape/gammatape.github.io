@@ -43,9 +43,10 @@ def last_weeks(rows, weeks, day=lambda r: r["d"]):
 
 def next_report(last):
     """Lúc (UTC) sớm nhất có báo cáo sau báo cáo chốt ngày `last`: số thứ Hai ra thứ Tư, số thứ Tư ra thứ Sáu, 15:30 giờ New York.
+    Thứ Hai nghỉ lễ thì số chốt dời sang thứ Ba, kỳ sau vẫn là thứ Sáu tuần đó.
     Ngày lễ làm lịch lùi 1–2 ngày: khi đó cứ mỗi lần chạy lại thử tới khi có."""
     d = date.fromisoformat(last)
-    return datetime(d.year, d.month, d.day, 19, 30, tzinfo=timezone.utc) + timedelta(days=7 if d.weekday() == 2 else 4)
+    return datetime(d.year, d.month, d.day, 19, 30, tzinfo=timezone.utc) + timedelta(days={1: 3, 2: 7, 3: 6, 4: 5}.get(d.weekday(), 4))
 
 
 def cot_index(window):
@@ -68,6 +69,8 @@ def get_cot(prev):
         try:
             z = zipfile.ZipFile(io.BytesIO(fetch(COT_URL.format(year=year), timeout=60)))
         except Exception:
+            if year < this_year or date.today().month > 1:
+                raise   # thiếu một năm thì 52 / 156 tuần sai: báo lỗi để giữ bản cũ
             continue  # đầu tháng Một file của năm mới chưa có; thiếu hết thì báo lỗi ở dưới
         text = z.read(z.namelist()[0]).decode("latin-1")
         for r in csv.DictReader(io.StringIO(text)):
@@ -122,10 +125,12 @@ def get_flows(prev):
     codes = {ASSETS[k]["code"]: k for k in FLOW_ASSETS}
     rows = {k: {} for k in FLOW_ASSETS}
     this_year = date.today().year
-    for year in (this_year - 1, this_year):
+    for year in range(this_year - (2 if date.today().month == 1 else 1), this_year + 1):   # tháng Một: 52 tuần còn chạm năm kia
         try:
             z = zipfile.ZipFile(io.BytesIO(fetch(DISAGG_URL.format(year=year), timeout=60)))
         except Exception:
+            if year < this_year or date.today().month > 1:
+                raise   # thiếu một năm thì 52 / 156 tuần sai: báo lỗi để giữ bản cũ
             continue  # đầu tháng Một file của năm mới chưa có; thiếu hết thì báo lỗi ở dưới
         for r in csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode("latin-1"))):
             key = codes.get(r["CFTC_Contract_Market_Code"].strip())
@@ -181,16 +186,16 @@ def get_eia(prev=None):
     old = date.fromisoformat(prev["week"]) if prev else None
     if old and datetime.now(timezone.utc) < datetime(old.year, old.month, old.day, 14, 30, tzinfo=timezone.utc) + timedelta(days=12):
         return prev
-    week, out = None, []
-    for label, series in EIA_ROWS:
+    weeks = []
+    for _, series in EIA_ROWS:
         w = eia_weeks(fetch(EIA_URL.format(series=series), ua="Python-urllib").decode("latin-1"))
         if not w:
             raise ValueError(f"Không đọc được trang EIA {series}")
-        if week is None:
-            week = max(w)
-            if old and week <= old:   # tới giờ nhưng EIA chưa cập nhật
-                return prev
-        # các chuỗi phải cùng một tuần: thiếu thì báo lỗi, lần chạy sau thử lại
+        if old and max(w) <= old:   # tới giờ nhưng EIA chưa cập nhật đủ bốn chuỗi: lần chạy sau thử lại
+            return prev
+        weeks.append(w)
+    week, out = min(max(w) for w in weeks), []   # tuần mới nhất mà cả bốn chuỗi cùng có
+    for (label, _), w in zip(EIA_ROWS, weeks):
         cur, before = w[week], w[week - timedelta(weeks=1)]
         out.append({"name": label, "value": cur, "change": round(cur - before, 3),
                     "year_ago": w.get(week - timedelta(weeks=52)), "unit": "triệu thùng"})

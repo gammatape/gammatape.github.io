@@ -269,7 +269,7 @@ function renderEia() {
     add(s, "text", { class: "lbl", x: r.change < 0 ? x0 - 6 : x0 + w + 6, y: by + 12, "text-anchor": r.change < 0 ? "end" : "start" }, signed(r.change, 1) + I18N.t(" tr", " M"));
     const hit = add(s, "rect", { x: 0, y: top, width: W, height: rowH, fill: "transparent" });
     hit.addEventListener("pointerenter", () => tip.show(cx / W * box.clientWidth, by / H * box.clientHeight,
-      `${r.name}<br>Hiện tại <b>${fmtN(r.value, 1)}</b> triệu thùng<br>Tuần <b>${signed(r.change, 1)}</b> · năm trước ${fmtN(r.year_ago, 1)}`));
+      `${r.name}<br>Hiện tại <b>${fmtN(r.value, 1)}</b> triệu thùng<br>Tuần <b>${signed(r.change, 1)}</b> · năm trước ${r.year_ago == null ? "–" : fmtN(r.year_ago, 1)}`));
     hit.addEventListener("pointerleave", () => tip.hide());
   });
 }

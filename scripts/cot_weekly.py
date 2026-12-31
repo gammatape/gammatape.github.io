@@ -110,7 +110,7 @@ def chart(L, s):
         x, y0, y1 = l + i * step, y(max(v, 0)), y(min(v, 0))
         o.append(f'<rect x="{x + 1.5:.1f}" y="{y0:.1f}" width="{step - 3:.1f}" height="{max(1, y1 - y0):.1f}" rx="1.5" fill="{"var(--gold)" if i == len(ys) - 1 else "var(--muted)"}"'
                  f'{"" if i == len(ys) - 1 else " opacity=\".45\""}><title>{L.day(d)}: {L.num(v)}</title></rect>')
-        if d[:7] != last and int(d[5:7]) % 2 == 1 and i < len(ys) - 2:
+        if d[:7] != last and int(d[5:7]) % 2 == 1 and x < W - r - 48:
             o.append(f'<text x="{x:.1f}" y="{H - 10}" fill="var(--muted)">{int(d[5:7])}/{d[:4]}</text>')
         last = d[:7]
     return "".join(o) + "</svg>"

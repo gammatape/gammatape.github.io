@@ -354,7 +354,7 @@ fn watch(assets: &str) -> String {
             "<b>Mùa báo cáo lợi nhuận</b> của các công ty lớn nhóm công nghệ chi phối Nasdaq 100.",
         ]),
         "CL" => ("Điều cần theo dõi với Dầu WTI", &[
-            "<b>Tồn kho dầu thô EIA</b> (thứ Tư, khoảng 21:30 giờ VN): giảm thường được đọc là cầu mạnh; số liệu API tối thứ Ba đi trước.",
+            "<b>Tồn kho dầu thô EIA</b> (thứ Tư, 21:30 hoặc 22:30 giờ VN tuỳ mùa): giảm thường được đọc là cầu mạnh; số liệu API tối thứ Ba đi trước.",
             "<b>Xăng và dầu chưng cất</b>: tồn kho sản phẩm cho biết nhu cầu tiêu dùng cuối cùng.",
             "<b>Quyết định sản lượng của OPEC+</b> và tin địa chính trị ở vùng sản xuất.",
             "<b>Quỹ đầu cơ (Managed Money)</b>: vị thế ròng đổi chiều nhanh thường đi cùng các nhịp giá mạnh.",
@@ -414,7 +414,7 @@ fn art(key: &str) -> String {
             "<b>EFFR</b>: lãi suất qua đêm thực tế giữa các ngân hàng, bám sát biên lãi suất Fed đặt ra.",
         ]),
         "eia" => ("Đọc báo cáo tồn kho EIA", &[
-            "EIA công bố thứ Tư (khoảng 21:30 giờ VN, lệch một giờ theo giờ mùa ở Mỹ) cho tuần kết thúc thứ Sáu trước đó.",
+            "EIA công bố thứ Tư (21:30 giờ VN khi Mỹ vào giờ mùa hè, 22:30 khi giờ mùa đông) cho tuần kết thúc thứ Sáu trước đó.",
             "So sánh với dự báo của thị trường quan trọng hơn con số tuyệt đối.",
             "Tồn kho dầu thô ở Cushing (điểm giao WTI) ảnh hưởng trực tiếp tới giá hợp đồng WTI.",
             "Tồn kho xăng giảm vào mùa lái xe (hè ở Mỹ) là chuyện thường; cần so với cùng kỳ năm trước.",
@@ -666,7 +666,7 @@ fn pages() -> Vec<Page> {
             "Dầu thô, xăng, dầu chưng cất và Cushing theo báo cáo EIA hằng tuần.",
             grid(&[full("eia")]) + &art("eia") + &related(&[("Dầu WTI", "/thi-truong/dau/", "Mọi số liệu về dầu"),
                                                           ("Tin dầu", "/tin-tuc/dau/", "Tin mới nhất")]))
-            .intro("Báo cáo EIA hằng tuần, thứ Tư khoảng 21:30 giờ VN.").kicker("Vĩ mô"),
+            .intro("Báo cáo EIA hằng tuần, thứ Tư 21:30 hoặc 22:30 giờ VN tuỳ mùa.").kicker("Vĩ mô"),
         // ---- Tin tức
         news_page("/tin-tuc/", "Tin thị trường", "Tin tức", "Tin về Vàng, chứng khoán Mỹ, dầu, crypto, Fed. Chỉ hiện tiêu đề và link về bài gốc.", ""),
         news_page("/tin-tuc/vang/", "Tin vàng", "Tin vàng", "Tin mới nhất về vàng từ các trang tin tài chính.", "GC"),
