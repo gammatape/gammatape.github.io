@@ -84,7 +84,7 @@ function renderFour() {
       el("span", { className: "t" }, el("span", {}, el("b", { textContent: k }), " ", el("span", { className: "n", textContent: SHORTNAME[k] })),
         el("span", { className: "bias " + c, textContent: label })),
       el("span", { className: "v num " + cls(a.net), textContent: signed(a.net) }),
-      el("span", { className: "s" }, "hợp đồng ròng · tuần ", el("b", { className: "num " + cls(a.change), textContent: signed(a.change) })),
+      el("span", { className: "s" }, I18N.t("hợp đồng ròng · so kỳ trước ", "net contracts · vs prior report "), el("b", { className: "num " + cls(a.change), textContent: signed(a.change) })),
       el("span", { className: "chart" }),
       el("span", { className: "zone" }, el("span", { textContent: "COT" }), el("span", { className: "zbar" }, el("i", { style: `left:${a.index26}%` })),
         el("b", { className: "num", textContent: a.index26 })));
@@ -234,9 +234,9 @@ function renderFlows() {
   if (!keys.length) { $("flows").hidden = true; return; }
   if (!keys.includes(state.flow)) state.flow = keys[0];
   chipGroup($("flow-asset"), Object.fromEntries(keys.map(k => [k, `${k} · ${SHORTNAME[k]}`])), k => k === state.flow, k => { state.flow = k; save(); renderFlows(); });
-  const a = f.assets[state.flow], wk = d => "Tuần " + vnDate(new Date(d + "T12:00:00Z"));
+  const a = f.assets[state.flow], wk = d => I18N.t("Số chốt ", "As of ") + vnDate(new Date(d + "T12:00:00Z"));
   const stat = (k, v, chg) => el("div", { className: "stat" }, el("div", { className: "k", textContent: k }),
-    el("div", { className: "v num " + cls(v) }, signed(v), el("small", { className: "num " + cls(chg), textContent: " " + signed(chg) + I18N.t(" tuần", " w/w") })));
+    el("div", { className: "v num " + cls(v) }, signed(v), el("small", { className: "num " + cls(chg), textContent: " " + signed(chg) + I18N.t(" so kỳ trước", " vs prior report") })));
   $("flow-stats").replaceChildren(stat("Quỹ đầu cơ", a.mm, a.mm_change), stat("Nhà sản xuất, thương nhân", a.prod, a.prod_change), stat("Ngân hàng (swap)", a.swap, a.swap_change));
   const h = a.history, chg = h.slice(1).map((r, i) => ({ v: r.mm - h[i].mm, label: wk(r.d), short: vnDate(new Date(r.d + "T12:00:00Z"), { day: "2-digit", month: "2-digit" }) })).slice(-26);
   divergingBars($("flow-change"), chg, { unit: "hợp đồng", digits: 0, h: 190 });
@@ -249,7 +249,7 @@ function renderEia() {
   if (!$("eia-chart")) return;
   const eia = market?.eia;
   if (!eia) { $("eia-chart").replaceChildren(el("div", { className: "empty", textContent: "Chưa có dữ liệu EIA." })); return; }
-  $("eia-badge").textContent = `Tuần đến ${vnDate(new Date(eia.week + "T12:00:00Z"))}`; $("eia-badge").className = "badge ok";
+  $("eia-badge").textContent = I18N.t("Tuần đến ", "Week ending ") + vnDate(new Date(eia.week + "T12:00:00Z")); $("eia-badge").className = "badge ok";
   const c = eia.rows[0];
   $("eia-sum").replaceChildren(el("p", { className: "summary " + cls(-c.change) },
     el("b", { className: "num", textContent: I18N.en
@@ -752,12 +752,12 @@ function renderHome(g, now) {
   }
   const gc = market.cot?.assets?.GC;
   if (gc) {
-    const hs = gc.history.slice(-52).map(x => x.net), lo = Math.min(...hs), hi = Math.max(...hs), pos = hi > lo ? Math.round((gc.net - lo) / (hi - lo) * 100) : 50;
+    const hs = gc.history.map(x => x.net), lo = Math.min(...hs), hi = Math.max(...hs), pos = hi > lo ? Math.round((gc.net - lo) / (hi - lo) * 100) : 50;
     const z = pos <= 20 ? I18N.t("vùng thấp", "low end") : pos >= 80 ? I18N.t("vùng cao", "high end") : I18N.t("giữa vùng", "mid-range");
     kpi($("kp-cot"), I18N.t("Quỹ lớn Vàng (COT)", "Large funds, gold (COT)"), "CFTC", signed(gc.net) + I18N.t(" HĐ", " contracts"), "num " + cls(gc.net),
       `${I18N.t("Vị trí trong 52 tuần: ", "Place in 52 weeks: ")}${pos}% · ${z}`);
     $("hm-l-cot").textContent = I18N.t("Quỹ lớn đang ", "Large funds are net ") + (gc.net >= 0 ? I18N.t("mua ròng ", "long ") : I18N.t("bán ròng ", "short ")) + fmtN(Math.abs(gc.net))
-      + I18N.t(" hợp đồng vàng, đổi ", " gold contracts, ") + signed(gc.change) + I18N.t(" trong tuần báo cáo.", " in the report week.");
+      + I18N.t(" hợp đồng vàng, đổi ", " gold contracts, ") + signed(gc.change) + I18N.t(" so với báo cáo trước.", " since the previous report.");
   }
   const gld = market.gld;
   if (gld?.tonnes) $("hm-l-gld").textContent = I18N.t("Quỹ GLD giữ ", "GLD holds ") + fmtN(gld.tonnes, 2) + I18N.t(" tấn vàng, đổi ", " tonnes of gold, ") + signed(gld.w1, 2)

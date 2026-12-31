@@ -11,9 +11,9 @@ OUT = ROOT / "site" / "data"
 UA = "Mozilla/5.0 (compatible; MachThiTruong/1.0)"
 
 
-def fetch(url, timeout=30, tries=3):
+def fetch(url, timeout=30, tries=3, ua=UA):
     """Tải URL, thử lại tối đa 3 lần khi lỗi mạng hoặc máy chủ tạm lỗi."""
-    req = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    req = Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
     for i in range(tries):
         try:
             with urlopen(req, timeout=timeout) as r:

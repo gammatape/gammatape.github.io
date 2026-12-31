@@ -14,6 +14,7 @@ import csv
 import functools
 import io
 import json
+import re
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 
@@ -153,35 +154,47 @@ def get_flows(prev):
 
 
 # ---------------------------------------------------------------- EIA ----
-EIA_URL = "https://ir.eia.gov/wpsr/table1.csv"
-EIA_ROWS = [  # (nhãn hiển thị, đầu dòng trong file EIA)
-    ("Dầu thô thương mại (không gồm SPR)", "Commercial (Excluding SPR)"),
-    ("Kho dự trữ chiến lược (SPR)", "Strategic Petroleum Reserve"),
-    ("Xăng", "Total Motor Gasoline"),
-    ("Dầu chưng cất (diesel, dầu sưởi)", "Distillate Fuel Oil"),
+# Từ 09/12/2026 EIA bỏ bảng table1.csv; đọc trang lịch sử công khai của từng chuỗi (robots.txt cho phép, không cần khoá API).
+# www.eia.gov từ chối tên máy khách kiểu "Mozilla/5.0 (compatible; ...)", nên gọi bằng đúng tên thư viện Python.
+EIA_URL = "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s={series}&f=W"
+EIA_ROWS = [  # (nhãn hiển thị, mã chuỗi của EIA, nghìn thùng)
+    ("Dầu thô thương mại (không gồm SPR)", "WCESTUS1"),
+    ("Kho dự trữ chiến lược (SPR)", "WCSSTUS1"),
+    ("Xăng", "WGTSTUS1"),
+    ("Dầu chưng cất (diesel, dầu sưởi)", "WDISTUS1"),
 ]
 
 
-def num(s):
-    return float(s.replace(",", "").strip() or 0)
+def eia_weeks(page):
+    """{ngày chốt: triệu thùng}. Mỗi dòng của trang là một tháng: ô B6 "2026-Dec", rồi từng cặp B5 "12/25", B3 "428,269"."""
+    out = {}
+    for row in page.split("<td class='B6'>")[1:]:
+        year = re.match(r"(?:&nbsp;|\s)*(\d{4})-", row)
+        if year:
+            for m, d, v in re.findall(r"<td class='B5'>(\d\d)/(\d\d)&nbsp;</td>\s*<td class='B3'>([\d,]+)", row.split("</tr>")[0]):
+                out[date(int(year[1]), int(m), int(d))] = int(v.replace(",", "")) / 1000
+    return out
 
 
-def get_eia():
-    text = fetch(EIA_URL).decode("latin-1").replace("\x1a", "")
-    rows = list(csv.reader(io.StringIO(text)))
-    head = rows[0]  # "STUB_1", tuần này, tuần trước, chênh lệch, %, cùng kỳ năm trước, ...
-    week = datetime.strptime(head[1], "%m/%d/%y").date().isoformat()
-    out = []
-    for label, stub in EIA_ROWS:
-        r = next((r for r in rows if r and r[0].strip().startswith(stub)), None)
-        if not r:
-            continue
-        cur, prev = num(r[1]), num(r[2])
-        out.append({"name": label, "value": cur, "change": round(cur - prev, 3),
-                    "year_ago": num(r[5]), "unit": "triệu thùng"})
-    if not out:
-        raise ValueError("Không đọc được bảng EIA")
-    return {"week": week, "rows": out}
+def get_eia(prev=None):
+    """Số chốt thứ Sáu ra thứ Tư tuần sau, 10:30 giờ New York (ngày lễ lùi 1–2 ngày): chưa tới giờ thì dùng lại bản cũ."""
+    old = date.fromisoformat(prev["week"]) if prev else None
+    if old and datetime.now(timezone.utc) < datetime(old.year, old.month, old.day, 14, 30, tzinfo=timezone.utc) + timedelta(days=12):
+        return prev
+    week, out = None, []
+    for label, series in EIA_ROWS:
+        w = eia_weeks(fetch(EIA_URL.format(series=series), ua="Python-urllib").decode("latin-1"))
+        if not w:
+            raise ValueError(f"Không đọc được trang EIA {series}")
+        if week is None:
+            week = max(w)
+            if old and week <= old:   # tới giờ nhưng EIA chưa cập nhật
+                return prev
+        # các chuỗi phải cùng một tuần: thiếu thì báo lỗi, lần chạy sau thử lại
+        cur, before = w[week], w[week - timedelta(weeks=1)]
+        out.append({"name": label, "value": cur, "change": round(cur - before, 3),
+                    "year_ago": w.get(week - timedelta(weeks=52)), "unit": "triệu thùng"})
+    return {"week": week.isoformat(), "rows": out}
 
 
 # -------------------------------------------------------------- Vĩ mô ----
@@ -562,8 +575,8 @@ def scenarios(cot, macro, eia, gld=None):
                     f"Large funds are mid-range (COT Index {i}), not extreme.")
             if c["change"]:
                 way, way_en = ("tăng", "rose") if c["change"] > 0 else ("giảm", "fell")
-                add(f"Tuần qua vị thế ròng {way} {abs(c['change']):,} hợp đồng.".replace(",", "."),
-                    f"Last week the net position {way_en} by {abs(c['change']):,} contracts.")
+                add(f"So với báo cáo trước, vị thế ròng {way} {abs(c['change']):,} hợp đồng.".replace(",", "."),
+                    f"Since the previous report the net position {way_en} by {abs(c['change']):,} contracts.")
         moved = lambda sign: [m for m in macro if m["impact"].get(key) == sign]
         word = lambda m: f"{m['short']} {'tăng' if m['change'] > 0 else 'giảm'}"
         word_en = lambda m: f"{m.get('short_en', m['short'])} {'up' if m['change'] > 0 else 'down'}"
@@ -599,7 +612,7 @@ def scenarios(cot, macro, eia, gld=None):
 def main():
     prev = previous_json("market.json") or {}
     data = {"updated": datetime.now(timezone.utc).isoformat(), "errors": {}}
-    for name, fn in (("cot", lambda: get_cot(prev)), ("flows", lambda: get_flows(prev)), ("eia", get_eia),
+    for name, fn in (("cot", lambda: get_cot(prev)), ("flows", lambda: get_flows(prev)), ("eia", lambda: get_eia(prev.get("eia"))),
                      ("macro", get_macro), ("curve", get_curve), ("crypto", get_crypto), ("gld", lambda: get_gld(prev)),
                      ("vn", lambda: get_vn(prev.get("vn"))), ("fomc", get_fomc)):
         try:
