@@ -213,7 +213,12 @@ def treasury(kind):
     """Trả về danh sách (ngày, {kỳ hạn: lợi suất}) từ mới đến cũ: cả năm nay, thêm năm trước nếu năm nay chưa đủ 30 phiên."""
     series = []
     for year in (date.today().year, date.today().year - 1):
-        text = fetch(TREASURY.format(year=year, kind=kind)).decode("utf-8-sig")
+        try:
+            text = fetch(TREASURY.format(year=year, kind=kind)).decode("utf-8-sig")
+        except Exception:
+            if year < date.today().year or date.today().month > 1:
+                raise
+            continue   # file năm mới chỉ có sau phiên giao dịch đầu tiên của tháng Một
         for r in csv.DictReader(io.StringIO(text)):
             d = datetime.strptime(r.pop("Date"), "%m/%d/%Y").date()
             series.append((d, {k.strip().upper(): float(v) for k, v in r.items() if v}))
