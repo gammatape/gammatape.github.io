@@ -38,6 +38,16 @@
   <h3>Profile gộp nhiều phiên (composite)</h3>
   <p>Ngoài profile từng phiên, có thể gộp nhiều phiên liền nhau thành một <b>profile gộp (composite profile)</b>. Cách thường gặp: chọn chuỗi phiên có vùng giá trị chồng lên nhau, tức là giá đã xoay quanh cùng một khu vực trong nhiều ngày, rồi cộng khối lượng (hoặc TPO) của chúng thành một profile. POC, VAH và VAL của profile gộp vẽ ra một vùng cân bằng nhiều ngày theo một quy tắc cố định, thay cho việc khoanh vùng bằng mắt. Một số phần mềm biểu đồ có sẵn lệnh gộp các profile liền kề thành một.</p>
   <p>Theo lý thuyết đấu giá, thị trường đổi qua lại giữa <b>cân bằng</b> (giá xoay trong vùng mà hai bên cùng chấp nhận) và <b>mất cân bằng</b> (giá rời vùng để tìm giá trị mới). Profile gộp mô tả vùng cân bằng lớn đó: nó cho biết vị trí, không tự nó cho biết hướng. Giá chỉ được coi là đã quay lại vùng khi nến đóng cửa bên trong; râu chọc vào rồi rút ra chỉ là kiểm tra mép từ bên ngoài. Ý "giá quay lại vùng thì sẽ xoay sang mép bên kia" thường được nhắc tới, nhưng không nên coi là quy luật chắc chắn.</p>
+  <h3>Vì sao cùng một phiên mà VAH, VAL và POC ở hai nơi lại khác nhau?</h3>
+  <p>Mở cùng một sản phẩm, cùng một ngày ở hai biểu đồ, bạn có thể thấy VAH, VAL hay POC không trùng nhau. Đó thường không phải lỗi: Volume Profile không có một bộ cài đặt duy nhất, và khác một trong năm điểm dưới đây là các mức có thể đổi chỗ:</p>
+  <ul>
+    <li><b>Khung phiên:</b> tính cả phiên gần 24 giờ (có phiên đêm) hay chỉ giờ giao dịch chính, ví dụ giờ Mỹ.</li>
+    <li><b>Khối lượng hay thời gian (TPO):</b> Volume Profile cộng khối lượng khớp ở từng mức giá, còn Market Profile (TPO) đếm số khoảng thời gian giá có mặt ở mức đó. Giá đứng lâu ở một mức chưa chắc đã khớp nhiều ở đó.</li>
+    <li><b>Cỡ hàng giá:</b> mỗi hàng của profile có thể gộp một hay nhiều bước giá (tick). Nếu profile có hai đỉnh gần bằng nhau, chỉ đổi cỡ hàng cũng có thể làm POC nhảy từ đỉnh này sang đỉnh kia.</li>
+    <li><b>Tỉ lệ vùng giá trị:</b> phổ biến là 70 %, có nơi dùng 68 % (sát một độ lệch chuẩn hơn), nên vùng hẹp hơn một chút.</li>
+    <li><b>Cách nở vùng giá trị:</b> từ POC nở dần ra hai phía, có nơi so từng hàng, có nơi so từng cặp hai hàng; có nơi dừng trước khi vượt tỉ lệ, có nơi dừng khi đã đạt hoặc hơi vượt.</li>
+  </ul>
+  <p>Ba điểm đầu thay đổi chính dữ liệu hoặc cách xếp dữ liệu vào profile, nên POC cũng có thể đổi. Hai điểm sau chỉ đổi chỗ dừng của hai mép VAH và VAL, còn POC giữ nguyên. Vì vậy hãy chọn một cách tính rồi giữ nguyên; khi so mức với biểu đồ khác hay người khác, kiểm tra trước xem hai bên có cùng khung phiên, cùng loại profile và cùng cỡ hàng không.</p>
 </part>
 <evidence>
   <has>
@@ -51,17 +61,19 @@
   </lacks>
 </evidence>
 <limits>
-  <li>Profile thay đổi theo khoảng thời gian chọn (phiên, ngày, tuần) và cỡ ô giá; hai cách dựng có thể cho ra POC khác nhau.</li>
+  <li>Profile thay đổi theo khoảng thời gian chọn (phiên, ngày, tuần), khung giờ của phiên, cỡ hàng giá và cách tính vùng giá trị; hai cách dựng có thể cho ra POC, VAH và VAL khác nhau.</li>
   <li>Khối lượng CFD / forex là tick volume, không phải khối lượng khớp; profile dựng trên đó chỉ là ước lượng.</li>
   <li>Các mức của profile cho biết vị trí, không cho biết hướng; vẫn cần bối cảnh và xác nhận bằng order flow.</li>
 </limits>
 <faq>
   <fq>Volume Profile khác Market Profile thế nào?</fq>
-  <fa>Volume Profile xếp khối lượng theo giá; Market Profile (TPO) xếp thời gian giá ở mỗi mức. Hai cách thường cho vùng giá trị gần nhau nhưng không giống hệt.</fa>
+  <fa>Volume Profile xếp khối lượng theo giá; Market Profile (TPO) xếp thời gian giá ở mỗi mức. Hai cách đo hai thứ khác nhau, nên POC và vùng giá trị có thể lệch nhau.</fa>
   <fq>Nên dùng profile một phiên hay nhiều ngày?</fq>
   <fa>Profile phiên cho bối cảnh trong ngày; profile nhiều ngày, theo tuần hoặc profile gộp các phiên có vùng giá trị chồng nhau cho vùng cân bằng lớn hơn. Nhiều trader xem cả hai cùng lúc.</fa>
   <fq>Gộp những phiên nào vào một profile composite?</fq>
   <fa>Thường gộp chuỗi phiên liền nhau có vùng giá trị chồng lên nhau, và dừng ở phiên đầu tiên có vùng giá trị tách hẳn ra ngoài. Chọn bằng mắt thì hai người có thể ra hai vùng khác nhau, nên hãy giữ một quy tắc cố định, ví dụ hai vùng giá trị phải chồng nhau ít nhất một hàng giá.</fa>
+  <fq>Vì sao VAH, VAL, POC của tôi khác với biểu đồ khác?</fq>
+  <fa>Thường vì hai bên khác cài đặt: khung phiên (cả ngày hay chỉ giờ Mỹ), khối lượng hay TPO, cỡ hàng giá, tỉ lệ 70 % hay 68 %, hoặc cách nở vùng giá trị. Hãy giữ một cách tính cố định và chỉ so mức khi hai bên cùng cài đặt.</fa>
   <fq>Giá có luôn đi nhanh qua LVN không?</fq>
   <fa>Thường đi nhanh hơn vì trước đó ít giao dịch ở vùng này, nhưng không phải lúc nào cũng vậy; LVN cũng có thể thành nơi giá dừng lại để xây vùng giá trị mới.</fa>
 </faq>
@@ -69,8 +81,9 @@
   <li>Vận dụng: cách dùng Volume Profile khi đọc biểu đồ</li>
   <li>Lỗi hay gặp</li>
   <li>Kiểm chứng trên dữ liệu: quay lại vùng giá trị có sang mép kia không</li>
+  <li>Kiểm chứng trên dữ liệu: các cách tính VAH, VAL, POC lệch nhau bao nhiêu</li>
   <li>Ví dụ trên chart thật</li>
-  <li>Bài tập 5 câu có giải thích</li>
+  <li>Bài tập 6 câu có giải thích</li>
 </locked>
 <sources>
   <li><a href="https://www.newyorkfed.org/research/epr/00v06n2/0007osle.html">Osler (2000), Support for Resistance: Technical Analysis and Intraday Exchange Rates, FRBNY Economic Policy Review 6(2)</a></li>
