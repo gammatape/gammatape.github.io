@@ -1426,3 +1426,53 @@ body[data-cat="home"] .foot { margin-top: 0; border-top: 0; }
 .cotw h2:not(:first-child) { margin-top: 26px; }
 .cotw .ab-tb tr:last-child > * { border-bottom: 0; }
 .cotw h3 { font-size: 16px; margin: 18px 0 4px; }
+
+/* ---- room kept for cards that are filled after load ----
+   These boxes are empty in the page source; without a height the page under them jumps when the data lands (measured up
+   to CLS 0.64). Heights = the filled boxes, measured at 390 / 768 / 1024 / 1366 px. app.js sets html.loaded after the
+   first load, so a box that stays empty (data error) closes again. */
+html:not(.loaded) :is(#four, #asset-panel, #vn-stats, #vn-spread, #vn-table, #coins, #fng, #map, #rr-sess, #rr-next,
+  #rr-fomc, #rr-vn, #rr-news, #gld-stats, #gld-change, #gld-level, #flow-asset, #flow-stats, #flow-change, #flow-level, #macro-body,
+  #curve-stats, #curve, #week-imp, #week, #next, #impacts, #cal-list, #eia-sum, #eia-chart, #langs, #topics, #news-list):empty,
+#cbnews-list:empty,
+html:not(.loaded) #topstrip { min-height: var(--room, 0); }
+html:not(.loaded) #topstrip:empty { display: block; }
+#topstrip { --room: 112px; } #four { --room: 663px; } #asset-panel { --room: 1007px; } #vn-stats { --room: 227px; }
+#vn-spread { --room: 122px; } #vn-table { --room: 242px; } #coins { --room: 432px; } #fng { --room: 278px; }
+#map { --room: 310px; } #rr-sess { --room: 171px; } #rr-next { --room: 183px; } #rr-fomc { --room: 127px; }
+#rr-vn { --room: 135px; } #rr-news { --room: 430px; } #gld-stats { --room: 155px; } #gld-change { --room: 190px; }
+#gld-level { --room: 190px; } #flow-asset { --room: 52px; } #flow-stats { --room: 165px; } #flow-change { --room: 190px; }
+#flow-level { --room: 150px; } #macro-body { --room: 661px; } #curve-stats { --room: 108px; } #curve { --room: 230px; }
+#week-imp { --room: 52px; } #week { --room: 150px; } #next { --room: 281px; } #impacts { --room: 52px; }
+#cal-list { --room: 689px; } #eia-sum { --room: 68px; } #eia-chart { --room: 214px; } #langs { --room: 52px; }
+#topics { --room: 36px; } #news-list { --room: 1619px; } #cbnews-list { --room: 865px; }
+body[data-assets] #four { --room: 195px; } body[data-assets] #asset-panel { --room: 767px; }
+body[data-news] #topics { --room: 0px; }   /* hidden on one-topic pages */
+@media (min-width: 561px) {
+  #topstrip { --room: 90px; } #four { --room: 604px; } #asset-panel { --room: 709px; } #vn-stats { --room: 113px; }
+  #vn-spread { --room: 98px; } #vn-table { --room: 208px; } #coins { --room: 193px; } #fng { --room: 158px; }
+  #rr-next { --room: 163px; } #rr-news { --room: 308px; } #gld-stats { --room: 98px; } #flow-stats { --room: 108px; }
+  #macro-body { --room: 469px; } #curve-stats { --room: 51px; } #next { --room: 108px; } #cal-list { --room: 661px; }
+  #eia-sum { --room: 45px; } #news-list { --room: 1257px; } #cbnews-list { --room: 801px; }
+  body[data-assets] #asset-panel { --room: 594px; }
+}
+@media (min-width: 900px) {
+  #four { --room: 399px; } #asset-panel { --room: 460px; } #coins { --room: 218px; } #fng { --room: 227px; }
+  #gld-stats { --room: 51px; } #flow-asset { --room: 42px; } #flow-stats { --room: 51px; } #macro-body { --room: 548px; }
+  #week-imp { --room: 42px; } #next { --room: 172px; } #impacts { --room: 42px; } #eia-sum { --room: 68px; }
+  #langs { --room: 42px; } #news-list { --room: 971px; } #cbnews-list { --room: 443px; }
+  body[data-assets] #asset-panel { --room: 352px; }
+}
+@media (min-width: 1280px) {
+  #topstrip { --room: 0px; } #asset-panel { --room: 483px; } #coins { --room: 238px; } #rr-sess { --room: 261px; }
+  #rr-next { --room: 183px; } #rr-fomc { --room: 167px; } #rr-news { --room: 450px; } #flow-stats { --room: 165px; }
+  #curve-stats { --room: 108px; } #next { --room: 192px; } #cal-list { --room: 675px; }
+  body[data-assets] #asset-panel { --room: 375px; }
+}
+@media (max-width: 560px) { html[lang="en"] #topstrip { --room: 132px; } }
+@media (max-width: 429px) { html[lang="en"] #topstrip { --room: 155px; } html[lang="en"] #updated { min-height: 53px; } }
+@media (max-width: 379px) { html #topstrip, html[lang="en"] #topstrip { --room: 191px; } }
+#updated { min-width: min(100%, 316px); text-align: center; }
+html[lang="en"] #updated { min-width: min(100%, 392px); }
+.ticker { min-height: 86px; }
+@media (min-width: 1024px) { .ticker { min-height: 60px; } }

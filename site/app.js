@@ -868,6 +868,7 @@ async function refresh() {
   // the rail first, and one failing card must not leave the others empty
   for (const f of [renderRail, renderFour, renderWeek, renderCrypto, renderCurve, renderMap, renderFlows, renderEia, renderGld, renderMacro, renderNews, renderCal, renderSources, renderVn])
     try { f(); } catch (e) { console.error(f.name, e); }
+  document.documentElement.classList.add("loaded");   // app.css stops keeping room for boxes that stayed empty
   ensureVn();
 }
 
