@@ -388,9 +388,20 @@ pub fn pages() -> Vec<Page> {
                 .kicker("Học")
                 .no_data();
             pg.schemas = lesson_schemas(l);
+            pg.og_img = format!("/img/og/{}.jpg", l.slug);
+            pg.og_alt = og_alt(l);
             pg
         })
         .collect()
+}
+
+/// What the lesson's share image shows: the picture under the quick answer, except /hoc/gex/ (a diagram there, so that
+/// no old price level travels with every share).
+fn og_alt(l: &Lesson) -> String {
+    if l.slug == "gex" {
+        return "Hình minh hoạ GEX theo strike với Call Wall, Gamma Flip và Put Wall".into();
+    }
+    re(r#"<img [^>]*\balt="([^"]*)""#).captures(&l.fig).map_or_else(|| strip_plain(&l.title), |c| c[1].to_string())
 }
 
 /// The /hoc/ hub: one block per group, a tile per lesson with level and reading time.

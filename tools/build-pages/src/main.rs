@@ -445,6 +445,9 @@ fn art(key: &str) -> String {
 }
 
 // ------------------------------------------------------------------ the page list
+/// What site/img/og.jpg (and og-en.jpg) shows; the four hand-written pages carry the same text.
+const OG_ALT: &str = "Wyckdelta Chart: heatmap sổ lệnh và các lệnh lớn trên một biểu đồ";
+
 #[derive(Clone)]
 struct Page {
     path: String,
@@ -464,6 +467,9 @@ struct Page {
     news: &'static str,
     fin: bool,
     schemas: Vec<String>,
+    /// og:image, 1200 x 630 (tools/og-images/build.mjs). The English twin takes the same name with -en.
+    og_img: String,
+    og_alt: String,
 }
 
 fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: String) -> Page {
@@ -488,6 +494,8 @@ fn p(path: &str, cat: &'static str, title: &str, h1: &str, desc: &str, body: Str
         // tell (Hallmark checklist). The footer keeps the risk disclaimer on every page.
         fin: cat == "wyckdelta-chart",
         schemas: Vec::new(),
+        og_img: "/img/og.jpg".into(),
+        og_alt: OG_ALT.into(),
     }
 }
 
@@ -872,7 +880,7 @@ fn shell(cat: &str) -> Shell {
       <button class="iconbtn" id="theme" type="button" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg>
       </button>
-      <a class="btn gold sm" href="{VIP}" target="_blank" rel="noopener"><span class="vip-w">Thành viên </span>VIP</a>
+      <a class="btn sm" href="{VIP}" target="_blank" rel="noopener"><span class="vip-w">Thành viên </span>VIP</a>
     </div>
   </div>
   <dialog class="gdlg" id="gdlg" aria-label="Tìm kiếm">
@@ -983,6 +991,7 @@ fn page(p: &Page, v: &Ver) -> String {
     let sh = shell(cat);
     let (header, side, tabbar) = (&sh.header, &sh.side, &sh.tabbar);
     let alternates = hreflang(path);
+    let (og_img, og_alt) = (&p.og_img, &p.og_alt);
     let mut parts: Vec<String> = vec![format!(
         r##"<!doctype html>
 <html lang="vi">
@@ -1000,9 +1009,10 @@ fn page(p: &Page, v: &Ver) -> String {
 <meta property="og:title" content="{title_tag}">
 <meta property="og:description" content="{desc}">
 <meta name="robots" content="max-image-preview:large">
-<meta property="og:image" content="{BASE}/img/og.jpg">
+<meta property="og:image" content="{BASE}{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 {ld_json}

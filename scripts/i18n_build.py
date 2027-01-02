@@ -230,6 +230,11 @@ class Twin:
             el["content"] = self.url(el["content"], here)
         if el.name == "meta" and el.get("property") == "og:locale":
             el["content"] = "en_US"
+        if el.name == "meta" and el.get("property") == "og:image":      # tools/og-images/build.mjs writes both
+            en = el["content"].removesuffix(".jpg") + "-en.jpg"
+            if not (SITE / en.removeprefix(BASE).lstrip("/")).is_file():
+                raise SystemExit(f"no English share image: {en} (node tools/og-images/build.mjs)")
+            el["content"] = en
 
     def unit(self, soup, el, en):
         nodes = []

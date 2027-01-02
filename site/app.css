@@ -1181,7 +1181,8 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .hm-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--soft-text); }
 .hm-checks li::before { content: "✓"; display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
   background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-hi); font-size: 11px; font-weight: 800; }
-.hm-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.hm-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.hm-free { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--text); }
 .hm-note { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--faint); }
 .hm-note a { color: var(--gold-hi); text-underline-offset: 3px; }
 .hm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }

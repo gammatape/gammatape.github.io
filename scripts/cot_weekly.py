@@ -210,7 +210,7 @@ def page(L, shell, S, log, dates):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumb)]},
         {"@type": "Article", "headline": title, "description": desc, "url": url, "mainEntityOfPage": url, "inLanguage": L.code, "temporalCoverage": d,
-         "image": f"{BASE}/img/og.jpg", "author": {"@id": f"{BASE}/#org"}, "publisher": {"@id": f"{BASE}/#org"}},
+         "image": f"{BASE}/img/og{'-en' if L.pre else ''}.jpg", "author": {"@id": f"{BASE}/#org"}, "publisher": {"@id": f"{BASE}/#org"}},
         {"@type": "FAQPage", "inLanguage": L.code, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq]}]}
     sub(r'<script type="application/ld\+json">.*?</script>',
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>", re.S)

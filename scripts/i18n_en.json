@@ -1235,5 +1235,7 @@
  "Footprint bid × ask, xem miễn phí ngay trên fchart.wyckdelta.com.": "Bid × ask footprint, free to view at fchart.wyckdelta.com.",
  "Gamma Surface 10 phiên vẽ phía sau nến, cho thấy vùng dealer phòng hộ nhiều nhất.": "A 10-session Gamma Surface behind the candles, showing where dealers hedge the most.",
  "Tin tức crypto · Wyckdelta": "Crypto news · Wyckdelta",
- "CFTC thiếu dữ liệu": "CFTC data is incomplete"
+ "CFTC thiếu dữ liệu": "CFTC data is incomplete",
+ "Hình minh hoạ GEX theo strike với Call Wall, Gamma Flip và Put Wall": "Diagram of GEX by strike with the Call Wall, Gamma Flip and Put Wall",
+ "Wyckdelta Chart: heatmap sổ lệnh và các lệnh lớn trên một biểu đồ": "Wyckdelta Chart: order book heatmap with large orders, next to a footprint"
 }
