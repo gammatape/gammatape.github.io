@@ -189,7 +189,10 @@ def article(L, S, log, dates):
     return title, desc, body, faq
 
 
-def page(L, shell, S, log, dates):
+ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": "Wyckdelta", "url": f"{BASE}/"}
+
+
+def page(L, shell, S, log, dates, published=None):
     d = S["GC"]["d"]
     title, desc, body, faq = article(L, S, log, dates)
     url, hub = f"{BASE}{L.pre}{HUB}{d}/", f"{BASE}{L.pre}{HUB}"
@@ -210,16 +213,19 @@ def page(L, shell, S, log, dates):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumb)]},
         {"@type": "Article", "headline": title, "description": desc, "url": url, "mainEntityOfPage": url, "inLanguage": L.code, "temporalCoverage": d,
-         "image": f"{BASE}/img/og{'-en' if L.pre else ''}.jpg", "author": {"@id": f"{BASE}/#org"}, "publisher": {"@id": f"{BASE}/#org"}},
+         "image": f"{BASE}/img/og{'-en' if L.pre else ''}.jpg", "author": ORG, "publisher": ORG,
+         **({"datePublished": published, "dateModified": published} if published else {})},
         {"@type": "FAQPage", "inLanguage": L.code, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq]}]}
     sub(r'<script type="application/ld\+json">.*?</script>',
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>", re.S)
+    # số của một báo cáo không đổi sau khi đăng, nên trang chỉ ghi một ngày
+    posted = f'<p class="lmeta"><span>{L.t("Đăng ngày", "Published")} <time datetime="{published}">{L.day(published[:10])}</time></span></p>' if published else ""
     sep = '<span class="sep" aria-hidden="true">›</span>'
     crumbs = "".join(f'<a href="{u[len(BASE):]}">{e(n)}</a>{sep}' for n, u in crumb[:-1]) + f'<span aria-current="page">{crumb[-1][0]}</span>'
     sub(r'(?<=<main )(.*?)<div class="main-col">.*?(?=<aside )',
         re.search(r"<main (.*?)>", s).group(1) + f""">
   <nav class="crumbs" aria-label="{L.t("Đường dẫn", "Breadcrumb")}">{crumbs}</nav>
-  <div class="page-head"><div><h1>{e(title)}</h1></div></div>
+  <div class="page-head"><div><h1>{e(title)}</h1>{posted}</div></div>
 <div class="layout"><div class="main-col">{body}</div>""", re.S)
     return s
 
@@ -246,7 +252,7 @@ def main():
         for d in dates:
             f = hub.parent / d / "index.html"
             f.parent.mkdir(exist_ok=True)
-            f.write_text(page(L, shell, {k: stats(rows[k], at[k][d]) for k in NAMES}, log, dates), encoding="utf-8", newline="\n")
+            f.write_text(page(L, shell, {k: stats(rows[k], at[k][d]) for k in NAMES}, log, dates, (cot.get("published") or {}).get(d)), encoding="utf-8", newline="\n")
             urls.append(f"{BASE}{L.pre}{HUB}{d}/")
         items = "".join(f'<li><a href="{L.pre}{HUB}{d}/">{L.t("Báo cáo COT vàng, ES, NQ: số chốt ngày", "COT report for gold, ES and NQ as of")} {L.day(d)}</a></li>' for d in reversed(dates[-12:]))
         hub.write_text(shell.replace(MARK, f'<section class="article cotw"><h2>{L.t("Từng báo cáo gần đây", "Recent reports, one by one")}</h2><ul>{items}</ul></section>'), encoding="utf-8", newline="\n")

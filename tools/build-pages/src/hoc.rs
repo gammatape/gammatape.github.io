@@ -26,9 +26,11 @@
 //! "how far the evidence goes" (studies vs. not proven), limits and risks, the members' note naming what is locked,
 //! FAQ, sources. Public evidence cites published studies only: Wyckdelta's own measurements stay in the members' part.
 
-use super::{json_str, p, read, related, svg, Page, BASE, DISCLAIMER, VIP as VIP_URL};
+use super::{json_str, org_ref, p, read, related, svg, telegram_line, Page, BASE, DISCLAIMER, VIP as VIP_URL};
 use regex::Regex;
+use std::collections::HashMap;
 use std::sync::OnceLock;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Curriculum order (also prev / next order).
 pub const ORDER: &[&str] = &[
@@ -79,6 +81,70 @@ pub struct Lesson {
     pub faq: Vec<(String, String)>,
     pub locked: String,
     pub sources: String,
+    pub dates: Dates,
+}
+
+/// When a lesson first went live and when its text last changed (ISO 8601, +07:00), with the SHA-1 of that text.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Dates {
+    pub published: String,
+    pub modified: String,
+    pub sha: String,
+}
+
+/// Kept next to the lessons and written by the build: an edited source gets a new `modified` by itself, a rebuild does not.
+pub const DATES_FILE: &str = "hoc/dates.json";
+
+fn parse_dates(json: &str) -> HashMap<String, Dates> {
+    let m: HashMap<String, Dates> = re(r#""([a-z0-9-]+)"\s*:\s*\[\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([0-9a-f]{40})"\s*\]"#)
+        .captures_iter(json)
+        .map(|c| (c[1].to_string(), Dates { published: c[2].into(), modified: c[3].into(), sha: c[4].into() }))
+        .collect();
+    // an unreadable row would silently make an old lesson "published today"
+    assert_eq!(m.len(), json.matches('[').count(), "{DATES_FILE}: a row is not [published, modified, sha1]");
+    m
+}
+
+/// The stored dates when the text is unchanged; a changed text was modified now, an unknown lesson is published now.
+fn dates_for(old: Option<&Dates>, src: &str, now: &str) -> Dates {
+    let sha = sha1_smol::Sha1::from(src).digest().to_string();
+    match old {
+        Some(d) if d.sha == sha => d.clone(),
+        Some(d) => Dates { published: d.published.clone(), modified: now.into(), sha },
+        None => Dates { published: now.into(), modified: now.into(), sha },
+    }
+}
+
+pub fn dates_json() -> String {
+    let rows: Vec<String> = all()
+        .iter()
+        .map(|l| format!(r#"  "{}": ["{}", "{}", "{}"]"#, l.slug, l.dates.published, l.dates.modified, l.dates.sha))
+        .collect();
+    format!("{{\n{}\n}}\n", rows.join(",\n"))
+}
+
+/// Seconds since 1970 as Vietnam time, "2027-01-02T18:05:00+07:00" (civil-from-days, no date crate needed).
+fn iso_vn(unix: u64) -> String {
+    let t = unix as i64 + 7 * 3600;
+    let (days, s) = (t.div_euclid(86400), t.rem_euclid(86400));
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let (d, m) = (doy - (153 * mp + 2) / 5 + 1, if mp < 10 { mp + 3 } else { mp - 9 });
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}+07:00", s / 3600, s / 60 % 60, s % 60)
+}
+
+/// `<time>` with the day as readers write it; the English text travels in data-en, so a new date needs no translation.
+fn time_tag(iso: &str) -> String {
+    const MONTHS: [&str; 12] =
+        ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    let n = |r: std::ops::Range<usize>| iso[r].parse::<usize>().unwrap_or_else(|_| panic!("bad date {iso}"));
+    let (y, m, d) = (n(0..4), n(5..7), n(8..10));
+    format!(r#"<time datetime="{iso}" data-i18n-skip data-en="{d} {} {y}">{d}/{m}/{y}</time>"#, MONTHS[m - 1])
 }
 
 fn re(s: &str) -> Regex {
@@ -161,17 +227,22 @@ pub fn parse(src: &str, file: &str) -> Lesson {
         faq,
         locked,
         sources: cap(src, file, r"(?s)<sources>(.*?)</sources>"),
+        dates: Dates::default(),
     }
 }
 
 pub fn all() -> &'static Vec<Lesson> {
     static L: OnceLock<Vec<Lesson>> = OnceLock::new();
     L.get_or_init(|| {
+        let stored = parse_dates(&read(DATES_FILE));
+        let now = iso_vn(SystemTime::now().duration_since(UNIX_EPOCH).expect("clock before 1970").as_secs());
         ORDER
             .iter()
             .map(|slug| {
                 let file = format!("hoc/{slug}.html");
-                let l = parse(&read(&file), &file);
+                let src = read(&file);
+                let mut l = parse(&src, &file);
+                l.dates = dates_for(stored.get(*slug), &src, &now);
                 assert_eq!(l.slug, *slug, "{file}: slug attribute differs from the file name");
                 l
             })
@@ -307,7 +378,7 @@ fn body(l: &Lesson) -> String {
         .collect();
     format!(
         concat!(
-            r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p>"#,
+            r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p>{dates}"#,
             r#"<div class="lans"><b>Trả lời nhanh</b><p>{answer}</p></div>{fig}"#,
             r#"<nav class="ltoc" aria-label="Mục lục"><b>Mục lục</b><ol>{toc}</ol></nav>"#,
             r#"<section class="lpart" id="ly-thuyet"><h2>Lý thuyết</h2>{theory}</section>"#,
@@ -318,10 +389,19 @@ fn body(l: &Lesson) -> String {
             r#"<section class="lpart" id="gioi-han"><h2>Giới hạn và rủi ro</h2><ul>{limits}</ul></section>"#,
             r#"{vip}"#,
             r#"<section class="lpart" id="hoi-dap"><h2>Câu hỏi thường gặp</h2>{faq}</section>"#,
-            r#"<section class="lsrc" id="nguon"><h2>Nguồn gốc</h2><ul>{src}</ul></section>{disc}</section>"#
+            r#"<section class="lsrc" id="nguon"><h2>Nguồn gốc</h2><ul>{src}</ul></section>{tg}{disc}</section>"#
         ),
         lead = l.lead,
         meta = meta(l),
+        dates = if l.dates.published.is_empty() {
+            String::new()
+        } else {
+            format!(
+                r#"<p class="lmeta"><span>Đăng ngày {}</span><span>Cập nhật ngày {}</span></p>"#,
+                time_tag(&l.dates.published),
+                time_tag(&l.dates.modified)
+            )
+        },
         answer = l.answer,
         fig = l.fig,
         toc = toc_html,
@@ -333,6 +413,7 @@ fn body(l: &Lesson) -> String {
         vip = vip_note(&l.locked),
         faq = faq,
         src = l.sources,
+        tg = telegram_line(),
         disc = DISCLAIMER
     )
 }
@@ -340,10 +421,14 @@ fn body(l: &Lesson) -> String {
 fn lesson_schemas(l: &Lesson) -> Vec<String> {
     let page_url = format!("{BASE}{}", url(&l.slug));
     let article = format!(
-        r#"{{"@type":"Article","headline":{h},"description":{d},"inLanguage":"vi","url":{u},"mainEntityOfPage":{u},"timeRequired":"PT{m}M","author":{{"@id":"{BASE}/#org"}},"publisher":{{"@id":"{BASE}/#org"}}}}"#,
+        r#"{{"@type":"Article","headline":{h},"description":{d},"inLanguage":"vi","url":{u},"mainEntityOfPage":{u},"image":{img},"datePublished":{pd},"dateModified":{md},"timeRequired":"PT{m}M","author":{org},"publisher":{org}}}"#,
         h = json_str(&strip_plain(&l.title)),
         d = json_str(&strip_plain(&l.lead)),
         u = json_str(&page_url),
+        img = json_str(&format!("{BASE}{}", og_img(&l.slug))),
+        pd = json_str(&l.dates.published),
+        md = json_str(&l.dates.modified),
+        org = org_ref(),
         m = l.minutes,
     );
     let qas: Vec<String> = l
@@ -362,6 +447,11 @@ fn lesson_schemas(l: &Lesson) -> Vec<String> {
         qas.join(",")
     );
     vec![article, faq]
+}
+
+/// The lesson's own share image (tools/og-images); the English twin swaps in the -en one.
+fn og_img(slug: &str) -> String {
+    format!("/img/og/{slug}.jpg")
 }
 
 fn url(slug: &str) -> String {
@@ -388,7 +478,7 @@ pub fn pages() -> Vec<Page> {
                 .kicker("Học")
                 .no_data();
             pg.schemas = lesson_schemas(l);
-            pg.og_img = format!("/img/og/{}.jpg", l.slug);
+            pg.og_img = og_img(&l.slug);
             pg.og_alt = og_alt(l);
             pg
         })
@@ -559,6 +649,42 @@ mod tests {
         assert_eq!(sc.len(), 2);
         assert!(sc[0].contains(r#""@type":"Article""#));
         assert!(sc[1].contains(r#""@type":"FAQPage""#) && sc[1].contains(r#""name":"Q1""#));
+    }
+
+    #[test]
+    fn article_names_author_image_and_dates_that_the_page_shows() {
+        let mut l = parse(SRC, "t");
+        l.dates = Dates { published: "2026-12-07T10:13:54+07:00".into(), modified: "2027-01-01T23:02:01+07:00".into(), sha: String::new() };
+        let a = &lesson_schemas(&l)[0];
+        for want in [
+            r#""author":{"@type":"Organization","@id":"https://wyckdelta.com/#org","name":"Wyckdelta","url":"https://wyckdelta.com/"}"#,
+            r#""image":"https://wyckdelta.com/img/og/x.jpg""#,
+            r#""datePublished":"2026-12-07T10:13:54+07:00""#,
+            r#""dateModified":"2027-01-01T23:02:01+07:00""#,
+        ] {
+            assert!(a.contains(want), "{want} not in {a}");
+        }
+        let b = body(&l);
+        assert!(b.contains(r#"data-en="7 December 2026">7/12/2026</time>"#) && b.contains(r#"data-en="1 January 2027">1/1/2027</time>"#));
+        assert!(b.contains(r#"href="https://t.me/wyckdelta""#));
+    }
+
+    #[test]
+    fn only_a_changed_text_gets_a_new_modified_date() {
+        let first = dates_for(None, "a", "D1");
+        assert_eq!((first.published.as_str(), first.modified.as_str()), ("D1", "D1"));
+        assert_eq!(dates_for(Some(&first), "a", "D2"), first);
+        let edited = dates_for(Some(&first), "b", "D2");
+        assert_eq!((edited.published.as_str(), edited.modified.as_str()), ("D1", "D2"));
+        let row = format!(r#"{{ "x-y": ["D1", "D2", "{}"] }}"#, edited.sha);
+        assert_eq!(parse_dates(&row)["x-y"], edited);
+    }
+
+    #[test]
+    fn iso_vn_matches_known_moments() {
+        assert_eq!(iso_vn(0), "1970-01-01T07:00:00+07:00");
+        assert_eq!(iso_vn(1_709_164_800), "2024-02-29T07:00:00+07:00");
+        assert_eq!(iso_vn(1_798_736_400), "2027-01-01T00:00:00+07:00");
     }
 
 }

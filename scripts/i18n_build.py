@@ -187,9 +187,9 @@ class Twin:
         return norm(re.sub(r"\{/?\d+/?\}", "", s))
 
     def tr(self, s):
-        if not VI.search(s):
-            return s
         t = norm(s)
+        if not VI.search(s):    # Vietnamese without a single accent ("Tin crypto") counts only as a whole entry
+            return s.replace(t, self.frags[t]) if t and t in self.frags else s
         r = self.frags.get(t) or self.plain.get(t)
         if r is None:
             r = t
@@ -231,10 +231,14 @@ class Twin:
         if el.name == "meta" and el.get("property") == "og:locale":
             el["content"] = "en_US"
         if el.name == "meta" and el.get("property") == "og:image":      # tools/og-images/build.mjs writes both
-            en = el["content"].removesuffix(".jpg") + "-en.jpg"
-            if not (SITE / en.removeprefix(BASE).lstrip("/")).is_file():
-                raise SystemExit(f"no English share image: {en} (node tools/og-images/build.mjs)")
-            el["content"] = en
+            el["content"] = self.og_image(el["content"])
+
+    @staticmethod
+    def og_image(u):
+        en = u.removesuffix(".jpg") + "-en.jpg"
+        if not (SITE / en.removeprefix(BASE).lstrip("/")).is_file():
+            raise SystemExit(f"no English share image: {en} (node tools/og-images/build.mjs)")
+        return en
 
     def unit(self, soup, el, en):
         nodes = []
@@ -281,7 +285,11 @@ class Twin:
             return v
         if key == "inLanguage" and v == "vi":
             return "en"
-        return self.url(v, "/") if v.startswith(BASE) else self.tr(v)
+        if key == "image":
+            return self.og_image(v)
+        if v.startswith(BASE):
+            return self.url(v, "/")
+        return self.tr(v)
 
     def visit(self, soup, el, here):
         if el.name == "script" and (el.get("type") or "") == "application/ld+json" and el.string:
@@ -311,8 +319,10 @@ class Twin:
         for c in list(el.children):
             if isinstance(c, Tag):
                 self.visit(soup, c, here)
-            elif isinstance(c, NavigableString) and not isinstance(c, PreformattedString) and VI.search(c):
-                c.replace_with(NavigableString(self.tr(str(c))))
+            elif isinstance(c, NavigableString) and not isinstance(c, PreformattedString):
+                en = self.tr(str(c))
+                if en != c:
+                    c.replace_with(NavigableString(en))
 
     def page(self, html, here):
         self.where = here

@@ -24,7 +24,7 @@
 (() => {
 'use strict';
 const KEY = 'wd-lang';
-const DICT_V = '40d67bac58';  // i18n_en.js version, written by scripts/i18n_build.py
+const DICT_V = '548bf99723';  // i18n_en.js version, written by scripts/i18n_build.py
 // Pages under /en/ are the static English twins (scripts/i18n_build.py): the address decides the language there.
 const IN_EN = /^\/en(\/|$)/.test(location.pathname);
 function readLang() {

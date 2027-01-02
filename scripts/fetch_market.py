@@ -32,6 +32,8 @@ ASSETS = {
 # Bài COT theo tuần (scripts/cot_weekly.py): mỗi báo cáo từ ngày này trở đi có một trang riêng, trang cũ giữ nguyên địa chỉ.
 WEEKLY_FROM = "2026-12-14"
 WEEKLY_ASSETS = ("GC", "ES", "NQ")
+# Lúc bài của từng báo cáo lên trang lần đầu. Bốn bài đầu cùng lên trong lần đăng 31/12/2026; bài sau get_cot tự ghi.
+WEEKLY_PUBLISHED = dict.fromkeys(("2026-12-14", "2026-12-16", "2026-12-21", "2026-12-28"), "2026-12-31T22:48:33+07:00")
 COT_URL = "https://www.cftc.gov/files/dea/history/deacot{year}.zip"
 
 
@@ -55,12 +57,24 @@ def cot_index(window):
     return round(100 * (window[-1] - lo) / (hi - lo)) if hi > lo else 50
 
 
+def with_published(cot, prev):
+    """Ghi lúc lên trang của các báo cáo mới, giữ nguyên các báo cáo cũ. Chỉ ghi khi đã có bản trước để so (mất bản trước
+    thì bỏ trống, không đoán)."""
+    old = ((prev or {}).get("cot") or {})
+    seen = {**WEEKLY_PUBLISHED, **old.get("published", {})}
+    now = datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds")
+    for d in {r[0] for rows in cot["weeks"].values() for r in rows}:     # có thể hai kỳ cùng lúc sau ngày lễ
+        if d > old.get("report_date", "9"):
+            seen.setdefault(d, now)
+    return {**cot, "published": seen}
+
+
 def get_cot(prev):
     # Chưa tới kỳ công bố sau thì dùng lại bản cũ.
     # Danh sách mã đổi (vd. thêm BTC, ETH) thì tải lại ngay.
     if prev and prev.get("cot") and set(prev["cot"].get("assets", {})) == set(ASSETS) and prev["cot"].get("weeks_from") == WEEKLY_FROM:
         if datetime.now(timezone.utc) < next_report(prev["cot"]["report_date"]):
-            return prev["cot"], "giữ bản cũ (chưa có báo cáo mới)"
+            return with_published(prev["cot"], prev), "giữ bản cũ (chưa có báo cáo mới)"
 
     rows = {k: [] for k in ASSETS}
     codes = {a["code"]: k for k, a in ASSETS.items()}
@@ -109,7 +123,7 @@ def get_cot(prev):
         rs = sorted({r["d"]: r for r in rows[key]}.values(), key=lambda r: r["d"])
         first = next((i for i, r in enumerate(rs) if r["d"] >= WEEKLY_FROM), len(rs))
         weeks[key] = [[r["d"], r["long"], r["short"], r["oi"]] for r in rs[max(0, first - 52):]]
-    return {"report_date": report, "assets": out, "weeks_from": WEEKLY_FROM, "weeks": weeks}, None
+    return with_published({"report_date": report, "assets": out, "weeks_from": WEEKLY_FROM, "weeks": weeks}, prev), None
 
 
 # ------------------------------------------ Vị thế theo nhóm (Disaggregated) ----

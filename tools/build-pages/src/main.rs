@@ -594,7 +594,7 @@ fn pages() -> Vec<Page> {
         "Thị trường hôm nay",
         "Thị trường hôm nay",
         "Sáu mã trên một màn hình: vị thế quỹ lớn, kịch bản, crypto và vùng đông người.",
-        grid(&[full("cot"), full("vn-gold"), card("crypto"), card("crowd")]),
+        grid(&[full("cot"), full("vn-gold"), card("crypto"), card("crowd")]) + telegram_line(),
     )
     .intro("Sáu mã trên một màn hình. Bấm một mã để xem kịch bản, hoặc mở trang riêng của mã ở thanh mục phía trên.")
     .kicker("Thị trường")
@@ -746,6 +746,16 @@ struct Ver {
     liq_js: String,
     liq_css: String,
     guide: String,
+}
+
+/// Author / publisher of an article, complete on the page itself: a bare @id would point at the home page's block.
+fn org_ref() -> String {
+    format!(r#"{{"@type":"Organization","@id":"{BASE}/#org","name":"Wyckdelta","url":"{BASE}/"}}"#)
+}
+
+/// The one invitation to the daily channel (owner 2027-01-02): end of every lesson and of /thi-truong/.
+fn telegram_line() -> &'static str {
+    r#"<p class="tg-line">Muốn đọc lại phiên vừa qua? <a href="https://t.me/wyckdelta" target="_blank" rel="noopener">Nhận bản tin phiên Á / Âu / Mỹ trên Telegram</a>, miễn phí.</p>"#
 }
 
 /// JSON-LD structured data for search engines (public information only; never includes prices, internal feeds, or VIP data).
@@ -1154,6 +1164,7 @@ fn build() -> Vec<(PathBuf, String)> {
     }
     let en: Vec<String> = urls.iter().map(|u| u.replacen(BASE, &format!("{BASE}/en"), 1)).collect();
     urls.extend(en);
+    out.push((root().join("scripts").join("site_src").join(hoc::DATES_FILE), hoc::dates_json()));
     out.push((site().join("pages.json"), pages_json(&pg)));
     let sm = format!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{}</urlset>\n",

@@ -1047,6 +1047,8 @@ body.drawer { overflow: hidden; }
 .lpart table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 10px 0; display: block; overflow-x: auto; }
 .lpart th, .lpart td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
 .lpart th { background: var(--panel2); }
+.tg-line { margin: 22px 0 0; padding: 12px 16px; border: 1px solid var(--line2); border-radius: 10px; }
+.tg-line a { font-weight: 600; }
 .lvip { margin-top: 22px; padding: 14px 16px; border: 1px solid var(--line2); border-left: 3px solid var(--gold); border-radius: 10px;
   background: var(--bg2); }
 .lvip p { margin: 0; }

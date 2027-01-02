@@ -1237,5 +1237,7 @@
  "Tin tức crypto · Wyckdelta": "Crypto news · Wyckdelta",
  "CFTC thiếu dữ liệu": "CFTC data is incomplete",
  "Hình minh hoạ GEX theo strike với Call Wall, Gamma Flip và Put Wall": "Diagram of GEX by strike with the Call Wall, Gamma Flip and Put Wall",
- "Wyckdelta Chart: heatmap sổ lệnh và các lệnh lớn trên một biểu đồ": "Wyckdelta Chart: order book heatmap with large orders, next to a footprint"
+ "Wyckdelta Chart: heatmap sổ lệnh và các lệnh lớn trên một biểu đồ": "Wyckdelta Chart: order book heatmap with large orders, next to a footprint",
+ "Đăng ngày": "Published",
+ "Cập nhật ngày": "Updated"
 }
