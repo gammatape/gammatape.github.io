@@ -1488,4 +1488,4 @@ html[lang="en"] #updated { min-width: min(100%, 392px); }
 @media (max-height: 420px) and (max-width: 899px) { #menu.iconbtn { display: grid !important; } }
 /* Again here: the later .logo size rule above undoes the narrow rule, and the header ran past a 320 px screen. */
 @media (max-width: 340px), (max-height: 420px) and (max-width: 420px) { .topbar .logo { font-size: 0; gap: 0; } }
-@media (max-width: 340px) { .rrail { grid-template-columns: minmax(0, 1fr); } .rrail .sess .t { grid-area: 2 / 1 / auto / -1; } }
+@media (max-width: 340px) { .rrail { grid-template-columns: minmax(0, 1fr); } .rrail .sess .t { grid-area: 2 / 1 / auto / -1; } .rrail .sess .st { grid-column: 3; justify-self: end; } }
