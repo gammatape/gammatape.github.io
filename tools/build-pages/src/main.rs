@@ -248,7 +248,7 @@ fn subnav(cat: &str, path: &str) -> String {
 }
 
 fn crumbs(cat: &str, path: &str, title: &str) -> String {
-    if cat == "home" {
+    if cat == "home" || cat == LOST {
         return String::new();
     }
     let (label, url, _s) = section(cat);
@@ -964,6 +964,38 @@ fn hand_page(file: &str, cat: &str, v: &Ver, html: &str) -> String {
     if crlf { h.replace('\n', "\r\n") } else { h }
 }
 
+/// What a visitor sees at an address that does not exist. GitHub Pages serves site/404.html, with status 404, at any
+/// depth: every link and file address in it starts with "/". It is not in sitemap.xml, pages.json or llms.txt.
+const LOST: &str = "404";
+
+fn lost_page() -> Page {
+    let body = format!(
+        r#"<p><button class="btn gold" id="lost-search" type="button">{}Tìm trên trang</button></p>
+<section class="related"><h2>Bạn có thể đang tìm</h2><div class="rel-grid">{}</div></section>
+<script>
+document.getElementById("lost-search").onclick = () => document.getElementById("gs-open").click();
+// under /en/ the links of this one file go to the English pages: once now (app.js reads the menu for the search), once for the footer
+if (/^\/en(\/|$)/.test(location.pathname)) {{
+  const en = () => {{ for (const a of document.querySelectorAll('a[href^="/"]:not([href^="/en/"])')) a.setAttribute("href", "/en" + a.getAttribute("href")); }};
+  en();
+  addEventListener("DOMContentLoaded", en);
+}}
+</script>"#,
+        svg("search"),
+        [
+            ("Thư viện kiến thức", "/hoc/", "Wyckoff, Volume Profile, footprint, GEX"),
+            ("Thị trường hôm nay", "/thi-truong/", "Vàng, S&amp;P 500, Nasdaq, dầu"),
+            ("Mở Wyckdelta Chart bản Free", "https://fchart.wyckdelta.com/", "Chạy ngay trên trình duyệt"),
+        ]
+        .iter()
+        .map(|(t, u, d)| format!(r#"<a class="rel" href="{u}"><b>{t}</b><span>{d}</span>{}</a>"#, svg("chev")))
+        .collect::<String>()
+    );
+    p("/404.html", LOST, "Không tìm thấy trang này", "Không tìm thấy trang này", "Địa chỉ này không có trên wyckdelta.com.", body)
+        .intro("Địa chỉ có thể gõ nhầm, hoặc trang đã đổi chỗ.")
+        .no_data()
+}
+
 fn page(p: &Page, v: &Ver) -> String {
     let (path, cat) = (p.path.as_str(), p.cat);
     let url = format!("{BASE}{path}");
@@ -987,7 +1019,10 @@ fn page(p: &Page, v: &Ver) -> String {
     let kicker = if p.kicker.is_empty() || !crumb.is_empty() { String::new() } else { format!(r#"<span class="kicker">{}</span>"#, p.kicker) };
     let desc = &p.desc;
     let (v_css, v_js, v_i18n, v_assist, v_hoc_tools) = (&v.css, &v.js, &v.i18n, &v.assist, &v.hoc_tools);
-    let ld_json = json_ld(p, &title_tag, &url);
+    let lost = cat == LOST;
+    let ld_json = if lost { String::new() } else { json_ld(p, &title_tag, &url) };
+    let canonical = if lost { String::new() } else { format!("<link rel=\"canonical\" href=\"{url}\">\n") };
+    let robots = if lost { "noindex" } else { "max-image-preview:large" };
     let hoc_tools_tag = if p.body.contains("data-hoc-tool=") {
         format!("\n<script type=\"module\" src=\"/hoc-tools.js?v={v_hoc_tools}\"></script>")
     } else {
@@ -1013,12 +1048,11 @@ fn page(p: &Page, v: &Ver) -> String {
 <meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<link rel="canonical" href="{url}">
-{alternates}
+{canonical}{alternates}
 <meta property="og:site_name" content="Wyckdelta">
 <meta property="og:title" content="{title_tag}">
 <meta property="og:description" content="{desc}">
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta property="og:image" content="{BASE}{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1063,7 +1097,7 @@ fn page(p: &Page, v: &Ver) -> String {
                 .to_string(),
         );
     }
-    if cat != "home" {
+    if cat != "home" && cat != LOST {
         parts.push(subnav(cat, path));
     }
     if p.hero {
@@ -1171,6 +1205,7 @@ fn build() -> Vec<(PathBuf, String)> {
         urls.iter().map(|u| format!("  <url><loc>{u}</loc></url>\n")).collect::<String>()
     );
     out.push((site().join("sitemap.xml"), sm));
+    out.push((site().join("404.html"), page(&lost_page(), &v)));
     out.push((site().join("robots.txt"), format!("User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")));
     out.push((site().join("llms.txt"), llms_txt(&pg)));
     out
@@ -1301,6 +1336,22 @@ mod tests {
         let c_ld = json_ld(&chart, "Wyckdelta Chart", "https://wyckdelta.com/wyckdelta-chart/");
         assert!(c_ld.contains(r#""@type":"SoftwareApplication""#) && c_ld.contains(r#""@type":"BreadcrumbList""#));
         assert!(!c_ld.contains(r#""Offer""#) && !c_ld.contains(r#""price""#));
+    }
+
+    #[test]
+    fn lost_page_works_at_any_depth() {
+        let site = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site");
+        let html = std::fs::read_to_string(site.join("404.html")).unwrap(); // --check keeps it equal to lost_page()
+        for attr in ["href=\"", "src=\"", "action=\""] {
+            for h in html.split(attr).skip(1).map(|x| x.split('"').next().unwrap()) {
+                assert!(h.starts_with('/') || h.starts_with('#') || h.starts_with("https://"), "relative address: {h}");
+            }
+        }
+        assert!(html.contains("content=\"noindex\"") && !html.contains("rel=\"canonical\"") && !html.contains("ld+json"));
+        for f in ["sitemap.xml", "pages.json", "llms.txt"] {
+            assert!(!std::fs::read_to_string(site.join(f)).unwrap().contains("/404"), "{f} lists the missing-page");
+        }
+        assert_eq!(super::crumbs(super::LOST, "/404.html", "x"), "");
     }
 
     #[test]

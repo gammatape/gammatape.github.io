@@ -2048,5 +2048,14 @@
  "Từ ngày 16/12/2026, CFTC công bố COT {0}hai kỳ mỗi tuần{/0}, lúc 15:30 giờ New York: thứ Tư ra số chốt cuối ngày {1}thứ Hai{/1}, thứ Sáu ra số chốt cuối ngày {2}thứ Tư{/2}. Trước đó báo cáo chỉ ra một lần mỗi tuần (chốt thứ Ba, công bố thứ Sáu). Số vẫn trễ khoảng hai ngày: đây là công cụ đo {3}bối cảnh trung hạn theo tuần{/3}, không phải tín hiệu giao dịch tức thời trong ngày.": "Since 16 December 2026 the CFTC has published COT {0}twice a week{/0}, at 3:30 p.m. New York time: Wednesday's release carries positions as of {1}Monday's{/1} close, Friday's carries {2}Wednesday's{/2}. Before that it came out once a week (Tuesday's positions, released on Friday). The figures are still about two days old: this is a gauge of {3}medium-term, week-by-week context{/3}, not an instant intraday trading signal.",
  "Bản miễn phí mở ngay trên trình duyệt, không cần tài khoản. Không có GEX và dữ liệu CME.": "The free version opens right in your browser, no account needed. It has no GEX and no CME data.",
  "{0}Mở chart miễn phí{/0} {1}Dùng thử VIP 3 ngày{/1}": "{0}Open the free chart{/0} {1}Try VIP for 3 days{/1}",
- "Muốn đọc lại phiên vừa qua? {0}Nhận bản tin phiên Á / Âu / Mỹ trên Telegram{/0}, miễn phí.": "Want to look back at the last session? {0}Get the Asia / Europe / US session recap on Telegram{/0}, free (in Vietnamese)."
+ "Muốn đọc lại phiên vừa qua? {0}Nhận bản tin phiên Á / Âu / Mỹ trên Telegram{/0}, miễn phí.": "Want to look back at the last session? {0}Get the Asia / Europe / US session recap on Telegram{/0}, free (in Vietnamese).",
+ "Bạn có thể đang tìm": "You may be looking for",
+ "Chạy ngay trên trình duyệt": "Runs right in your browser",
+ "Không tìm thấy trang này": "Page not found",
+ "Không tìm thấy trang này · Wyckdelta": "Page not found · Wyckdelta",
+ "Mở Wyckdelta Chart bản Free": "Open the free Wyckdelta Chart",
+ "Vàng, S&P 500, Nasdaq, dầu": "Gold, S&P 500, Nasdaq, oil",
+ "Địa chỉ có thể gõ nhầm, hoặc trang đã đổi chỗ.": "The address may be mistyped, or the page has moved.",
+ "Tìm trên trang": "Search the site",
+ "Địa chỉ này không có trên wyckdelta.com.": "This address does not exist on wyckdelta.com."
 }

@@ -1011,14 +1011,15 @@ if ($("hm-stage")) {
   const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   const items = [], seen = new Set(), names = {};
   const add = (title, note, href) => { if (!seen.has(href)) { seen.add(href); items.push({ title, note, href, key: plain(title + " " + note) }); } };
-  for (const ri of document.querySelectorAll("#side .ri")) {
+  // read on the first open, not now: on the missing-page under /en/ i18n.js puts the menu in English only after this file has run
+  const menu = () => { for (const ri of document.querySelectorAll("#side .ri")) {
     const a = ri.querySelector(".rl"), sec = names[ri.dataset.cat] = a.textContent.trim();
     if (!ri.querySelector(".fly")) add(sec, "", a.getAttribute("href"));
     for (const x of ri.querySelectorAll(".fly a")) {
       const own = x.getAttribute("href") === a.getAttribute("href");
       add(own ? sec : x.querySelector("b").textContent, own ? x.querySelector("span").textContent : sec + " · " + x.querySelector("span").textContent, x.getAttribute("href"));
     }
-  }
+  } };
   let more = null, at = 0;
   const draw = () => {
     const q = box.value.trim(), words = plain(q).split(/\s+/).filter(Boolean);
@@ -1031,6 +1032,7 @@ if ($("hm-stage")) {
   const open = () => {
     if (dlg.open) return;
     if (document.body.classList.contains("drawer")) setDrawer(false);
+    if (!items.length) menu();
     dlg.showModal(); box.select(); draw();
     more ??= fetch(BASE + "/pages.json").then(r => r.json()).then(rows => { for (const [t, u, c] of rows) add(t, names[c] || "", L(u)); draw(); }).catch(() => { more = null; });
   };

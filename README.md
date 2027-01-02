@@ -42,6 +42,7 @@ scripts/fetch_market.py       COT, EIA, vĩ mô, quỹ GLD, kịch bản -> site
 tools/build-pages/            (Rust) Dựng mọi trang từ một khung: danh sách mục (NAV), danh sách trang (pages()), bài chuyên sâu
 scripts/site_src/             Phần HTML dùng chung: các thẻ dữ liệu (cards.html), hero, tính năng, bài học, lời kết, footer
 site/index.html, site/<mục>/  Trang SINH RA bởi tools/build-pages, không sửa tay (trang chủ, thi-truong/, vi-the/, vi-mo/, tin-tuc/, hoc/, wyckdelta-chart/)
+site/404.html                 Trang "Không tìm thấy" cho mọi địa chỉ sai (VI + EN), sinh bởi tools/build-pages (lost_page), không vào sitemap
 site/app.css, site/app.js     CSS và mã chung của mọi trang (thẻ nào không có trên trang thì bỏ qua)
 site/huong-dan.html           Hướng dẫn đăng nhập cho Thành viên VIP (iPhone / Android / máy tính): https://chart.wyckdelta.com, email + mã một lần của Cloudflare Access (2026-11-29; web không còn nhắc Tailscale)
 site/img/huong-dan/           Ảnh app Windows lấy từ Tuong-Chart apps/gammatape_viewer/tests/shots (Gmail mẫu); dang-nhap*, sau-dang-nhap, tai-khoan chụp từ ui_harness (tài khoản khách thử, không phải server thật)

@@ -1239,5 +1239,14 @@
  "Hình minh hoạ GEX theo strike với Call Wall, Gamma Flip và Put Wall": "Diagram of GEX by strike with the Call Wall, Gamma Flip and Put Wall",
  "Wyckdelta Chart: heatmap sổ lệnh và các lệnh lớn trên một biểu đồ": "Wyckdelta Chart: order book heatmap with large orders, next to a footprint",
  "Đăng ngày": "Published",
- "Cập nhật ngày": "Updated"
+ "Cập nhật ngày": "Updated",
+ "Bạn có thể đang tìm": "You may be looking for",
+ "Chạy ngay trên trình duyệt": "Runs right in your browser",
+ "Không tìm thấy trang này": "Page not found",
+ "Không tìm thấy trang này · Wyckdelta": "Page not found · Wyckdelta",
+ "Mở Wyckdelta Chart bản Free": "Open the free Wyckdelta Chart",
+ "Vàng, S&P 500, Nasdaq, dầu": "Gold, S&P 500, Nasdaq, oil",
+ "Địa chỉ có thể gõ nhầm, hoặc trang đã đổi chỗ.": "The address may be mistyped, or the page has moved.",
+ "Tìm trên trang": "Search the site",
+ "Địa chỉ này không có trên wyckdelta.com.": "This address does not exist on wyckdelta.com."
 }
