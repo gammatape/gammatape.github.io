@@ -378,7 +378,7 @@ fn body(l: &Lesson) -> String {
         .collect();
     format!(
         concat!(
-            r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p>{dates}"#,
+            r#"<section class="article lesson-body"><p class="lead">{lead}</p><p class="lmeta">{meta}</p><p class="lmeta"><span>Wyckdelta biên soạn</span><a href="/ve-wyckdelta/#ab-bai">Cách làm bài</a>{dates}</p>"#,
             r#"<div class="lans"><b>Trả lời nhanh</b><p>{answer}</p></div>{fig}"#,
             r#"<nav class="ltoc" aria-label="Mục lục"><b>Mục lục</b><ol>{toc}</ol></nav>"#,
             r#"<section class="lpart" id="ly-thuyet"><h2>Lý thuyết</h2>{theory}</section>"#,
@@ -397,7 +397,7 @@ fn body(l: &Lesson) -> String {
             String::new()
         } else {
             format!(
-                r#"<p class="lmeta"><span>Đăng ngày {}</span><span>Cập nhật ngày {}</span></p>"#,
+                r#"<span>Đăng ngày {}</span><span>Cập nhật ngày {}</span>"#,
                 time_tag(&l.dates.published),
                 time_tag(&l.dates.modified)
             )
@@ -667,6 +667,11 @@ mod tests {
         let b = body(&l);
         assert!(b.contains(r#"data-en="7 December 2026">7/12/2026</time>"#) && b.contains(r#"data-en="1 January 2027">1/1/2027</time>"#));
         assert!(b.contains(r#"href="https://t.me/wyckdelta""#));
+        // who made it and how, next to the title (owner 2027-01-02)
+        let by = b.find(r#"<span>Wyckdelta biên soạn</span><a href="/ve-wyckdelta/#ab-bai">Cách làm bài</a>"#).expect("byline");
+        assert!(by < b.find("Trả lời nhanh").unwrap());
+        let about = include_str!("../../../scripts/site_src/ve-wyckdelta.html");
+        assert!(about.contains(r#"id="ab-bai""#), "the byline points at a heading that is gone");
     }
 
     #[test]

@@ -1040,6 +1040,7 @@ body[data-cat="404"] .page-head { margin-top: 24px; }  /* no breadcrumb above it
 .lgroup-d { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
 .lmeta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
 .lesson-tile .lmeta { margin-top: 6px; }
+.lmeta a { color: var(--gold-hi); text-underline-offset: 3px; }
 .lv { font-weight: 600; }
 .lv1 { color: var(--green); } .lv2 { color: var(--gold); } .lv3 { color: var(--red); }
 .lpart { margin-top: 22px; }
@@ -1387,7 +1388,7 @@ body[data-cat="home"] .foot { margin-top: 0; border-top: 0; }
 .ab-steps h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
 .ab-steps p { margin: 0 0 10px; color: var(--soft-text); }
 .hm-pr.ab-3 { margin-top: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.about > .ab-sec > p a, .ab-steps a, .ab-tb a { color: var(--gold-hi); text-underline-offset: 3px; }
+.about > .ab-sec > p a, .ab-steps a, .ab-3 a, .ab-tb a { color: var(--gold-hi); text-underline-offset: 3px; }
 .ab-tb { width: 100%; min-width: 560px; border-collapse: collapse; margin: 16px 0; }
 .ab-tb th, .ab-tb td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ab-tb th { font-size: 13px; color: var(--muted); font-weight: 600; }
